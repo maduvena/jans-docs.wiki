@@ -113,8 +113,18 @@ Listed below, are custom scripts classified into various types, each of which re
 <tr><td> Custom properties</td><td>Key - value pairs for configurable parameters like Third Party API keys, location of configuration files etc </td></tr>
  </table>
 
-# CRUD operations for custom scripts using jans-cli
+#  Operations on custom scripts using jans-cli
 
+Jans-cli supports the following six operations on custom scripts: 
+
+1. `get-config-scripts`, gets a list of custom scripts.
+2. `post-config-scripts`, adds a new custom script.
+3. `put-config-scripts`, updates a custom script.
+4. `get-config-scripts-by-type`, requires an argument `--url-suffix TYPE: ______`.  You can specify the following types: PERSON_AUTHENTICATION, INTROSPECTION, RESOURCE_OWNER_PASSWORD_CREDENTIALS, APPLICATION_SESSION, CACHE_REFRESH, UPDATE_USER, USER_REGISTRATION, CLIENT_REGISTRATION, ID_GENERATOR, UMA_RPT_POLICY, UMA_RPT_CLAIMS, UMA_CLAIMS_GATHERING, CONSENT_GATHERING, DYNAMIC_SCOPE, SPONTANEOUS_SCOPE, END_SESSION, POST_AUTHN, SCIM, CIBA_END_USER_NOTIFICATION, PERSISTENCE_EXTENSION, IDP, or UPDATE_TOKEN. 
+5. `get-config-scripts-by-inum`, requires an argument `--url-suffix inum: _____`
+6. `delete-config-scripts-by-inum`, requires an argument `--url-suffix inum: _____`
+
+The post-config-scripts and put-config-scripts require various details about the scripts. The following command gives the basic schema of the custom scripts to pass to these operations. 
 ## Basic schema of a custom script
 Command:
 
