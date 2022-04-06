@@ -1,0 +1,22 @@
+# Contents
+1. [Overview](https://github.com/maduvena/jans-docs/wiki/_new#overview)
+1. [Components of a custom script]()
+1. Testing a custom script
+1. Redirecting to a third party application for authentication
+1. Examples
+
+
+
+# Overview
+
+
+
+The authentication flow in the Jans Server is driven by the openID spec. The authorization request to the OP (Jans server) contains an optional query parameter called acr_values which is used by the OP to pick an interception script.
+
+# Components of a custom script
+# Testing a custom script
+# Redirecting to a third party application for authentication
+# Examples
+
+
+
