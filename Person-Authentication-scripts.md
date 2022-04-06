@@ -1,6 +1,6 @@
 # Contents
 1. [Overview](https://github.com/maduvena/jans-docs/wiki/_new#overview)
-1. [Components of a custom script]()
+1. [Components of a person authentication script]()
 1. Testing a custom script
 1. Redirecting to a third party application for authentication
 1. Examples
