@@ -74,7 +74,7 @@ Install your library with `/opt/jython-<version>/bin/pip install <library_name> 
 
 # Types of Interception scripts in Jans server
 Listed below, are custom scripts classified into various types, each of which represents a feature of the Jans server that can be extended as per the business need. Each script type is described by a java interface whose methods should be overridden to implement your business case. 
-1. Person Authentication 
+1. [Person Authentication](https://github.com/maduvena/jans-docs/wiki/Person-Authentication-scripts) 
 1. Consent Gathering
 1. User Registration
 1. Update User
