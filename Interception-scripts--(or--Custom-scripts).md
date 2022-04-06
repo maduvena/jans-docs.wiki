@@ -108,7 +108,7 @@ Listed below, are custom scripts classified into various types, each of which re
 <ul><li>Database - Stored in persistence (LDAP, MYSQL or PLSQL whichever applicable ) </li><li>File - stored as a file</li></ul>
  </td></tr>
 <tr><td> Interactive </td><td>
-<ul><li>Web - web application</li><li>native - mobile application</li></ul>
+<ul><li>Web - web application</li><li>native - mobile application</li><li>both</li></ul>
  </td></tr>
 <tr><td> Custom properties</td><td>Key - value pairs for configurable parameters like Third Party API keys, location of configuration files etc </td></tr>
  </table>
