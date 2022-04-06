@@ -190,4 +190,4 @@ To add or modify a script first, we need to create the script's python file (e.g
   "internal": false
 }
 ```
-## Add or Modify a script
+## Add, Modify and Delete a script
