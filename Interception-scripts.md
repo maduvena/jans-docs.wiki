@@ -26,6 +26,8 @@ Steps:
 ```
 <Set name="extraClasspath">/opt/gluu/jetty/oxauth/custom/libs/library-name.jar</Set>
 ```
+3. Restart jans-auth service
+`systemctl restart jans-auth` 
 
 # Types of Interception scripts in Jans server
 Custom scripts are classified into various types, each of which represents a feature of the Jans server and is described by a java interface whose methods should be overridden to implement your business case.
