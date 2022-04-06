@@ -193,5 +193,7 @@ To add or modify a script first, we need to create the script's python file (e.g
 ```
 ## Add, Modify and Delete a script
 
+ 
+
 # Client specific implementations
 # FAQs and troubleshooting
