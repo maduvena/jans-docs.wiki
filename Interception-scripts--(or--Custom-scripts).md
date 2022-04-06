@@ -4,7 +4,7 @@
 1. [Implementation language - Jython](https://github.com/maduvena/jans-docs/wiki/Interception-scripts---Custom-scripts#implementation-language---jython)
 1. [Types of Interception scripts in Jans server]()
 1. [Common methods in any Custom script]()
-1. Properties of a custom script
+1. Configurable properties of a custom script
 1. CRUD operations for custom scripts
 1. Client specific implementations
 1. FAQs and troubleshooting
@@ -96,5 +96,6 @@ Listed below, are custom scripts classified into various types, each of which re
 
 * `getApiVersion(self, configurationAttributes, customScript)` : The getApiVersion method allows API changes in order to do transparent migration from an old script to a new API. Only include the customScript variable if the value for getApiVersion is greater than 10
 
+# Configurable properties of a custom script
 
  
