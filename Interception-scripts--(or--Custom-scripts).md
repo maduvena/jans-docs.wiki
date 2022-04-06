@@ -73,7 +73,7 @@ Install your library with `/opt/jython-<version>/bin/pip install <library_name> 
 `systemctl restart jans-auth` 
 
 # Types of Interception scripts in Jans server
-Custom scripts are classified into various types, each of which represents a feature of the Jans server that can be extended as per the business need. Each script type is described by a java interface whose methods should be overridden to implement your business case.
+Listed below, are custom scripts classified into various types, each of which represents a feature of the Jans server that can be extended as per the business need. Each script type is described by a java interface whose methods should be overridden to implement your business case. 
 1. Person Authentication 
 1. Consent Gathering
 1. User Registration
