@@ -17,14 +17,27 @@ Scripts can easily be upgraded and doesn't require forking the Jans Server code.
 Interception scripts are written in [Jython](http://www.jython.org/), enabling Java or Python libraries to be imported. While the syntax of the script requires Python, most of the functionality can be written in Java.
 
 ## Using Python libraries
+### Caution:
+1. You can only use libraries (packages and modules) that are written in **Pure Python**. Importing a Python class which is a wrapper around a library written in C is not supported by the Jans server. As an example, the psycopg2 library used to connect to PostgreSQL from Python. Since it is a C wrapper around libpq, it won't work with Jython.  
 
-You can only use libraries that are written in **Pure Python**. As an example, importing a Python class which is a wrapper around a library written in C is not supported by the Jans server.
+1. Python 3 packages / modules are not supported.
 
-Pure Python libraries can also be added to /opt/jans/python/libs
+### Steps:
+1. Pure Python libraries should be added to `/opt/jans/python/libs`
 
+Using pip to install additional Python packages#
+Sometimes, it saves time to use an existing Python package and the way to install it is with pip. 
+
+In order to install additional modules via pip , do the following:
+
+Find out about your Jython version first. cd into the /opt directory in your Gluu Server container and run ls. A directory named jython-<version> should be listed too where <version> will correspond to the Jython version. Note the version.
+Open the file /etc/gluu/conf/gluu.properties and look for the line starting with pythonModulesDir=. Append the value /opt/jython-<version>/Lib/site-packages to any existing value. Each value is separater by a colon (:). It should look something like this pythonModulesDir=/opt/gluu/python/libs:/opt/jython-2.7.2a/Lib/site-packages
+Run the following command /opt/jython-<version>/bin/jython -m ensurepip
+Install your library with /opt/jython-<version>/bin/pip install <library_name> where <library_name> is the name of the library to install.
+Restart the oxauth service.
 
 ## Using Java libraries
-Steps:
+### Steps:
 1. Add library jars to `/opt/jans/jetty/jans-auth/custom/libs/`
 2. Edit /opt/jans/jetty/jans-auth/webapps/oxauth.xml and add the following line replacing the word `library-name` with the actual name of the library:
 ```
