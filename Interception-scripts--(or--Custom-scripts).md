@@ -86,7 +86,8 @@ Listed below, are custom scripts classified into various types, each of which re
 1. SCIM
 1. Inrospection
 1. Resource Owner Password Credentials
-
+1. UMA 2 RPT Authorization Policies
+1. UMA 2 Claims-Gathering
 
 
 # Common methods in any Custom script
