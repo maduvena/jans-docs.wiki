@@ -114,3 +114,42 @@ Listed below, are custom scripts classified into various types, each of which re
  </table>
 
 # CRUD operations for custom scripts using jans-cli
+
+## Basic schema of a custom script
+Command:
+
+`/opt/jans/jans-cli/config-cli.py --schema /components/schemas/CustomScript `
+
+Output:
+```
+{
+  "dn": null,
+  "inum": null,
+  "name": "string",
+  "aliases": [],
+  "description": null,
+  "script": "string",
+  "scriptType": "IDP",
+  "programmingLanguage": "PYTHON",
+  "moduleProperties": {
+    "value1": null,
+    "value2": null,
+    "description": null
+  },
+  "configurationProperties": {
+    "value1": null,
+    "value2": null,
+    "description": null,
+    "hide": true
+  },
+  "level": "integer",
+  "revision": 0,
+  "enabled": false,
+  "scriptError": {
+    "raisedAt": null,
+    "stackTrace": null
+  },
+  "modified": false,
+  "internal": false
+}
+```
