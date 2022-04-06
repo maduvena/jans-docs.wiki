@@ -25,16 +25,13 @@ Interception scripts are written in [Jython](http://www.jython.org/), enabling J
 ### Steps:
 1. Pure Python libraries should be added to `/opt/jans/python/libs`
 
-Using pip to install additional Python packages#
-Sometimes, it saves time to use an existing Python package and the way to install it is with pip. 
+2. Using pip to install additional Python packages: 
 
-In order to install additional modules via pip , do the following:
-
-Find out about your Jython version first. cd into the /opt directory in your Gluu Server container and run ls. A directory named jython-<version> should be listed too where <version> will correspond to the Jython version. Note the version.
-Open the file /etc/gluu/conf/gluu.properties and look for the line starting with pythonModulesDir=. Append the value /opt/jython-<version>/Lib/site-packages to any existing value. Each value is separater by a colon (:). It should look something like this pythonModulesDir=/opt/gluu/python/libs:/opt/jython-2.7.2a/Lib/site-packages
-Run the following command /opt/jython-<version>/bin/jython -m ensurepip
-Install your library with /opt/jython-<version>/bin/pip install <library_name> where <library_name> is the name of the library to install.
-Restart the oxauth service.
+* Find out about your Jython version first. cd into the /opt directory in your Jans Server container and run ls. A directory named jython-<version> should be listed too where <version> will correspond to the Jython version. Note the version.
+* Open the file /etc/jans/conf/jans.properties and look for the line starting with pythonModulesDir=. Append the value /opt/jython-<version>/Lib/site-packages to any existing value. Each value is separater by a colon (:). It should look something like this ` pythonModulesDir=/opt/jans/python/libs:/opt/jython-2.7.2a/Lib/site-packages` 
+Run the following command ` /opt/jython-<version>/bin/jython -m ensurepip `
+Install your library with `/opt/jython-<version>/bin/pip install <library_name> ` where <library_name> is the name of the library to install.
+* Restart the jans-auth service : `systemctl restart jans-auth`
 
 ## Using Java libraries
 ### Steps:
