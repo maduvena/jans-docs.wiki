@@ -1,6 +1,6 @@
 # Contents
 1. [Overview]()
-1. Sample Interception script
+1. Pseudo code to understand Interception scripts
 1. [Implementation language - Jython](https://github.com/maduvena/jans-docs/wiki/Interception-scripts---Custom-scripts#implementation-language---jython)
 1. [Types of Interception scripts in Jans server]()
 1. [Common methods in any Custom script]()
@@ -14,7 +14,7 @@
 Interception scripts (or custom scripts)  allow you to define custom business logic for various features offered by the Jans server - implenting a 2FA authentication method, consent gathering, client registration, adding business specific claims to ID token or Access_token to name a few.
 Scripts can easily be upgraded and doesn't require forking the Jans Server code. 
 
-# Sample Interception script
+# Pseudo code to understand Interception scripts
 
 # Implementation language - Jython
 Interception scripts are written in [Jython](http://www.jython.org/), enabling Java or Python libraries to be imported. While the syntax of the script requires Python, most of the functionality can be written in Java.
