@@ -15,7 +15,7 @@ Interception scripts (or custom scripts)  allow you to define custom business lo
 Scripts can easily be upgraded and doesn't require forking the Jans Server code. 
 
 # Pseudo code to understand Interception scripts
-As an example lets assume that we are implementing an Openbanking Identity platform and we have to add add custom claims openbanking_intent_id to the ID token, a sample custom script with this business logic will look like this:
+As an example lets assume that we are implementing an Openbanking Identity platform and we have to add business specific claims say openbanking_intent_id to the ID token, a sample custom script with this business logic will look like this:
 ```
 class UpdateToken(UpdateTokenType):
     def __init__(self, currentTimeMillis):
