@@ -16,7 +16,7 @@ Scripts can easily be upgraded and doesn't require forking the Jans Server code.
 # Implementation language - Jython
 Interception scripts are written in [Jython](http://www.jython.org/), enabling Java or Python libraries to be imported. While the syntax of the script requires Python, most of the functionality can be written in Java.
 
-## Using Python libraries
+## Using Python libraries in a script:
 ### Caution:
 1. You can only use libraries (packages and modules) that are written in **Pure Python**. Importing a Python class which is a wrapper around a library written in C is not supported by the Jans server. As an example, the psycopg2 library used to connect to PostgreSQL from Python. Since it is a C wrapper around libpq, it won't work with Jython.  
 
@@ -33,7 +33,7 @@ Run the following command ` /opt/jython-<version>/bin/jython -m ensurepip `
 Install your library with `/opt/jython-<version>/bin/pip install <library_name> ` where <library_name> is the name of the library to install.
 * Restart the jans-auth service : `systemctl restart jans-auth`
 
-## Using Java libraries
+## Using Java libraries in a script:
 ### Steps:
 1. Add library jars to `/opt/jans/jetty/jans-auth/custom/libs/`
 2. Edit /opt/jans/jetty/jans-auth/webapps/oxauth.xml and add the following line replacing the word `library-name` with the actual name of the library:
