@@ -3,7 +3,7 @@
 1. Pseudo code to understand Interception scripts
 1. [Implementation language - Jython](https://github.com/maduvena/jans-docs/wiki/Interception-scripts---Custom-scripts#implementation-language---jython)
 1. [Types of Interception scripts in Jans server]()
-1. [Common methods in any Custom script]()
+1. [Mandatory methods in any Custom script]()
 1. Configurable properties of a custom script
 1. Operations on custom scripts using jans-cli
 1. Client specific implementations
@@ -90,7 +90,7 @@ Listed below, are custom scripts classified into various types, each of which re
 1. UMA 2 Claims-Gathering
 
 
-# Common methods in any Custom script
+# Mandatory methods in any Custom script
 * `init(self, customScript, configurationAttributes)` :	This method is only called once during the script initialization (or jans-auth service restarts). It can be used for global script initialization, initiate objects etc
 
 * `destroy(self, configurationAttributes)`:	This method is called when a custom script fails to initialize or upon jans-auth service restarts. It can be used to free resource and objects created in the init() method
