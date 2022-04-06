@@ -120,7 +120,8 @@ Jans-cli supports the following six operations on custom scripts:
 1. `get-config-scripts`, gets a list of custom scripts.
 2. `post-config-scripts`, adds a new custom script.
 3. `put-config-scripts`, updates a custom script.
-4. `get-config-scripts-by-type`, requires an argument `--url-suffix TYPE: ______`.  You can specify the following types: PERSON_AUTHENTICATION, INTROSPECTION, RESOURCE_OWNER_PASSWORD_CREDENTIALS, APPLICATION_SESSION, CACHE_REFRESH, UPDATE_USER, USER_REGISTRATION, CLIENT_REGISTRATION, ID_GENERATOR, UMA_RPT_POLICY, UMA_RPT_CLAIMS, UMA_CLAIMS_GATHERING, CONSENT_GATHERING, DYNAMIC_SCOPE, SPONTANEOUS_SCOPE, END_SESSION, POST_AUTHN, SCIM, CIBA_END_USER_NOTIFICATION, PERSISTENCE_EXTENSION, IDP, or UPDATE_TOKEN. 
+4. `get-config-scripts-by-type`, requires an argument `--url-suffix TYPE: ______`.  
+    You can specify the following types: PERSON_AUTHENTICATION, INTROSPECTION, RESOURCE_OWNER_PASSWORD_CREDENTIALS, APPLICATION_SESSION, CACHE_REFRESH, UPDATE_USER, USER_REGISTRATION, CLIENT_REGISTRATION, ID_GENERATOR, UMA_RPT_POLICY, UMA_RPT_CLAIMS, UMA_CLAIMS_GATHERING, CONSENT_GATHERING, DYNAMIC_SCOPE, SPONTANEOUS_SCOPE, END_SESSION, POST_AUTHN, SCIM, CIBA_END_USER_NOTIFICATION, PERSISTENCE_EXTENSION, IDP, or UPDATE_TOKEN. 
 5. `get-config-scripts-by-inum`, requires an argument `--url-suffix inum: _____`
 6. `delete-config-scripts-by-inum`, requires an argument `--url-suffix inum: _____`
 
