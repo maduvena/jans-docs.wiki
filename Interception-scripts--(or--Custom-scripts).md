@@ -1,5 +1,6 @@
 # Contents
 1. [Overview]()
+1. Sample Interception script
 1. [Implementation language - Jython](https://github.com/maduvena/jans-docs/wiki/Interception-scripts---Custom-scripts#implementation-language---jython)
 1. [Types of Interception scripts in Jans server]()
 1. [Common methods in any Custom script]()
