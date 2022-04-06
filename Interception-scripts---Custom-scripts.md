@@ -3,11 +3,13 @@
 1. Written in Jython
 1. [Types of Interception scripts in Jans server]()
 1. [Common methods in any Custom script]()
+1. Properties of a custom script
+1. CRUD operations for custom scripts
 1. Client specific implementations
 
 # Overview
 
-Interception scripts allow you to define custom business logic for various features offered by the Jans server - Authentication, consent gathering, client registration, adding business specific claims to ID token or Access_token to name a few.
+Interception scripts (or custom scripts)  allow you to define custom business logic for various features offered by the Jans server - Authentication, consent gathering, client registration, adding business specific claims to ID token or Access_token to name a few.
 Scripts can easily be upgraded and doesn't require forking the Jans Server code. 
 
 # Implementation language - Jython
