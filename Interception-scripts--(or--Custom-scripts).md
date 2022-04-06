@@ -5,7 +5,7 @@
 1. [Types of Interception scripts in Jans server]()
 1. [Common methods in any Custom script]()
 1. Configurable properties of a custom script
-1. CRUD operations for custom scripts using jans-cli
+1. Operations on custom scripts using jans-cli
 1. Client specific implementations
 1. FAQs and troubleshooting
 
