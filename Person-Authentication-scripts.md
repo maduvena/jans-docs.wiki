@@ -7,6 +7,7 @@
 
 
 
+
 # Overview
 
 
@@ -17,6 +18,11 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 # Testing a custom script
 # Redirecting to a third party application for authentication
 # Examples
+* Social login - Google
+* Security key as an authentication credential
+* OTP on an app as authentication credential
+* SMS on mobile 
+* OTP on email
 
 
 
