@@ -74,6 +74,20 @@ Install your library with `/opt/jython-<version>/bin/pip install <library_name> 
 
 # Types of Interception scripts in Jans server
 Custom scripts are classified into various types, each of which represents a feature of the Jans server that can be extended as per the business need. Each script type is described by a java interface whose methods should be overridden to implement your business case.
+1. Person Authentication 
+1. Consent Gathering
+1. User Registration
+1. Update User
+1. Client Registration
+1. Dynamic scopes
+1. ID Generator
+1. Cache Refresh
+1. Session Management
+1. SCIM
+1. Inrospection
+1. Resource Owner Password Credentials
+
+
 
 # Common methods in any Custom script
 * `init(self, customScript, configurationAttributes)` :	This method is only called once during the script initialization (or jans-auth service restarts). It can be used for global script initialization, initiate objects etc
