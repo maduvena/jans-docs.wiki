@@ -15,7 +15,33 @@ Interception scripts (or custom scripts)  allow you to define custom business lo
 Scripts can easily be upgraded and doesn't require forking the Jans Server code. 
 
 # Pseudo code to understand Interception scripts
+As an example lets assume that we are implementing an Openbanking Identity platform and we have to add add custom claims openbanking_intent_id to the ID token, a sample custom script with this business logic will look like this:
+```
+class UpdateToken(UpdateTokenType):
+    def __init__(self, currentTimeMillis):
+        self.currentTimeMillis = currentTimeMillis
 
+    def init(self, customScript, configurationAttributes):
+        < initialization code comes here > 
+        return True
+
+    def destroy(self, configurationAttributes):
+        < clean up code comes here>
+        return True
+
+    def getApiVersion(self):
+        return <version number>
+
+   def modifyIdToken(self, jsonWebResponse, context):
+
+       Step1: <get openbanking_intent_id from session >
+              sessionId = context.getSession()
+              openbanking_intent_id = sessionId.getSessionAttributes().get("openbanking_intent_id ")   
+    
+       Step2: <add custom claims to ID token here>
+              jsonWebResponse.getClaims().setClaim("openbanking_intent_id ", openbanking_intent_id )
+                
+```
 # Implementation language - Jython
 Interception scripts are written in [Jython](http://www.jython.org/), enabling Java or Python libraries to be imported. While the syntax of the script requires Python, most of the functionality can be written in Java.
 
