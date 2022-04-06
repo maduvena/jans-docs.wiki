@@ -163,7 +163,6 @@ Output:
   "internal": false
 }
 ```
-## Add or Modify a script
 To add or modify a script first, we need to create the script's python file (e.g. /tmp/sample.py) and then create a JSON file by following the above schema and update the fields as :
 
 /tmp/sample.json
@@ -191,3 +190,4 @@ To add or modify a script first, we need to create the script's python file (e.g
   "internal": false
 }
 ```
+## Add or Modify a script
