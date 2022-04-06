@@ -16,11 +16,16 @@ Interception scripts are written in [Jython](http://www.jython.org/), enabling J
 
 You can only use libraries that are written in **Pure Python**. As an example, importing a Python class which is a wrapper around a library written in C is not supported by the Jans server.
 
+Pure Python libraries can also be added to /opt/jans/python/libs
 
 
 ## Using Java libraries
-
-While the syntax of the script requires Python, most of the functionality can be written in Java.
+Steps:
+1. Add library jars to `/opt/jans/jetty/jans-auth/custom/libs/`
+2. Edit /opt/jans/jetty/jans-auth/webapps/oxauth.xml and add the following line replacing the word `library-name` with the actual name of the library:
+```
+<Set name="extraClasspath">/opt/gluu/jetty/oxauth/custom/libs/library-name.jar</Set>
+```
 
 # Types of Interception scripts in Jans server
 Custom scripts are classified into various types, each of which represents a feature of the Jans server and is described by a java interface whose methods should be overridden to implement your business case.
