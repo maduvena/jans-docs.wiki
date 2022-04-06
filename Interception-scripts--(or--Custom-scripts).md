@@ -163,3 +163,30 @@ Output:
   "internal": false
 }
 ```
+To add or modify a script first, we need to create the script's python file (e.g. /tmp/sample.py) and then create a JSON file by following the above schema and update the fields as :
+
+/tmp/sample.json
+```
+{
+  "name": "mySampleScript",
+  "aliases": null,
+  "description": "This is a sample script",
+  "script": "_file /tmp/sample.py",
+  "scriptType": "PERSON_AUTHENTICATION",
+  "programmingLanguage": "PYTHON",
+  "moduleProperties": [
+    {
+      "value1": "mayvalue1",
+      "value2": "myvalues2",
+      "description": "description for property"
+    }
+  ],
+  "configurationProperties": null,
+  "level": 1,
+  "revision": 0,
+  "enabled": false,
+  "scriptError": null,
+  "modified": false,
+  "internal": false
+}
+```
