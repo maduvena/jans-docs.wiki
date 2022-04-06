@@ -6,6 +6,7 @@
 1. Properties of a custom script
 1. CRUD operations for custom scripts
 1. Client specific implementations
+1. FAQs and troubleshooting
 
 # Overview
 
