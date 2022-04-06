@@ -16,7 +16,8 @@
 The authentication flow in the Jans Server is driven by the openID spec. The authorization request to the OP (Jans server) contains an optional query parameter called acr_values which is used by the OP to pick an interception script.
 
 # Components of a custom script
-# Testing a custom script
+
+# Testing an authentication flow
 # Redirecting to a third party application for authentication
 # Examples
 * Social login - Google
@@ -25,7 +26,6 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 * SMS on mobile 
 * OTP on email
 
-# Testing an authentication flow
 
 
 
