@@ -4,6 +4,7 @@
 1. Testing a custom script
 1. Redirecting to a third party application for authentication
 1. Examples
+1. FAQ and troubleshooting
 
 
 
