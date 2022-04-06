@@ -14,7 +14,7 @@ Interception scripts are written in [Jython](http://www.jython.org/), enabling J
 
 ## Using Python libraries
 
-You can only use libraries that are written in **Pure Python**. In other words, importing a Python class which is a wrapper around a library written in C is not supported by the Jans server.
+You can only use libraries that are written in **Pure Python**. As an example, importing a Python class which is a wrapper around a library written in C is not supported by the Jans server.
 
 
 
