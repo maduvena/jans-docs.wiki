@@ -12,7 +12,12 @@
 # Overview
 
 The authentication flow in the Jans Server is driven by the openID spec. The authorization request to the OP (Jans server) contains an optional query parameter called acr_values which is used by the OP to pick an interception script which will be run when `/authorize` endpoint (Authentication flow) is invoked.
-<p>Typically, a `PersonAuthenticationType` script can be used to introduce a new 2FA authentication mechanism, customise multistep authentication, offer Social logins, proactively perform fraud detection, alert users etc.
+<p>Typically, a `PersonAuthenticationType` script can be used to:
+* introduce a new 2FA authentication mechanism
+* customise multistep authentication
+* offer Social logins
+* proactively perform fraud detection
+* alert users etc.
 
 # Components of a custom script
 
