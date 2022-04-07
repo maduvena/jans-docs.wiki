@@ -227,8 +227,8 @@ These commands to print the details are important, as using them we can get the 
 ``` 
 /opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-type --url-suffix type:INTROSPECTION 
 ```
-| :memo:        Incase the AS's Access token is bound to the client's MTLS certificate, you need to add the certificate and key files to the above commands. E.g: `/opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/sampleadd.json 
--cert-file sampleCert.pem -key-file sampleKey.key` |
+:memo: **Note:** Incase the AS's Access token is bound to the client's MTLS certificate, you need to add the certificate and key files to the above commands. E.g: `/opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/sampleadd.json 
+-cert-file sampleCert.pem -key-file sampleKey.key` 
 
 
 # Client specific implementations
