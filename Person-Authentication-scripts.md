@@ -21,11 +21,24 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 
 # Components of a custom script
 
-# Uses of Person Authentication script
+# Examples of Person Authentication script
 ## Offer a 2FA authentication mechanism
+1. FIDO2
+2. SMS OTP - Twilio
+3. Email OTP 
+4. 
+
 ## Customise multistep authentication
+1. Redirect to previous step
+
 ## Social logins
+1. Facebook
+2. Google
+3. Apple
+
 ## Proactively perform fraud detection
+1. Impossible travel
+
 # Testing an authentication flow
 # Redirecting to a third party application for authentication
 # Examples
