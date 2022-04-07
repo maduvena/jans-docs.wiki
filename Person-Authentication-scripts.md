@@ -17,10 +17,15 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 * customise multistep authentication
 * offer Social logins
 * proactively perform fraud detection
-* alert users etc.
+
 
 # Components of a custom script
 
+# Uses of Person Authentication script
+## Offer a 2FA authentication mechanism
+## Customise multistep authentication
+## Social logins
+## Proactively perform fraud detection
 # Testing an authentication flow
 # Redirecting to a third party application for authentication
 # Examples
