@@ -193,7 +193,40 @@ To add or modify a script first, we need to create the script's python file (e.g
 ```
 ## Add, Modify and Delete a script
 
- 
+The following command will add a new script with details given in /tmp/sample.json file. __The jans-cli will generate a unique inum of this new script if we skip inum in the json file.__ 
+``` 
+/opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/sampleadd.json 
+```
+The following command will modify/update the existing script with details given in /tmp/samplemodify.json file. __Remember to set inum field in samplemodify.json to the inum of the script to update.__ 
+
+``` 
+/opt/jans/jans-cli/config-cli.py --operation-id put-config-scripts --data /tmp/samplemodify.json 
+```
+
+To delete a custom script by its inum, use the following command: 
+
+``` 
+/opt/jans/jans-cli/config-cli.py --operation-id delete-config-scripts-by-inum --url-suffix inum:SAMPLE-TEST-INUM 
+```
+
+### List existing custom scripts
+These commands to print the details are important, as using them we can get the inum of these scripts which is required to perform update or delete operation.
+
+1. The following command will display the details of all the existing custom scripts. This will be helpful to get the inum of scripts to perform the update and delete operation. 
+``` 
+/opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts 
+```
+
+2. Following command displays the details of selected custom script (by inum). 
+
+``` 
+/opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-inum --url-suffix inum:_____  
+```
+
+3. Use the following command to display the details of existing custom scripts of a given type (for example: INTROSPECTION). 
+``` 
+/opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-type --url-suffix type:INTROSPECTION 
+```
 
 # Client specific implementations
 # FAQs and troubleshooting
