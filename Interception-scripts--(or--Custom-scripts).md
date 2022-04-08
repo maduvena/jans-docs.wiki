@@ -1,8 +1,8 @@
 # Contents
 1. [Overview]()
+1. Types of Interception scripts in Jans server
 1. An example 
 1. [Implementation language - Jython](https://github.com/maduvena/jans-docs/wiki/Interception-scripts---Custom-scripts#implementation-language---jython)
-1. [Types of Interception scripts in Jans server]()
 1. [Mandatory methods in any Custom script]()
 1. Configurable properties of a custom script
 1. Operations on custom scripts using jans-cli
@@ -13,6 +13,23 @@
 
 Interception scripts (or custom scripts)  allow you to define custom business logic for various features offered by the Jans server like implementing a 2FA authentication method, consent gathering, client registration, adding business specific claims to ID token or Access token to name a few.
 Scripts can easily be upgraded and doesn't require forking the Jans Server code or re-building it. 
+
+# Types of Interception scripts in Jans server
+Listed below, are custom scripts classified into various types, each of which represents a feature of the Jans server that can be extended as per the business need. Each script type is described by a java interface whose methods should be overridden to implement your business case. 
+1. [Person Authentication](https://github.com/maduvena/jans-docs/wiki/Person-Authentication-scripts) 
+1. Consent Gathering
+1. User Registration
+1. Update User
+1. Client Registration
+1. Dynamic scopes
+1. ID Generator
+1. Cache Refresh
+1. Session Management
+1. SCIM
+1. Inrospection
+1. Resource Owner Password Credentials
+1. UMA 2 RPT Authorization Policies
+1. UMA 2 Claims-Gathering
 
 # An example
 The example below is only meant to convey the concept, we will cover the details in later parts of the documentation.
@@ -73,22 +90,7 @@ Install your library with `/opt/jython-<version>/bin/pip install <library_name> 
 3. Restart jans-auth service
 `systemctl restart jans-auth` 
 
-# Types of Interception scripts in Jans server
-Listed below, are custom scripts classified into various types, each of which represents a feature of the Jans server that can be extended as per the business need. Each script type is described by a java interface whose methods should be overridden to implement your business case. 
-1. [Person Authentication](https://github.com/maduvena/jans-docs/wiki/Person-Authentication-scripts) 
-1. Consent Gathering
-1. User Registration
-1. Update User
-1. Client Registration
-1. Dynamic scopes
-1. ID Generator
-1. Cache Refresh
-1. Session Management
-1. SCIM
-1. Inrospection
-1. Resource Owner Password Credentials
-1. UMA 2 RPT Authorization Policies
-1. UMA 2 Claims-Gathering
+
 
 
 # Mandatory methods in any Custom script
