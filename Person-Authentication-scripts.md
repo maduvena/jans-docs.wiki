@@ -42,15 +42,16 @@ Following is a high-level diagram depicting a typical flow - user authentication
 You can copy paste this sequence in [https://sequencediagram.org/](https://sequencediagram.org/)
 ```
 title Social login sign-in 
-
 Jans AS<-User agent: Invoke /authorize endpoint
 Jans AS->User agent: Present login screen with button to enable to sing-in to Social login site(e.g Sign in to Google)
 User agent->Jans AS: click on Sign-in button
 Jans AS->Social login Identity Provider:Redirects login request to IDP
-note over User agent, Social login Identity Provider: multistep authentication end
+
+loop n times - (multistep authentication)
 Social login Identity Provider->User agent:present login screen
 User agent->Social login Identity Provider:present credentials
-note over User agent, Social login Identity Provider: multistep authentication complete end
+end
+
 Social login Identity Provider->Jans AS: return ID token
 Jans AS->Jans AS: validate the ID token, persist unique user identifier (primary key) in JANS
 Jans AS->User agent:create user session
