@@ -1,6 +1,6 @@
 # Contents
 1. [Overview]()
-1. Pseudo code to understand Interception scripts
+1. An example 
 1. [Implementation language - Jython](https://github.com/maduvena/jans-docs/wiki/Interception-scripts---Custom-scripts#implementation-language---jython)
 1. [Types of Interception scripts in Jans server]()
 1. [Mandatory methods in any Custom script]()
@@ -14,7 +14,7 @@
 Interception scripts (or custom scripts)  allow you to define custom business logic for various features offered by the Jans server like implementing a 2FA authentication method, consent gathering, client registration, adding business specific claims to ID token or Access token to name a few.
 Scripts can easily be upgraded and doesn't require forking the Jans Server code or re-building it. 
 
-# Pseudo code to understand Interception scripts
+# An example
 The example below is only meant to convey the concept, we will cover the details in later parts of the documentation.
 Suppose, we are implementing an Openbanking Identity platform and we have to add business specific claims say openbanking_intent_id to the ID token. The custom script which will help us accomplish our goal is of the type `UpdateTokenType` where the `modifyIdToken` method has to be implemented. A sample custom script with this business logic will be as stated below :
 ```
