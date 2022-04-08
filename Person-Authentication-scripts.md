@@ -55,7 +55,7 @@ Social login Identity Provider->Jans AS: return ID token
 Jans AS->Jans AS: validate the ID token, persist unique user identifier (primary key) in JANS
 Jans AS->User agent:create user session
 ```
-[!Social Sign-In](https://github.com/maduvena/jans-docs/blob/main/images/SocialSignIn.png)
+![Social Sign-In](https://github.com/maduvena/jans-docs/blob/main/images/SocialSignIn.png)
 
 
 ## Proactively perform fraud detection
