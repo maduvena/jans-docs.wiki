@@ -34,7 +34,7 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 ## Social logins
 You can use a `PersonAuthenticationType` script to allow users to sign using credentials from popular Social Identity providers like Facebook, Google and Apple. After users authenticate, we provision their Social Identity Provider credentials into the Jans-auth server. No additional username, password, credentials are needed for this user.
 1. Facebook
-2. Google
+2. [Google](https://github.com/maduvena/jans-docs/wiki/Google-Authentication-Script)
 3. Apple
 
 Following is a high-level diagram depicting a typical flow - user authentication on a Social Identity Platform and subsequent user provisioning on Jans-Auth server. 
