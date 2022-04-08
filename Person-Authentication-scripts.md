@@ -39,6 +39,31 @@ You can use a `PersonAuthenticationType` script to allow users to sign using cre
 
 Following is a high-level diagram depicting a typical flow - user authentication on a Social Identity Platform and subsequent user provisioning on Jans-Auth server. 
 
+You can copy paste this sequence in [https://sequencediagram.org/](https://sequencediagram.org/)
+```
+title Social login sign-in 
+
+Jans AS<-User agent: Invoke /authorize endpoint
+
+Jans AS->User agent: Present login screen with button to enable to sing-in to Social login site(e.g Sign in to Google)
+
+User agent->Jans AS: click on Sign-in button
+Jans AS->Social login Identity Provider:Redirects login request to IDP
+
+
+note over User agent, Social login Identity Provider: multistep authentication end
+Social login Identity Provider->User agent:present login screen
+User agent->Social login Identity Provider:present credentials
+
+note over User agent, Social login Identity Provider: multistep authentication complete end
+
+Social login Identity Provider->Jans AS: return ID token
+
+Jans AS->Jans AS: validate the ID token, persist unique user identifier (primary key) in JANS
+
+Jans AS->User agent:create user session
+```
+
 ## Proactively perform fraud detection
 1. Impossible travel
 
