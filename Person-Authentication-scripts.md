@@ -32,7 +32,7 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 1. Redirect to previous step
 
 ## Social logins
-Jans-auth server allows users to sign in to your app using credentials from popular Social Identity providers like Facebook, Google and Apple. After users authenticate, we provision their Social Identity Provider credentials into the Jans-auth server. No additional username, password, credentials are needed for this user.
+You can use a `PersonAuthenticationType` script to allows users to sign using credentials from popular Social Identity providers like Facebook, Google and Apple. After users authenticate, we provision their Social Identity Provider credentials into the Jans-auth server. No additional username, password, credentials are needed for this user.
 1. Facebook
 2. Google
 3. Apple
