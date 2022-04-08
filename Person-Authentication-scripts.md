@@ -1,6 +1,6 @@
 # Contents
 1. [Overview](https://github.com/maduvena/jans-docs/wiki/_new#overview)
-1. [Components of a person authentication script]()
+1. [Components of a PersonAuthenticationType script]()
 1. Testing an authentication flow
 1. Redirecting to a third party application for authentication
 1. Examples
@@ -17,7 +17,7 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 * proactively perform fraud detection
 
 
-# Components of a custom script
+# Components of a PersonAuthenticationType script 
 
 
 
