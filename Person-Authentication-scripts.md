@@ -1,6 +1,7 @@
 # Contents
 1. [Overview](https://github.com/maduvena/jans-docs/wiki/_new#overview)
 1. [Components of a PersonAuthenticationType script]()
+1. Default authentication mechanism
 1. Testing an authentication flow
 1. Redirecting to a third party application for authentication
 1. Examples
