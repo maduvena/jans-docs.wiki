@@ -1,6 +1,7 @@
 # Contents
 1. [Overview](https://github.com/maduvena/jans-docs/wiki/_new#overview)
 1. [Components of a PersonAuthenticationType script]()
+1. Features offered in Jans-Auth server 
 1. Default authentication mechanism
 1. Testing an authentication flow
 1. Redirecting to a third party application for authentication
@@ -22,7 +23,7 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 
 
 
-# Examples of Person Authentication script
+# Features offered in Jans-Auth server 
 ## Offer a 2FA authentication mechanism
 1. FIDO2
 2. SMS OTP - Twilio
