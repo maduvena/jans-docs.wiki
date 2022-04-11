@@ -57,7 +57,8 @@ To update this setting in Jans persistence, follow this [link](https://github.co
 
 ### Enable Google Script as default authentication script:
 
-Use this [link](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-default-authentication-method.md) to enable google as the default authentication method.
+Use this [link](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-default-authentication-method.md) as a reference.
+
 Steps:
 1. Create a file say `google-auth-default.json` with the following contents
 ```
