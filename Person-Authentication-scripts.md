@@ -21,16 +21,14 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 
 # Components of a PersonAuthenticationType script 
 
-
-
 # Features offered in Jans-Auth server 
-## Offer a 2FA authentication mechanism
+## 2FA authentication mechanisms
 1. FIDO2
 2. SMS OTP - Twilio
 3. Email OTP 
 4. 
 
-## Customise multistep authentication
+## Multistep authentication
 1. Redirect to previous step
 
 ## Social logins
