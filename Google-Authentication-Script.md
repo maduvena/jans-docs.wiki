@@ -53,34 +53,23 @@ The custom script has the following properties:
 |-----------------------|-------------------------------|---------------|
 |`google_creds_file`		|Details of the client created on https://console.cloud.google.com/apis/credentials. See [this](https://github.com/maduvena/jans-docs/wiki/Google-Authentication-Script/_edit#download-google-client-json-file) step.		| `/etc/certs/google_client_secret.json`|
 
-### Enable Google Script using Admin Console
+To update this setting in Jans persistence, follow this [link](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-custom-scripts.md#update-an-existing-custom-script) 
 
-Follow the steps below to enable SMS OTP authentication:
+### Enable Google Script as default authentication script:
 
-1. Navigate to `Admin` > `Scripts`   
-
-1. Find the `google` script.
-
-
-
-1. Populate the properties table :    
-
-   - `google_creds_file`: `/etc/certs/google_client_secret.json`.   
-
-1. Enable the script by checking the box 
-
-1. Scroll to the bottom of the page and click `Update`
-
-
+Use this [link](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-default-authentication-method.md) to enable google as the default authentication method.
+Steps:
+1. Create a file say `google-auth-default.json` with the following contents
+```
+{
+  "defaultAcr": "google"
+}
+```
+2.Update the default authentication method to Google Sign-in
+```
+/opt/jans/jans-cli/config-cli.py --operation-id put-acrs --data /tmp/google-auth-default.json
+```
 
 !!! Note 
-    To make sure OTP SMS has been enabled successfully, you can check your Gluu Server's OpenID Connect configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. Find `"acr_values_supported":` and you should see `"google"`. 
+    To make sure `google` has been enabled successfully as a default authentication method, you can check your Gluu Server's OpenID Connect configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. Find `"acr_values_supported":` and you should see `"google"`. 
 
-### Make Google the Default Authentication mechanism
-If `google` should be the default authentication mechanism, follow these instructions: 
-
-1. Navigate to `OAuth Server` > `Configuration` > `Defaults` > `ACR and Logging`. 
-
-1. Select the `Default Authentication Method(Acr):` to `google`. 
-
-1. Click Save    
