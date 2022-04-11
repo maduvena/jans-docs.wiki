@@ -1,6 +1,6 @@
 # Contents
 1. [Overview](https://github.com/maduvena/jans-docs/wiki/_new#overview)
-1. [Components of a PersonAuthenticationType script]()
+1. [Writing a PersonAuthenticationType script]()
 1. Features offered in Jans-Auth server 
 1. Default authentication mechanism
 1. Testing an authentication flow
@@ -19,7 +19,7 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 * proactively perform fraud detection and block the user.
 
 
-# Components of a PersonAuthenticationType script 
+# Writing a PersonAuthenticationType script 
 ![Flow chart](https://github.com/maduvena/jans-docs/blob/main/images/PersonAuthenticationFlow.png)
 
 ```
