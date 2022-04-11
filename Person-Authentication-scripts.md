@@ -16,7 +16,7 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 * introduce a new 2FA authentication mechanism
 * customise multistep authentication
 * offer Social logins
-* proactively perform fraud detection
+* proactively perform fraud detection and block the user.
 
 
 # Components of a PersonAuthenticationType script 
