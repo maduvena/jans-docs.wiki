@@ -22,6 +22,9 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 # Writing a PersonAuthenticationType script 
 ![Flow chart](https://github.com/maduvena/jans-docs/blob/main/images/PersonAuthenticationFlow.png)
 
+## Important methods:
+
+## Psuedo code: 
 ```
 
 
