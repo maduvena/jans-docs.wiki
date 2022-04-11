@@ -1,9 +1,7 @@
-# Sign-in using Google Account
-
 ## Overview 
 
-Google's OAuth 2.0 APIs can be used for both authentication and authorization. This document describes how to integrate Google's OAuth 2.0 implementation for authentication thus allowing a user to sign in using his Google account.
-
+You can use a PersonAuthenticationType script to sign-in using Google credentials. To do so, Google's OAuth 2.0 APIs are used.
+After users authenticate using their Google credentials, we provision their Google credentials into the Jans-auth server.
 
 ## Prerequisites 
 
@@ -13,7 +11,7 @@ Google's OAuth 2.0 APIs can be used for both authentication and authorization. T
 - Google API jars namely [google-api-client](https://repo1.maven.org/maven2/com/google/api-client/google-api-client/1.33.2/google-api-client-1.33.2.jar), [google-oauth-client](https://repo1.maven.org/maven2/com/google/oauth-client/google-oauth-client/1.33.1/google-oauth-client-1.33.1.jar) and [google-http-client-jackson2](https://repo1.maven.org/maven2/com/google/http-client/google-http-client-jackson2/1.41.5/google-http-client-jackson2-1.41.5.jar) added to jans-auth-server 
 
 
-## Google Configuration
+## Configuring Google API keys:
 
 You need OAuth 2.0 credentials, including a client ID and client secret, to authenticate users and gain access to Google's APIs.
 The following steps explain how to create credentials for your project. Your applications can then use the credentials to access APIs that you have enabled for that project.
@@ -32,15 +30,20 @@ Place this file in `/etc/certs/google_client_secret.json`
 
 ### Add Google libraries to jans-auth-server
 
-- Copy the [google-api-client](https://repo1.maven.org/maven2/com/google/api-client/google-api-client/1.33.2/google-api-client-1.33.2.jar), [google-oauth-client](https://repo1.maven.org/maven2/com/google/oauth-client/google-oauth-client/1.33.1/google-oauth-client-1.33.1.jar) and [google-http-client-jackson2](https://repo1.maven.org/maven2/com/google/http-client/google-http-client-jackson2/1.41.5/google-http-client-jackson2-1.41.5.jar) to the following folder inside the jans-auth Server : `/opt/jans/jetty/jans-auth/custom/libs` 
+1. Copy the library files to `/opt/jans/jetty/jans-auth/custom/libs`
+- `cd /opt/jans/jetty/jans-auth/custom/libs ` 
+- `wget https://repo1.maven.org/maven2/com/google/api-client/google-api-client/1.33.2/google-api-client-1.33.2.jar -O google-api-client-1.33.2.jar`
+- `wget https://repo1.maven.org/maven2/com/google/oauth-client/google-oauth-client/1.33.1/google-oauth-client-1.33.1.jar -O google-oauth-client-1.33.1.jar`
+- `wget https://repo1.maven.org/maven2/com/google/http-client/google-http-client-jackson2/1.41.5/google-http-client-jackson2-1.41.5.jar -O google-http-client-jackson2-1.41.5.jar`
+ 
 
-- Edit `/opt/jans/jetty/jans-auth/webapps/oxauth.xml` and add the following line:
+2. Edit `/opt/jans/jetty/jans-auth/webapps/oxauth.xml` and add the following line:
 
     ```
     <Set name="extraClasspath">./custom/libs/google-oauth-client-1.33.1.jar,./custom/libs/google-api-client-1.33.2.jar,./custom/libs/google-http-client-jackson2-1.41.5.jar</Set></Configure>
     ```
 
-- Restart the `jans-auth` service     
+3. Restart the `jans-auth` service     
 ` systemctl status jans-auth `
 
 ### Properties
@@ -49,7 +52,7 @@ The custom script has the following properties:
 
 |	Property	|	Description		| Input value     |
 |-----------------------|-------------------------------|---------------|
-|google_creds_file		|Details of the client created on https://console.cloud.google.com/apis/credentials		| /etc/certs/google_client_secret.json|
+|google_creds_file		|Details of the client created on https://console.cloud.google.com/apis/credentials. See [this](https://github.com/maduvena/jans-docs/wiki/Google-Authentication-Script/_edit#download-google-client-json-file) step.		| /etc/certs/google_client_secret.json|
 
 ### Enable Google Script using Admin Console
 
