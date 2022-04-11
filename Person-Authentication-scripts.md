@@ -9,7 +9,7 @@
 1. FAQ and troubleshooting
 
 # Overview
-The Jans-Auth Server leverages interception scripts of `PersonAuthenticationType` to facilitate the user authentication process. 
+The Jans-Auth Server leverages interception scripts of `PersonAuthenticationType` to facilitate complex multi-step, multi-factor authentication workflows
 The authentication flow in the Jans Server is driven by the openID spec. The authorization request to the OP (Jans server) contains an optional query parameter called acr_values which is used by the OP to pick an interception script which will be run when `/authorize` endpoint (Authentication flow) is invoked. The name of each script corresponds with its `acr` value in the Jans-Auth Server.
 
 <br/>Typically, a `PersonAuthenticationType` script can be used to:
@@ -20,6 +20,89 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 
 
 # Components of a PersonAuthenticationType script 
+![Flow chart](https://github.com/maduvena/jans-docs/blob/main/images/PersonAuthenticationFlow.png)
+
+```
+
+
+class PersonAuthentication(PersonAuthenticationType):
+    def __init__(self, currentTimeMillis):
+        self.currentTimeMillis = currentTimeMillis
+
+    def init(self, customScript,  configurationAttributes):
+        # This method is only called once during the script initialization (or jans-auth service restarts). 
+        # It can be used for global script initialization, initiate objects etc
+        return True   
+
+    def destroy(self, configurationAttributes):
+        # This method is called when a custom script fails to initialize or upon jans-auth service restarts. 
+        # It can be used to free resource and objects created in the init() method
+        return True
+        
+    def authenticate(self, configurationAttributes, requestParameters, step):
+        authenticationService = CdiUtil.bean(AuthenticationService)
+
+        if (step == 1):
+            print "Basic. Authenticate for step 1"
+
+            identity = CdiUtil.bean(Identity)
+            credentials = identity.getCredentials()
+
+            user_name = credentials.getUsername()
+            user_password = credentials.getPassword()
+
+            logged_in = False
+            if (StringHelper.isNotEmptyString(user_name) and StringHelper.isNotEmptyString(user_password)):
+                logged_in = authenticationService.authenticate(user_name, user_password)
+
+            if (not logged_in):
+                return False
+
+            return True
+        else:
+            return False
+
+    def prepareForStep(self, configurationAttributes, requestParameters, step):
+        # This method can be used to prepare variables needed to render the login page and store them in an according event context. 
+        # Should either return True or False
+        if (step == 1):
+            # 
+            return True
+        else:
+            return False
+
+    def getExtraParametersForStep(self, configurationAttributes, step):
+        return None
+
+    def getCountAuthenticationSteps(self, configurationAttributes):
+        return 1
+
+    def getPageForStep(self, configurationAttributes, step):
+        return ""
+
+    def getNextStep(self, configurationAttributes, requestParameters, step):
+        return -1
+
+    def getAuthenticationMethodClaims(self, requestParameters):
+        return None
+        
+    def getApiVersion(self):
+        return 11
+
+    def isValidAuthenticationMethod(self, usageType, configurationAttributes):
+        return True
+
+    def getAlternativeAuthenticationMethod(self, usageType, configurationAttributes):
+        return None
+
+    
+    def getLogoutExternalUrl(self, configurationAttributes, requestParameters):
+        print "Get external logout URL call"
+        return None
+
+    def logout(self, configurationAttributes, requestParameters):
+        return True
+```
 
 # Features offered in Jans-Auth server 
 ## 2FA authentication mechanisms
