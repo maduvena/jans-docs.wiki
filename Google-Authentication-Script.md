@@ -12,7 +12,7 @@ An out-of-the-box feature, the Google Authentication script is a `PersonAuthenti
 
 ## Configuring Google API keys:
 
-You need OAuth 2.0 credentials, including a client ID and client secret, to authenticate users and gain access to Google's APIs.
+On the Google side, you need OAuth 2.0 credentials, including a client ID and client secret, to authenticate users and gain access to Google's APIs.
 The following steps explain how to create credentials for your project. Your applications can then use the credentials to access APIs that you have enabled for that project.
 
 1. Go to the [Credentials page](https://console.developers.google.com/apis/credentials).
