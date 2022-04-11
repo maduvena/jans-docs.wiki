@@ -71,5 +71,11 @@ Steps:
 /opt/jans/jans-cli/config-cli.py --operation-id put-acrs --data /tmp/google-auth-default.json
 ```
 
-:memo: To make sure `google` has been enabled successfully as a default authentication method, you can check your Gluu Server's OpenID Connect configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. Find `"acr_values_supported":` and you should see `"google"`. 
 
+:memo: **NOTE**
+
+To make sure `google` has been enabled successfully as a default authentication method, you can check your Gluu Server's OpenID Connect configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. Find `"acr_values_supported":` and you should see `"google"`. 
+
+
+
+ 
