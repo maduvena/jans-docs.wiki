@@ -109,105 +109,31 @@ def getAuthenticationMethodClaims(self, requestParameters):
  def getApiVersion(self):   
     return 11
 ```
+11. `isValidAuthenticationMethod` : This method is used to check if the authentication method is in a valid state. For example we can check there if a 3rd party mechanism is available to authenticate users. As a result it should either return True or False.
+
+```
     def isValidAuthenticationMethod(self, usageType, configurationAttributes):
         return True
-
-    def getAlternativeAuthenticationMethod(self, usageType, configurationAttributes):
-        return None
-
-    
-    def getLogoutExternalUrl(self, configurationAttributes, requestParameters):
-        print "Get external logout URL call"
-        return None
-
-    def logout(self, configurationAttributes, requestParameters):
-        # Provides an opportunity to notify some 3rd party apps or remote services about logout, perhaps to conduct some cleaning tasks there, or end user's session there too 
-        # return True 
-## Psuedo code: 
 ```
 
-
-class PersonAuthentication(PersonAuthenticationType):
-    def __init__(self, currentTimeMillis):
-        self.currentTimeMillis = currentTimeMillis
-
-    def init(self, customScript,  configurationAttributes):
-        # This method is only called once during the script initialization (or jans-auth service restarts). 
-        # It can be used for global script initialization, initiate objects etc
-        return True   
-
-    def destroy(self, configurationAttributes):
-        # This method is called when a custom script fails to initialize or upon jans-auth service restarts. 
-        # It can be used to free resource and objects created in the init() method
-        return True
-        
-    def authenticate(self, configurationAttributes, requestParameters, step):
-        authenticationService = CdiUtil.bean(AuthenticationService)
-
-        if (step == 1):
-            # 1. obtain user name and password from UI
-            # 2. verify if entry exists in database
-            # 3. authenticationService.authenticate(user_name, user_password)
-            # 4. return True or False
-
-        elif step == 2:
-            # 1. obtain credentials from UI
-            # 2. validate the credentials
-            # 3. return True or False
-
-    def prepareForStep(self, configurationAttributes, requestParameters, step):
-        # 1. This method can be used to prepare variables needed to render the UI page and store them in a suitable context. 
-        # if (step == 1):
-            # do this
-        # if (step == 2)
-             # do something else
-        # 2. return True or False
-        
-
-    def getExtraParametersForStep(self, configurationAttributes, step):
-        # Used to save session variables between steps. 
-        # The Jans-auth Server persists these variables to support stateless, two-step authentications even in a clustered environment.
-        return Arrays.asList("paramName1", "paramName2", "paramName3")
-
-    def getCountAuthenticationSteps(self, configurationAttributes):
-        # This method normally just returns 1, 2, or 3. 
-        # In some cases, depending on the context like based on the user's country or department, you can decide to go for multistep or single step 
-        authentication.
-        return 1
-
-    def getPageForStep(self, configurationAttributes, step):
-        # Used to specify the page you want to return for a given step
-        if (step == 1):
-          return "/auth/login.xhtml"
-        if (step == 2)
-          return "/auth/enterOTP.xhtml"
-
-    def getNextStep(self, configurationAttributes, requestParameters, step):
-        # steps usually are incremented 1, 2, 3... unless you specify a case where it can be reset to a previous step, or skip a particular step based on 
-        business case.
-        return -1
-
-    def getAuthenticationMethodClaims(self, requestParameters):
-        return None
-        
-    def getApiVersion(self):
-        return 11
-
-    def isValidAuthenticationMethod(self, usageType, configurationAttributes):
-        return True
-
+12. `getAlternativeAuthenticationMethod` : This method is called only if the current authentication method is in an invalid state. Hence authenticator calls it only if isValidAuthenticationMethod returns False. As a result it should return the reserved authentication method name. 
+```
     def getAlternativeAuthenticationMethod(self, usageType, configurationAttributes):
         return None
-
-    
-    def getLogoutExternalUrl(self, configurationAttributes, requestParameters):
-        print "Get external logout URL call"
-        return None
-
-    def logout(self, configurationAttributes, requestParameters):
-        # Provides an opportunity to notify some 3rd party apps or remote services about logout, perhaps to conduct some cleaning tasks there, or end user's session there too 
-        # return True   
 ```
+
+13.  `getLogoutExternalUrl` : Returns the 3rd-party URL that is used to end session routines. The control from this Third party URL should re-direct user back to /oxauth/logout.htm again with empty URL query string. Jans-Auth server will then continue of the extended logout flow, restore the original URL query string, and send user to `/jans-auth/end_session` to complete it.
+```   
+    def getLogoutExternalUrl(self, configurationAttributes, requestParameters):
+        return None
+```
+14. `logout` : This method is not mandatory. It can be used in cases when you need to execute specific logout logic in the authentication script when jans-auth receives an end session request to the /oxauth/logout.htm endpoint (which receives the same set of parameters than the usual end_session endpoint). This method should return True or False; when False jans-auth stops processing the end session request workflow.
+```
+def logout(self, configurationAttributes, requestParameters):
+        
+        return True 
+```
+
 
 # Features offered in Jans-Auth server 
 ## 2FA authentication mechanisms
