@@ -22,7 +22,7 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 # Writing a PersonAuthenticationType script 
 ![Flow chart](https://github.com/maduvena/jans-docs/blob/main/images/PersonAuthenticationFlow.png)
 
-Jans-auth comprises of Weld and JSF. That means custom scripts and custom pages (JSF facelets) can make use of business logic already encapsulated in the Weld managed beans. The following sections explain how Custom scripts enable the integration of the Weld and JSF contexts. 
+Jans-auth comprises of a number of beans, configuration files and Facelets (JSF) views, packaged as a WAR module. That means custom scripts and custom pages (JSF facelets) can make use of business logic already encapsulated in the Weld managed beans. The following sections explain how authentication flow can be built in a custom script. 
 
 ## Class type, methods and psuedo code:
 1. `class PersonAuthentication(PersonAuthenticationType)` : The PersonAuthenticationType script is described by a java interface whose methods should be overridden to implement an authentication workflow.
