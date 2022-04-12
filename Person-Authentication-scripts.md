@@ -77,12 +77,11 @@ def authenticate(self, configurationAttributes, requestParameters, step):
       def getExtraParametersForStep(self, configurationAttributes, step):
         return Arrays.asList("paramName1", "paramName2", "paramName3")
 ```
-    def getCountAuthenticationSteps(self, configurationAttributes):
-        # This method normally just returns 1, 2, or 3. 
-        # In some cases, depending on the context like based on the user's country or department, you can decide to go for multistep or single step 
-        authentication.
-        return 1
-
+6. `getCountAuthenticationSteps`: This method normally just returns 1, 2, or 3. In some cases, depending on the context like based on the user's country or department, you can decide to go for multistep or single step authentication.
+  ``` 
+   def getCountAuthenticationSteps(self, configurationAttributes):
+       return 1
+```
     def getPageForStep(self, configurationAttributes, step):
         # Used to specify the page you want to return for a given step
         if (step == 1):
