@@ -144,7 +144,7 @@ Logout page: `./logout.xhtml`
 Error page: `./error.xhtml`
 Custom authentication XHTML files under: ./webapp/auth/<acr-name>
 
-## Weld 3.0 
+## Weld 3.0 managed beans containing commonly used functionality 
 Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans some of which are listed below:
 
 # Uses of Person Authentication script
