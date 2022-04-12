@@ -22,8 +22,69 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 # Writing a PersonAuthenticationType script 
 ![Flow chart](https://github.com/maduvena/jans-docs/blob/main/images/PersonAuthenticationFlow.png)
 
-## Important methods:
+## Class type and Important methods:
+1. `class PersonAuthentication(PersonAuthenticationType)`
 
+2. `init(self, customScript,  configurationAttributes)` :  This method is only called once during the script initialization (or jans-auth service restarts). It can be used for global script initialization, initiate objects etc
+
+1. `destroy(self, configurationAttributes)` : This method is called when a custom script fails to initialize or upon jans-auth service restarts. It can be used to free resource and objects created in the init() method
+
+1. ` authenticate(self, configurationAttributes, requestParameters, step)` : The most important method which will encapsulate the logic for user credential verification / validation 
+     
+1. `prepareForStep(self, configurationAttributes, requestParameters, step)` : This method can be used to prepare variables needed to render the UI page and store them in a suitable context. 
+
+```
+    prepareForStep(self, configurationAttributes, requestParameters, step)
+        # if (step == 1):
+            # do this
+        # if (step == 2)
+             # do something else
+        # 2. return True or False
+ ```       
+
+    def getExtraParametersForStep(self, configurationAttributes, step):
+        # Used to save session variables between steps. 
+        # The Jans-auth Server persists these variables to support stateless, two-step authentications even in a clustered environment.
+        return Arrays.asList("paramName1", "paramName2", "paramName3")
+
+    def getCountAuthenticationSteps(self, configurationAttributes):
+        # This method normally just returns 1, 2, or 3. 
+        # In some cases, depending on the context like based on the user's country or department, you can decide to go for multistep or single step 
+        authentication.
+        return 1
+
+    def getPageForStep(self, configurationAttributes, step):
+        # Used to specify the page you want to return for a given step
+        if (step == 1):
+          return "/auth/login.xhtml"
+        if (step == 2)
+          return "/auth/enterOTP.xhtml"
+
+    def getNextStep(self, configurationAttributes, requestParameters, step):
+        # steps usually are incremented 1, 2, 3... unless you specify a case where it can be reset to a previous step, or skip a particular step based on 
+        business case.
+        return -1
+
+    def getAuthenticationMethodClaims(self, requestParameters):
+        return None
+        
+    def getApiVersion(self):
+        return 11
+
+    def isValidAuthenticationMethod(self, usageType, configurationAttributes):
+        return True
+
+    def getAlternativeAuthenticationMethod(self, usageType, configurationAttributes):
+        return None
+
+    
+    def getLogoutExternalUrl(self, configurationAttributes, requestParameters):
+        print "Get external logout URL call"
+        return None
+
+    def logout(self, configurationAttributes, requestParameters):
+        # Provides an opportunity to notify some 3rd party apps or remote services about logout, perhaps to conduct some cleaning tasks there, or end user's session there too 
+        # return True 
 ## Psuedo code: 
 ```
 
