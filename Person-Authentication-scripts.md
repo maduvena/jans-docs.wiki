@@ -46,44 +46,46 @@ class PersonAuthentication(PersonAuthenticationType):
         authenticationService = CdiUtil.bean(AuthenticationService)
 
         if (step == 1):
-            print "Basic. Authenticate for step 1"
+            # 1. obtain user name and password from UI
+            # 2. verify if entry exists in database
+            # 3. authenticationService.authenticate(user_name, user_password)
+            # 4. return True or False
 
-            identity = CdiUtil.bean(Identity)
-            credentials = identity.getCredentials()
-
-            user_name = credentials.getUsername()
-            user_password = credentials.getPassword()
-
-            logged_in = False
-            if (StringHelper.isNotEmptyString(user_name) and StringHelper.isNotEmptyString(user_password)):
-                logged_in = authenticationService.authenticate(user_name, user_password)
-
-            if (not logged_in):
-                return False
-
-            return True
-        else:
-            return False
+        elif step == 2:
+            # 1. obtain credentials from UI
+            # 2. validate the credentials
+            # 3. return True or False
 
     def prepareForStep(self, configurationAttributes, requestParameters, step):
-        # This method can be used to prepare variables needed to render the login page and store them in an according event context. 
-        # Should either return True or False
-        if (step == 1):
-            # 
-            return True
-        else:
-            return False
+        # 1. This method can be used to prepare variables needed to render the UI page and store them in a suitable context. 
+        # if (step == 1):
+            # do this
+        # if (step == 2)
+             # do something else
+        # 2. return True or False
+        
 
     def getExtraParametersForStep(self, configurationAttributes, step):
-        return None
+        # Used to save session variables between steps. 
+        # The Jans-auth Server persists these variables to support stateless, two-step authentications even in a clustered environment.
+        return Arrays.asList("paramName1", "paramName2", "paramName3")
 
     def getCountAuthenticationSteps(self, configurationAttributes):
+        # This method normally just returns 1, 2, or 3. 
+        # In some cases, depending on the context like based on the user's country or department, you can decide to go for multistep or single step 
+        authentication.
         return 1
 
     def getPageForStep(self, configurationAttributes, step):
-        return ""
+        # Used to specify the page you want to return for a given step
+        if (step == 1):
+          return "/auth/login.xhtml"
+        if (step == 2)
+          return "/auth/enterOTP.xhtml"
 
     def getNextStep(self, configurationAttributes, requestParameters, step):
+        # steps usually are incremented 1, 2, 3... unless you specify a case where it can be reset to a previous step, or skip a particular step based on 
+        business case.
         return -1
 
     def getAuthenticationMethodClaims(self, requestParameters):
