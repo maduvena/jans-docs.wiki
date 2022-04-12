@@ -1,7 +1,7 @@
 # Contents
 1. [Overview](https://github.com/maduvena/jans-docs/wiki/_new#overview)
 1. [Writing a PersonAuthenticationType script]()
-1. Features offered in Jans-Auth server 
+1. Uses of Person Authentication script 
 1. Default authentication mechanism
 1. Testing an authentication flow
 1. Redirecting to a third party application for authentication
@@ -147,17 +147,17 @@ Custom authentication XHTML files under: ./webapp/auth/<acr-name>
 ## Weld 3.0 
 Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans some of which are listed below:
 
-# Features offered in Jans-Auth server 
-## 2FA authentication mechanisms
+# Uses of Person Authentication script
+## Implementing 2FA authentication mechanisms
 1. FIDO2
 2. SMS OTP - Twilio
 3. Email OTP 
 4. 
 
-## Multistep authentication
+## Implementing Multistep authentication
 1. Redirect to previous step
 
-## Social logins
+## Implementing Social logins
 You can use a `PersonAuthenticationType` script to allow users to sign using credentials from popular Social Identity providers like Facebook, Google and Apple. After users authenticate, we provision their Social Identity Provider credentials into the Jans-auth server. No additional username, password, credentials are needed for this user.
 1. Facebook
 2. [Google](https://github.com/maduvena/jans-docs/wiki/Google-Authentication-Script)
