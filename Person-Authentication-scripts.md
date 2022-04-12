@@ -1,5 +1,6 @@
 # Contents
 1. [Overview](https://github.com/maduvena/jans-docs/wiki/_new#overview)
+1. Default authentication method
 1. [Writing a PersonAuthenticationType script]()
 1. Uses of Person Authentication script 
 1. Default authentication mechanism
@@ -18,7 +19,7 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 * offer Social logins
 * proactively perform fraud detection and block the user.
 
-
+# Default authentication method: 
 # Writing a PersonAuthenticationType script 
 ## Essential building blocks of an authentication workflow
 1. Custom script
