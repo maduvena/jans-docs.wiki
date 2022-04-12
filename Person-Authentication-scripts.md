@@ -106,7 +106,8 @@ class PersonAuthentication(PersonAuthenticationType):
         return None
 
     def logout(self, configurationAttributes, requestParameters):
-        return True
+        # Provides an opportunity to notify some 3rd party apps or remote services about logout, perhaps to conduct some cleaning tasks there, or end user's session there too 
+        # return True   
 ```
 
 # Features offered in Jans-Auth server 
