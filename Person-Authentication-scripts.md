@@ -61,7 +61,7 @@ def authenticate(self, configurationAttributes, requestParameters, step):
 ```
 
      
-1. `prepareForStep(self, configurationAttributes, requestParameters, step)` : This method can be used to prepare variables needed to render the UI page and store them in a suitable context. 
+5. `prepareForStep(self, configurationAttributes, requestParameters, step)` : This method can be used to prepare variables needed to render the UI page and store them in a suitable context. 
 
 ```
     prepareForStep(self, configurationAttributes, requestParameters, step)
@@ -72,11 +72,11 @@ def authenticate(self, configurationAttributes, requestParameters, step):
         # 2. return True or False
  ```       
 
-    def getExtraParametersForStep(self, configurationAttributes, step):
-        # Used to save session variables between steps. 
-        # The Jans-auth Server persists these variables to support stateless, two-step authentications even in a clustered environment.
+5.    `getExtraParametersForStep` :  Used to save session variables between steps.  The Jans-auth Server persists these variables to support stateless, two-step authentications even in a clustered environment.
+```
+      def getExtraParametersForStep(self, configurationAttributes, step):
         return Arrays.asList("paramName1", "paramName2", "paramName3")
-
+```
     def getCountAuthenticationSteps(self, configurationAttributes):
         # This method normally just returns 1, 2, or 3. 
         # In some cases, depending on the context like based on the user's country or department, you can decide to go for multistep or single step 
