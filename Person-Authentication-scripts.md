@@ -23,7 +23,7 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 ![Flow chart](https://github.com/maduvena/jans-docs/blob/main/images/PersonAuthenticationFlow.png)
 
 ## Class type, methods and psuedo code:
-1. `class PersonAuthentication(PersonAuthenticationType)`
+1. `class PersonAuthentication(PersonAuthenticationType)` : The PersonAuthenticationType script is described by a java interface whose methods should be overridden to implement an authentication workflow.
 
 2. `init(self, customScript,  configurationAttributes)` :  This method is only called once during the script initialization (or jans-auth service restarts). It can be used for global script initialization, initiate objects etc.
 ```
