@@ -103,9 +103,12 @@ def authenticate(self, configurationAttributes, requestParameters, step):
 def getAuthenticationMethodClaims(self, requestParameters):
         return Arrays.asList("pwd", "otp")
 ```        
-    def getApiVersion(self):
-        return 11
-
+10.    `getApiVersion` : This value is currently meant to be hardcoded to 11
+     
+```
+ def getApiVersion(self):   
+    return 11
+```
     def isValidAuthenticationMethod(self, usageType, configurationAttributes):
         return True
 
