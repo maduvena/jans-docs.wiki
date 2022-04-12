@@ -20,6 +20,11 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 
 
 # Writing a PersonAuthenticationType script 
+## Essential building blocks of an authentication workflow
+1. Custom script
+2. UI pages
+3. Third party libraries.
+
 ![Flow chart](https://github.com/maduvena/jans-docs/blob/main/images/PersonAuthenticationFlow.png)
 
 Jans-auth comprises of a number of beans, configuration files and Facelets (JSF) views, packaged as a WAR module. That means custom scripts and custom pages (JSF facelets) can make use of business logic already encapsulated in the Weld managed beans. The following sections explain how authentication flow can be built using a custom script. 
