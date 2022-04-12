@@ -82,21 +82,27 @@ def authenticate(self, configurationAttributes, requestParameters, step):
    def getCountAuthenticationSteps(self, configurationAttributes):
        return 1
 ```
+7. `getPageForStep`:  Used to specify the UI page you want to show for a given step.
+```
     def getPageForStep(self, configurationAttributes, step):
         # Used to specify the page you want to return for a given step
         if (step == 1):
           return "/auth/login.xhtml"
         if (step == 2)
           return "/auth/enterOTP.xhtml"
-
+```
+8. `getNextStep` : Steps usually go incrementally as 1, 2, 3... unless you specify a case where it can be reset to a previous step, or skip a particular step based on business case.
+```
     def getNextStep(self, configurationAttributes, requestParameters, step):
         # steps usually are incremented 1, 2, 3... unless you specify a case where it can be reset to a previous step, or skip a particular step based on 
         business case.
         return -1
-
-    def getAuthenticationMethodClaims(self, requestParameters):
-        return None
-        
+```
+9.   `getAuthenticationMethodClaims` :   Array of strings that are identifiers for authentication methods used in the authentication. In OpenID Connect, if the identity provider supplies an "amr" claim in the ID Token resulting from a successful authentication, the relying party can inspect the values returned and thereby learn details about how the authentication was performed.
+```
+def getAuthenticationMethodClaims(self, requestParameters):
+        return Arrays.asList("pwd", "otp")
+```        
     def getApiVersion(self):
         return 11
 
