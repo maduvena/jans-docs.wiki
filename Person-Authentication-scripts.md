@@ -25,11 +25,41 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 ## Class type, methods and psuedo code:
 1. `class PersonAuthentication(PersonAuthenticationType)`
 
-2. `init(self, customScript,  configurationAttributes)` :  This method is only called once during the script initialization (or jans-auth service restarts). It can be used for global script initialization, initiate objects etc
+2. `init(self, customScript,  configurationAttributes)` :  This method is only called once during the script initialization (or jans-auth service restarts). It can be used for global script initialization, initiate objects etc.
+```
+    def init(self, customScript,  configurationAttributes):
+        # an example of initializing global variables from script configuration
+        if configurationAttributes.containsKey("registration_uri"):
+            self.registrationUri = configurationAttributes.get("registration_uri").getValue2()
+        return True   
+```
 
-1. `destroy(self, configurationAttributes)` : This method is called when a custom script fails to initialize or upon jans-auth service restarts. It can be used to free resource and objects created in the init() method
+3. `destroy(self, configurationAttributes)` : This method is called when a custom script fails to initialize or upon jans-auth service restarts. It can be used to free resource and objects created in the init() method
+```
+def destroy(self, configurationAttributes):
+        print "OTP. Destroy"
+        # cleanup code here
+        return True
 
-1. ` authenticate(self, configurationAttributes, requestParameters, step)` : The most important method which will encapsulate the logic for user credential verification / validation 
+```
+
+4. ` authenticate(self, configurationAttributes, requestParameters, step)` : The most important method which will encapsulate the logic for user credential verification / validation 
+```
+def authenticate(self, configurationAttributes, requestParameters, step):
+        authenticationService = CdiUtil.bean(AuthenticationService)
+
+        if (step == 1):
+            # 1. obtain user name and password from UI
+            # 2. verify if entry exists in database
+            # 3. authenticationService.authenticate(user_name, user_password)
+            # 4. return True or False
+
+        elif step == 2:
+            # 1. obtain credentials from UI
+            # 2. validate the credentials
+            # 3. return True or False
+```
+
      
 1. `prepareForStep(self, configurationAttributes, requestParameters, step)` : This method can be used to prepare variables needed to render the UI page and store them in a suitable context. 
 
