@@ -176,7 +176,7 @@ All pages are **xhtml** files.
 |   `-- static () 
 ```
 ### Custom web pages 
-1. Place under `/opt/jans/jetty/jans-auth/custom/pages/enterOTP.xhtml`
+1. If `enterOTP.xhtml` is your webpage for step 2 of authentication, place under `/opt/jans/jetty/jans-auth/custom/pages/enterOTP.xhtml`
 2. Reference it in the custom script as follows:
 ```
     def getPageForStep(self, configurationAttributes, step):
