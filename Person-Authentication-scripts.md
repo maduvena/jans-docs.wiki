@@ -185,7 +185,7 @@ Details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wi
 1. Place the file in `/opt/gluu/jetty/jans-auth/custom/static/stylesheet/theme.css`
 2. Reference it in .xhtml file using the URL `https://your.jans.server/jans-auth/ext/resources/stylesheet/theme.css` or `/jans-auth/ext/resources/stylesheet/theme.css`
 
-### custom image files:
+### Custom image files:
 1. All images should be placed under `/opt/gluu/jetty/jans-auth/custom/static/img`
 2. Reference it in .xhtml file using the URL `https://your.jans.server/oxauth/ext/resources/img/fileName.png` or `/oxauth/ext/resources/img/fileName.jpg`
 
