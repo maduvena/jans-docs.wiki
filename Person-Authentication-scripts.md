@@ -217,6 +217,17 @@ To add translation for a language that is not yet supported, create new properti
 ## Weld 3.0 managed beans containing commonly used functionality 
 Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans some of which are listed below:
 
+1. AuthenticationService : Allows to authenticate a user or obtain the current authenticated user
+Relevant methods:
+
+|Signature|Description|
+|-|-|
+|`boolean authenticate(String userName)`|Performs authentication for the user whose identifier (`userName`) is passed as parameter|
+|`boolean authenticate(String userName, String password)`|Performs authentication for the user whose identifier (`userName`) is passed as parameter. The `password` supplied must be the correct password of the user in question|
+|`User getAuthenticatedUser()`|Returns a representation of the currently authenticated user. `null` if no user is currently authenticated. See [User](#class-user) data object|
+
+
+
 ## Adding java libraries used in the custom script
 Details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wiki/Interception-scripts--(or--Custom-scripts)#using-java-libraries-in-a-script)
 
