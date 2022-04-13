@@ -180,6 +180,15 @@ The contents of the above files override [the default .properties file bundled w
 ## Adding java libraries used in the custom script
 Details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wiki/Interception-scripts--(or--Custom-scripts)#using-java-libraries-in-a-script)
 
+### Custom CSS files:
+
+1. Place the file in `/opt/gluu/jetty/jans-auth/custom/static/stylesheet/theme.css`
+2. Reference it in .xhtml file using the URL `https://your.jans.server/jans-auth/ext/resources/stylesheet/theme.css` or `/jans-auth/ext/resources/stylesheet/theme.css`
+
+### custom image files:
+1. All images should be placed under `/opt/gluu/jetty/jans-auth/custom/static/img`
+2. Reference it in .xhtml file using the URL `https://your.jans.server/oxauth/ext/resources/img/fileName.png` or `/oxauth/ext/resources/img/fileName.jpg`
+
 ## Weld 3.0 managed beans containing commonly used functionality 
 Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans some of which are listed below:
 
