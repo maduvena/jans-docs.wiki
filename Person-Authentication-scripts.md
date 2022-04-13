@@ -145,7 +145,7 @@ def logout(self, configurationAttributes, requestParameters):
 ## Writing UI pages:
 All pages are **xhtml** files. 
 
-### Default pages for login, authorization, logout and error are: 
+### Default pages bundled in the `jans-auth.war` are: 
 * Login page: [login.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/login.xhtml)
 * Authorization page: [authorize.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/authorize.xhtml)
 * Logout page: [logout.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/logout.xhtml)
@@ -154,15 +154,14 @@ All pages are **xhtml** files.
 ### To override default pages listed above:
 1. Put a modified `login.xhtml` or `authorize.xhtml` or `error.xhtml` or `logout.xhtml` under `/opt/gluu/jetty/jans-auth/custom/pages/`
 
-### Adding UI page for a new custom script : 
-1. Directory structure for customization:
+### Directory structure for customization
 ```
-/opt/gluu/jetty/jans-auth/
+/opt/jans/jetty/jans-auth/
 |-- custom
-|   |-- i18n
-|   |-- libs
-|   |-- pages
-|   `-- static
+|   |-- i18n (resource bundles)
+|   |-- libs (library files used by custom script)
+|   |-- pages (web pages)
+|   `-- static () 
 ```
 1. Custom authentication XHTML files under: ./webapp/auth/<acr-name>
 1. Customized i18n should be placed in the following file under this path : `/opt/jans/jetty/jans-auth/custom/i18n/jans-auth.properties`
