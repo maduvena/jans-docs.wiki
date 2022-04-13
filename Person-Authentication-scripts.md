@@ -217,7 +217,7 @@ To add translation for a language that is not yet supported, create new properti
 ## Weld 3.0 managed beans containing commonly used functionality 
 Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans some of which are listed below:
 
-1. AuthenticationService : Allows to authenticate a user or obtain the current authenticated user
+1. [io.jans.as.server.service.AuthenticationService](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/java/io/jans/as/server/service/AuthenticationService.java) : Allows to authenticate a user or obtain the current authenticated user
 Relevant methods:
 
 |Signature|Description|
@@ -226,6 +226,11 @@ Relevant methods:
 |`boolean authenticate(String userName, String password)`|Performs authentication for the user whose identifier (`userName`) is passed as parameter. The `password` supplied must be the correct password of the user in question|
 |`User getAuthenticatedUser()`|Returns a representation of the currently authenticated user. `null` if no user is currently authenticated. See [User](#class-user) data object|
 
+2. [io.jans.as.server.auth.Authenticator](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/java/io/jans/as/server/auth/Authenticator.java) : This class is mainly used in facelets templates for authentication flows to proceed in the sequence of steps
+|Signature|Description|
+|-|-|
+|boolean authenticate()|Makes the authentication flow proceed by calling the `authenticate` method of the custom script|
+|String prepareAuthenticationForStep()|Makes the authentication flow proceed by calling the `prepareForStep` method of the custom script|
 
 
 ## Adding java libraries used in the custom script
