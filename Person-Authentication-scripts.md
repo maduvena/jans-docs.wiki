@@ -173,7 +173,7 @@ All pages are **xhtml** files.
 |   |-- i18n (resource bundles)
 |   |-- libs (library files used by custom script)
 |   |-- pages (web pages)
-|   `-- static () 
+|   `-- static (images and css files) 
 ```
 ### Custom web pages 
 1. If `enterOTP.xhtml` is your webpage for step 2 of authentication, place under `/opt/jans/jetty/jans-auth/custom/pages/enterOTP.xhtml`
