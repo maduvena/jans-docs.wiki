@@ -175,8 +175,20 @@ All pages are **xhtml** files.
 |   |-- pages (web pages)
 |   `-- static () 
 ```
-1. Custom authentication XHTML files under: ./webapp/auth/<acr-name>
-1. Customized i18n should be placed in the following file under this path : `/opt/jans/jetty/jans-auth/custom/i18n/jans-auth.properties`
+### Custom web pages 
+1. Place under `/opt/jans/jetty/jans-auth/custom/pages/enterOTP.xhtml`
+2. Reference it in the custom script as follows:
+```
+    def getPageForStep(self, configurationAttributes, step):
+        # Used to specify the page you want to return for a given step
+        if (step == 1):
+          return "/auth/login.xhtml"
+        if (step == 2)
+          return "/auth/enterOTP.xhtml"
+```
+
+
+### Customized resource bundles (.properties file) should be placed in the following file under this path : `/opt/jans/jetty/jans-auth/custom/i18n/jans-auth.properties`
 Following are the resource bundle names to support other languages which should be placed under the same folder `/opt/jans/jetty/jans-auth/custom/i18n/jans-auth.properties`
 ```
 jans-auth_en.properties
