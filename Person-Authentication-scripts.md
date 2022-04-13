@@ -143,13 +143,13 @@ def logout(self, configurationAttributes, requestParameters):
 ```
 
 ## Writing UI pages:
-Some examples of web pages which are created are: 
+### Default pages for login, authorization, logout and error are: 
 * Default login page: [login.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/login.xhtml)
 * Authorization page: [authorize.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/authorize.xhtml)
 * Logout page: [logout.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/logout.xhtml)
 * Error page: [error.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/error.xhtml)
 
-## Notes when creating a new custom script : 
+### Notes when creating a new custom script : 
 1. Custom authentication XHTML files under: ./webapp/auth/<acr-name>
 
 ## Weld 3.0 managed beans containing commonly used functionality 
