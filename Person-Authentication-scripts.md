@@ -177,7 +177,7 @@ jans-auth_it.properties
 jans-auth_ru.properties
 jans-auth_tr.properties
 ````
-The contents of the above files override [the default .properties file bundled with the jans-auth.war](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/resources/oxauth.properties) under 
+The contents of the above files override [the default .properties file bundled with the jans-auth.war](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/resources/) 
 ## Adding java libraries used in the custom script
 Details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wiki/Interception-scripts--(or--Custom-scripts)#using-java-libraries-in-a-script)
 
