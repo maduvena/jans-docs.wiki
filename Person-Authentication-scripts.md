@@ -189,8 +189,7 @@ jans-auth_ru.properties
 jans-auth_tr.properties
 ````
 The contents of the above files override [the default .properties file bundled with the jans-auth.war](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/resources/) 
-## Adding java libraries used in the custom script
-Details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wiki/Interception-scripts--(or--Custom-scripts)#using-java-libraries-in-a-script)
+
 
 ### Custom CSS files:
 
@@ -203,6 +202,9 @@ Details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wi
 
 ## Weld 3.0 managed beans containing commonly used functionality 
 Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans some of which are listed below:
+
+## Adding java libraries used in the custom script
+Details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wiki/Interception-scripts--(or--Custom-scripts)#using-java-libraries-in-a-script)
 
 # Uses of Person Authentication script
 
