@@ -143,12 +143,14 @@ def logout(self, configurationAttributes, requestParameters):
 ```
 
 ## Writing UI pages:
-Use XHTML for creating web pages. 
-* Default login page: `./login.xhtml`
-* Authorization page: `./authorize.xhtml`
-* Logout page: `./logout.xhtml`
-* Error page: `./error.xhtml`
-* Custom authentication XHTML files under: ./webapp/auth/<acr-name>
+Some examples of web pages which are created are: 
+* Default login page: [login.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/login.xhtml)
+* Authorization page: [authorize.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/authorize.xhtml)
+* Logout page: [logout.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/logout.xhtml)
+* Error page: [error.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/error.xhtml)
+
+## Notes when creating a new custom script : 
+1. Custom authentication XHTML files under: ./webapp/auth/<acr-name>
 
 ## Weld 3.0 managed beans containing commonly used functionality 
 Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans some of which are listed below:
