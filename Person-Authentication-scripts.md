@@ -143,14 +143,32 @@ def logout(self, configurationAttributes, requestParameters):
 ```
 
 ## Writing UI pages:
+All pages are **xhtml** files. 
+
 ### Default pages for login, authorization, logout and error are: 
-* Default login page: [login.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/login.xhtml)
+* Login page: [login.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/login.xhtml)
 * Authorization page: [authorize.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/authorize.xhtml)
 * Logout page: [logout.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/logout.xhtml)
 * Error page: [error.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/error.xhtml)
 
-### Notes when creating a new custom script : 
+### To override default pages listed above:
+1. Put a modified `login.xhtml` or `authorize.xhtml` or `error.xhtml` or `logout.xhtml` under `/opt/gluu/jetty/jans-auth/custom/pages/`
+
+### Adding UI page for a new custom script : 
+1. Directory structure for customization:
+```
+/opt/gluu/jetty/jans-auth/
+|-- custom
+|   |-- i18n
+|   |-- libs
+|   |-- pages
+|   `-- static
+```
 1. Custom authentication XHTML files under: ./webapp/auth/<acr-name>
+1. Customized i18n should be placed in the following file under this path : `/opt/jans/jetty/jans-auth/custom/i18n/jans-auth.properties`
+
+## Adding java libraries used in the custom script
+Details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wiki/Interception-scripts--(or--Custom-scripts)#using-java-libraries-in-a-script)
 
 ## Weld 3.0 managed beans containing commonly used functionality 
 Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans some of which are listed below:
