@@ -166,7 +166,18 @@ All pages are **xhtml** files.
 ```
 1. Custom authentication XHTML files under: ./webapp/auth/<acr-name>
 1. Customized i18n should be placed in the following file under this path : `/opt/jans/jetty/jans-auth/custom/i18n/jans-auth.properties`
-
+Following are the resource bundle names to support other languages which should be placed under the same folder `/opt/jans/jetty/jans-auth/custom/i18n/jans-auth.properties`
+```
+jans-auth_en.properties
+jans-auth_bg.properties
+jans-auth_de.properties
+jans-auth_es.properties
+jans-auth_fr.properties
+jans-auth_it.properties
+jans-auth_ru.properties
+jans-auth_tr.properties
+````
+The contents of the above files override [the default .properties file bundled with the jans-auth.war](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/resources/oxauth.properties) under 
 ## Adding java libraries used in the custom script
 Details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wiki/Interception-scripts--(or--Custom-scripts)#using-java-libraries-in-a-script)
 
