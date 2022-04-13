@@ -1,13 +1,25 @@
 # Contents
-1. [Overview](https://github.com/maduvena/jans-docs/wiki/_new#overview)
-1. Default authentication method
-1. [Writing a PersonAuthenticationType script]()
-1. Uses of Person Authentication script 
-1. Default authentication mechanism
+
+1. Overview
+1. Default authentication method:
+1. Writing a PersonAuthenticationType script
+   * Essential building blocks of an authentication workflow
+   * Class type, methods and psuedo code:
+   * Writing UI pages:
+   * Default pages bundled in the jans-auth.war are:
+   * To override default pages listed above:
+   * Directory structure for customization
+   * Adding java libraries used in the custom script
+   * Custom CSS files:
+   * Custom image files:
+   * Weld 3.0 managed beans containing commonly used functionality
+1. Uses of Person Authentication script
+* Implementing 2FA authentication mechanisms
+* Implementing Multistep authentication
+* Implementing Social logins
+* Proactively perform fraud detection
 1. Testing an authentication flow
-1. Redirecting to a third party application for authentication
-1. Examples
-1. FAQ and troubleshooting
+1. FAQs
 
 # Overview
 The Jans-Auth Server leverages interception scripts of `PersonAuthenticationType` to facilitate complex multi-step, multi-factor authentication workflows
