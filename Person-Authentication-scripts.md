@@ -184,6 +184,7 @@ Details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wi
 Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans some of which are listed below:
 
 # Uses of Person Authentication script
+
 ## Implementing 2FA authentication mechanisms
 1. FIDO2
 2. SMS OTP - Twilio
