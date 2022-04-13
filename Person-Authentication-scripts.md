@@ -188,7 +188,8 @@ All pages are **xhtml** files.
 ```
 
 
-### Customized resource bundles (.properties file) should be placed in the following file under this path : `/opt/jans/jetty/jans-auth/custom/i18n/jans-auth.properties`
+### Customized resource bundles:
+The `.properties` files should be placed in the following file under this path : `/opt/jans/jetty/jans-auth/custom/i18n/jans-auth.properties`
 Following are the resource bundle names to support other languages which should be placed under the same folder `/opt/jans/jetty/jans-auth/custom/i18n/jans-auth.properties`
 ```
 jans-auth_en.properties
@@ -200,8 +201,9 @@ jans-auth_it.properties
 jans-auth_ru.properties
 jans-auth_tr.properties
 ````
-The contents of the above files override [the default .properties file bundled with the jans-auth.war](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/resources/) 
+The contents of the above files placed inside `/opt/jans/jetty/jans-auth/custom/i18n/` override [the default .properties file bundled with the jans-auth.war](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/resources/) 
 
+To add translation for a language that is not yet supported, create new properties file in resource folder and name it jans-auth_[language_code].properties, then add language code as supported-locale to the [faces-config.xml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/resources/faces-config.xml).
 
 ### Custom CSS files:
 
