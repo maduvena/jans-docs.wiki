@@ -387,9 +387,30 @@ Jans AS->User agent:create user session
 # Testing an authentication flow
 
 # FAQs
+
+## Displaying error messages on a web page: 
+1. FacesMessage bean is used for this purpose. 
+```
+from org.jans.jsf2.message import FacesMessages
+from org.jans.service.cdi.util import CdiUtil
+from javax.faces.application import FacesMessage
+...
+
+facesMessages = CdiUtil.bean(FacesMessages) 
+facesMessages.setKeepMessages()
+facesMessages.add(FacesMessage.SEVERITY_ERROR, "Please enter a valid username")
+
+```
+
+2. The error will appear in the associated template using the following markup:
+
+```
+...
+<h:messages />
+...
+
+```
+See an example [here](https://github.com/JanssenProject/jans/blob/685a1593fb53e2310cfa38fcd49db94f3453042f/jans-auth-server/server/src/main/webapp/WEB-INF/incl/layout/template.xhtml#L41)
+
 ## Redirecting to a third party application for authentication
-
-
-
-
 
