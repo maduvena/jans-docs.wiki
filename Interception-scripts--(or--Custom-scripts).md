@@ -11,7 +11,7 @@
 
 # Overview
 
-Interception scripts (or custom scripts)  allow you to define custom business logic for various features offered by the Jans server like implementing a 2FA authentication method, consent gathering, client registration, adding business specific claims to ID token or Access token to name a few.
+Interception scripts (or custom scripts)  allow you to define custom business logic for various features offered by the OpenID Provider (Jans-auth server) like implementing a 2FA authentication method, consent gathering, client registration, adding business specific claims to ID token or Access token to name a few.
 Scripts can easily be upgraded and doesn't require forking the Jans Server code or re-building it. 
 
 # Types of Interception scripts in Jans server
