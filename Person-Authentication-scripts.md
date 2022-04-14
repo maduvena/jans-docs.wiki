@@ -214,7 +214,7 @@ To add translation for a language that is not yet supported, create new properti
 1. All images should be placed under `/opt/gluu/jetty/jans-auth/custom/static/img`
 2. Reference it in .xhtml file using the URL `https://your.jans.server/oxauth/ext/resources/img/fileName.png` or `/oxauth/ext/resources/img/fileName.jpg`
 
-## Weld 3.0 managed beans containing commonly used functionality 
+## Ready-to-use code in Custom script:  
 Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans some of which are listed below:
 
 1. [io.jans.as.server.service.AuthenticationService](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/java/io/jans/as/server/service/AuthenticationService.java) : Allows to authenticate a user or obtain the current authenticated user
@@ -266,6 +266,116 @@ Relevant methods:
 |`void setWorkingParameter(String name, Object value)`|Binds data to a name for further use in an authentication flow. Recommended values to store are `String`s|
 |`SessionId getSessionId()`|Retrieves a reference to the associated server session object, see [SessionId](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/java/io/jans/as/server/model/common/SessionId.java)|
 
+#### Class: `HttpService`
+|Description|Managed bean|Project|Full name|References|
+|-|-|-|-|-|
+|Provides utility methods to execute HTTP requests, manipulate responses, etc.|Yes (ApplicationScoped)|oxauth-server|`org.gluu.oxauth.service.net.HttpService`|[code](https://github.com/GluuFederation/oxAuth/blob/version_4.1.0/Server/src/main/java/org/gluu/oxauth/service/net/HttpService.java)|
+
+Relevant methods:
+
+|Signature|Description|
+|-|-|
+|`HttpClient getHttpsClient()`|Returns an instance of `org.apache.http.client.HttpClient` (see oxcore-util class [SslDefaultHttpClient](https://github.com/GluuFederation/oxCore/blob/version_4.1.0/oxUtil/src/main/java/org/gluu/net/SslDefaultHttpClient.java))|
+|`HttpServiceResponse executeGet(HttpClient httpClient, String requestUri)`|Perform a GET on the URI requested. Returns an instance of `org.gluu.oxauth.model.net.HttpServiceResponse` (a wrapper on `org.apache.http.HttpResponse`)|
+|`byte[] getResponseContent(HttpResponse httpResponse)`|Consumes the bytes of the associated response. Returns `null` if the response status code is not 200 (OK)|
+
+### Category: Cache
+
+#### Class: `CacheService`
+
+|Description|Managed bean|Project|Full name|References|
+|-|-|-|-|-|
+|Provides a unified means to interact with the underlying cache provider configured in the Gluu Server|Yes (ApplicationScoped)|oxcore-service|`org.gluu.service.CacheService`|[code](https://github.com/GluuFederation/oxCore/blob/version_4.1.0/oxService/src/main/java/org/gluu/service/CacheService.java)|
+
+Relevant methods:
+
+|Signature|Description|
+|-|-|
+|`void clear()`|Flushes the whole cache|
+|`Object get(String key)`|Retrieves the value of `key` in the cache. `null` if there is no such key present|
+|`void put(int expirationInSeconds, String key, Object object)`|Puts an object in the cache associated to the key passed. An expiration in seconds can be provided|
+|`put(String key, Object object)`|Puts an object in the cache associated to the key passed. The expiration used is the default expiration configured in Gluu|
+|`void remove(String key)`|Removes an entry from the cache|
+
+See also: [Cache Provider](https://gluu.org/docs/ce/reference/cache-provider-prop/)
+
+### Category: JSF
+
+#### Class: `FacesService`
+
+|Description|Managed bean|Project|Full name|References|
+|-|-|-|-|-|
+|Provides utilities to properly build encoded URLs and make redirections. This class is often used in custom scripts|Yes (RequestScoped)|oxcore-jsf-util|`org.gluu.jsf2.service.FacesService`|[code](https://github.com/GluuFederation/oxCore/blob/version_4.1.0/oxJsfUtil/src/main/java/org/gluu/jsf2/service/FacesService.java)|
+
+Relevant methods:
+
+|Signature|Description|
+|-|-|
+|`void redirectToExternalURL(String url)`|Redirects the user's browser to the URL passed as parameter|
+|`String encodeParameters(String url, Map<String, Object> parameters)`|Builds a URL by appending query parameters as supplied in `parameters` map. Every value in the map is properly URL-encoded|
+
+#### Class: `FacesMessages`
+
+|Description|Managed bean|Project|Full name|References|
+|-|-|-|-|-|
+|Allows manipulation of JSF context messages|No|oxcore-jsf-util|`org.gluu.jsf2.message.FacesMessages`|[code](https://github.com/GluuFederation/oxCore/blob/version_4.1.0/oxJsfUtil/src/main/java/org/gluu/jsf2/message/FacesMessages.java)|
+
+Relevant methods:
+
+|Signature|Description|
+|-|-|
+|`void add(Severity severity, String message)`|Adds a message to the JSF context with the severity (`javax.faces.application.FacesMessage.Severity`) specified|
+|`void clear()`|Clears the messages of the JSF context|
+|`String evalAsString(String expression)`|Evaluates an EL expression using the JSF context and returns the result as a String|
+|`void setKeepMessages()`|Sets the "keep messages" property of the JSF flash|
+
+See also: ["Displaying error conditions to end-users"](#example-displaying-error-conditions-to-end-users)
+
+### Category: Miscellaneous Utilities
+
+#### Class: `CdiUtil`
+
+|Description|Managed bean|Project|Full name|References|
+|-|-|-|-|-|
+|Allows to obtain references of managed beans. This is particularly useful in custom scripts|No|oxcore-service|`org.gluu.service.cdi.util.CdiUtil`|[code](https://github.com/GluuFederation/oxCore/blob/version_4.1.0/oxService/src/main/java/org/gluu/service/cdi/util/CdiUtil.java)|
+
+Relevant methods:
+
+|Signature|Description|
+|-|-|
+|<T> T bean(Class<T> clazz)|Gets the managed bean belonging to the class passed as parameter|
+
+Example (jython code):
+
+```
+from org.gluu.oxauth.service import UserService
+from org.gluu.oxauth.service import AuthenticationService
+...
+userService = CdiUtil.bean(UserService)
+authenticationService = CdiUtil.bean(AuthenticationService)
+```
+
+#### Class: `StringHelper`
+
+|Description|Managed bean|Project|Full name|References|
+|-|-|-|-|-|
+|Provides many utility methods that often arise in the manipulation of Strings|No|oxcore-util|`org.gluu.util.StringHelper`|[code](https://github.com/GluuFederation/oxCore/blob/version_4.1.0/oxUtil/src/main/java/org/gluu/util/StringHelper.java)|
+
+Relevant methods:see "References" column.
+
+#### Class: `EncryptionService`
+
+|Description|Managed bean|Project|Full name|References|
+|-|-|-|-|-|
+|Allows to encrypt/decrypt strings using a 3DES cipher whose salt is found in chroot at `/etc/gluu/conf/salt`|Yes (ApplicationScoped)|oxauth-server|`org.gluu.oxauth.service.EncryptionService`|[code](https://github.com/GluuFederation/oxAuth/blob/version_4.1.0/Server/src/main/java/org/gluu/oxauth/service/EncryptionService.java)|
+
+Relevant methods:
+
+|Signature|Description|
+|-|-|
+|String decrypt(String encryptedString)|Decrypts the encrypted string supplied|
+|Properties decryptAllProperties(Properties connectionProperties)|Returns a `java.util.Properties` object with all decrypted values found in `connectionProperties`|
+|`String encrypt(String unencryptedString)`|Encrypts the string supplied|
 
 ## Adding java libraries used in the custom script
 Details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wiki/Interception-scripts--(or--Custom-scripts)#using-java-libraries-in-a-script)
