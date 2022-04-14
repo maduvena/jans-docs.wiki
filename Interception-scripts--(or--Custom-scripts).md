@@ -83,9 +83,9 @@ Install your library with `/opt/jython-<version>/bin/pip install <library_name> 
 ## Using Java libraries in a script:
 ### Steps:
 1. Add library jars to `/opt/jans/jetty/jans-auth/custom/libs/`
-2. Edit /opt/jans/jetty/jans-auth/webapps/oxauth.xml and add the following line replacing the word `library-name` with the actual name of the library:
+2. Edit /opt/jans/jetty/jans-auth/webapps/jans-auth.xml and add the following line replacing the word `library-name` with the actual name of the library:
 ```
-<Set name="extraClasspath">/opt/gluu/jetty/oxauth/custom/libs/library-name.jar</Set>
+<Set name="extraClasspath">/opt/jans/jetty/jans-auth/custom/libs/library-name.jar</Set>
 ```
 3. Restart jans-auth service
 `systemctl restart jans-auth` 
