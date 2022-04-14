@@ -386,6 +386,11 @@ Jans AS->User agent:create user session
 
 # Testing an authentication flow
 
+```
+https://<your.jans.server>/jans-auth/authorize.htm?response_type=code&redirect_uri=https://<your.jans.server>/admin&client_id=17b8b82e-b3ec-42a2-bd90-4097028a37f3&scope=openid+profile+email+user_name&state=faad2cdjfdddjfkdf&nonce=dajdffdfsdcfff
+
+```
+
 # FAQs
 
 ## Displaying error messages on a web page: 
