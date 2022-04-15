@@ -468,6 +468,6 @@ a. use parameters from request
 ```
 param = ServerUtil.getFirstValue(requestParameters, "param-name")) 
 ``` 
-b. perform the `state` check 
+b. perform the `state` check (state : Opaque value used to maintain state between the request and the callback.)
 
 c. finally, return true or false from this method.
