@@ -463,9 +463,11 @@ So create an xhtml page postlogin.xhtml which will look like this :
 </html>
 ```
 The <f:viewAction action="#{authenticator.authenticateWithOutcome}" /> in step 4 takes us to the authenticate method inside the custom script `def authenticate(self, configurationAttributes, requestParameters, step):`. Here you can 
+
 a. use parameters from request
 ```
 param = ServerUtil.getFirstValue(requestParameters, "param-name")) 
 ``` 
 b. perform the state check 
+
 c. finally, return true or false from this method.
