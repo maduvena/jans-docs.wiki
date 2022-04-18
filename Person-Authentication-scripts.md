@@ -37,6 +37,8 @@ A client may also specify default_acr_values during registration (and omit the p
 
 `default_acr`: This is the default authentication mechanism exposed to all applications that send users to the Janssen Server for sign-in. Unless an app specifically requests a different form of authentication using the OpenID Connect acr_values parameter (as specified below), users will receive the form of authentication specified in this field.
 
+If a default ACR is not specified, Jannssen will determine it based on enabled scripts and the internal user/password ACR. This internal ACR, `simple_password_auth`, is set to level -1. This means that it has lower priority than any scripts, so Janssen server will use it only if no other authentication method is set.
+
 
 # Writing a PersonAuthenticationType script 
 ## Essential building blocks of an authentication workflow
