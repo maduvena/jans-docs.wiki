@@ -32,6 +32,9 @@ The authentication flow in the Jans Server is driven by the openID spec. The aut
 * proactively perform fraud detection and block the user.
 
 # Default authentication method: 
+In an OpenID Connect authentication request, one of the optional parameters defined is acr_values. This is the primary way for a client to signal to the OpenID Provider (OP) the preferred way to authenticate the subject. 
+A client may also specify default_acr_values during registration (and omit the parameter while making an authentication request). **In the Jansssen Server configuration, `acr` is used to name the authentication workflow.**
+
 # Writing a PersonAuthenticationType script 
 ## Essential building blocks of an authentication workflow
 1. Custom script
