@@ -1,7 +1,8 @@
 # Contents
 
 1. Overview
-1. Default authentication method:
+1. Default authentication method
+1. Multiple Authentication Mechanisms
 1. Writing a PersonAuthenticationType script
    * Essential building blocks of an authentication workflow
    * Class type, methods and psuedo code:
@@ -44,7 +45,9 @@ Use the jans-cli to [update / look-up the default authentication method](https:/
 # Multiple Authentication Mechanisms
 The Jans Server can concurrently support multiple authentication mechanisms, enabling Web and mobile apps ("clients") to request a specific type of authentication using the standard OpenID Connect request parameter: acr_value.
 
-In oxTrust, navigate to Configuration > Person Authentication Scripts and check the Enabled box for each applicable authentication interception script. Click the Update button at the bottom of the page to save the changes.
+### Enabling an authentication mechanism
+1. 
+1. 
 
 By default, users will get the default authentication mechanism as specified above. However, using the OpenID Connect acr_values parameter, web and mobile clients can request any enabled authentication mechanism.
 
