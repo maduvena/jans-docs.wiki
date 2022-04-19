@@ -15,6 +15,19 @@ Also there are 2 new methods onEvent/modifyActiveSessionsResponse in it
 
 5. How user provisioning works - link to the scripts
 
+6. close with yurem - Move this to java side
+```
+   def getLocalPrimaryKey(self):
+        entryManager = CdiUtil.bean(PersistenceEntryManager)
+        config = GluuConfiguration()
+        config = entryManager.find(config.getClass(), "ou=configuration,o=jans")
+        #Pick (one) attribute where user id is stored (e.g. uid/mail)
+        # primaryKey is the primary key on the backend AD / LDAP Server
+        # localPrimaryKey is the primary key on Gluu. This attr value has been mapped with the primary key attr of the backend AD / LDAP when configuring cache refresh
+        uid_attr = config.getIdpAuthn().get(0).getConfig().findValue("localPrimaryKey").asText()
+        print "Casa. init. uid attribute is '%s'" % uid_attr
+        return uid_attr
+```
 
 ### Questions for Mike
 1. Should all custom scripts implement Logout?
