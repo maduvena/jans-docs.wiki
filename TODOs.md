@@ -1,3 +1,5 @@
+### Notes for me
+
 1. Debugging a Python script - Try it out
 2. Logout steps to be documented better
 
