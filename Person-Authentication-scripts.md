@@ -58,7 +58,7 @@ Learn more about acr_values in the [OpenID Connect core spec](http://openid.net/
 # Writing a PersonAuthenticationType script 
 ## Essential building blocks of an authentication workflow
 1. Custom script
-2. UI pages
+2. UI pages, stylesheets, javascript files, image files and resource bundles
 3. Third party libraries.
 
 ![Flow chart](https://github.com/maduvena/jans-docs/blob/main/images/PersonAuthenticationFlow.png)
