@@ -5,7 +5,7 @@
 
 FIDO2 is comprised of the [W3C’s Web Authentication specification (WebAuthn)](https://www.w3.org/TR/webauthn/) and FIDO’s corresponding [Client-to-Authenticator Protocol (CTAP)](https://fidoalliance.org/specs/fido-v2.0-ps-20170927/fido-client-to-authenticator-protocol-v2.0-ps-20170927.html). WebAuthn defines a standard web API that can be built into browsers and related web platform infrastructure to enable online services to use FIDO Authentication. CTAP enables external devices such as mobile handsets or FIDO Security Keys to work with WebAuthn and serve as authenticators to desktop applications and web services.
 
-This document explains how to use the Janssen Authentication Server's built-in 
+This document explains how to use the Janssen Auth Server's built-in 
 [FIDO2 interception script](https://github.com/JanssenProject/jans/blob/main/jans-linux-setup/jans_setup/static/extension/person_authentication/Fido2ExternalAuthenticator.py) 
 to implement a two-step, two-factor authentication (2FA) with username / password as the first step, and any FIDO2 device as the second step. 
 
@@ -36,76 +36,34 @@ The script has the following properties
 
 ## Enable FIDO2 script
 
-Follow the steps below to enable FIDO2 authentication:
 
-1. Navigate to `Configuration` > `Person Authentication Scripts`.    
-
-1. Find the `fido2` script       
-![fido2-script](../img/admin-guide/multi-factor/fido2-script.png)
-
-1. Enable the script by checking the box       
-![enable](../img/admin-guide/enable.png)
-
-1. Scroll to the bottom of the page and click `Update`
-
-Now FIDO2 is an available authentication mechanism for your Gluu Server. This means that, using OpenID Connect `acr_values`, applications can now request FIDO2 authentication for users. 
+Now FIDO2 is an available authentication mechanism for your Janssen Server. This means that, using OpenID Connect `acr_values`, applications can now request FIDO2 authentication for users. 
 
 !!! Note 
-    To make sure FIDO2 has been enabled successfully, you can check your Gluu Server's OpenID Connect 
+    To make sure FIDO2 has been enabled successfully, you can check your Janssen's Auth Server OpenID Connect 
     configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. 
     Find `"acr_values_supported":` and you should see `"fido2"`. 
 
-## Enable FIDO2 endpoints
+## ### Enable Google Script as default authentication script:
+Use this [link](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-default-authentication-method.md) as a reference.
+Follow the steps below to enable FIDO2 authentication:
+1. Create a file say `fido2-auth-default.json` with the following contents
+```
+{
+  "defaultAcr": "fido2"
+}
+```
+2.Update the default authentication method to `fido2`
+```
+/opt/jans/jans-cli/config-cli.py --operation-id put-acrs --data /tmp/fido2-auth-default.json
+```
 
-By default, the FIDO2 endpoints are disabled in the Gluu Server for compatibility with older versions. To activate the endpoints, follow these steps:
-
-1. Navigate to `Configuration` > `JSON Configuration`
-
-1. Click on the `FIDO2 Configuration` tab
-
-1. Set the `disable` field to `False`
-
-1. Set the `mdsAccessToken` field value. This is access token which FIDO Alliance provides to access MDS and TOC data. 
-
-1. Click the `Save Configuration` button at the bottom of the page.
-
-1. Log into CE chroot
-
-1. `cd /etc/gluu/conf/fido2/mds/toc`
-
-1. `wget https://mds2.fidoalliance.org/?token=<access_token> -O toc.jwt`
-
-1. Put the `https://mds.fidoalliance.org/Root.cer` certificate file into the `/etc/gluu/conf/fido2/mds/cert` folder
-
-1. Restart oxauth services
-
-!!! Note 
-    To retrieve metadata or TOC (Table of Contents for all metadata statements) you will have to first register to get a MDS Access Token. To do this visit: https://mds2.fidoalliance.org/tokens/
-
-
-## Make FIDO2 the Default
-
-If FIDO2 should be the default authentication mechanism, follow these instructions: 
-
-1. Navigate to `Configuration` > `Manage Authentication`. 
-
-1. Select the `Default Authentication Method` tab. 
-
-1. In the Default Authentication Method window you will see two options: `Default acr` and `oxTrust acr`. 
-
-![fido2](../img/admin-guide/multi-factor/fido2.png)
-
- - `oxTrust acr` sets the authentication mechanism for accessing the oxTrust dashboard GUI (only managers should have acccess to oxTrust).    
-
- - `Default acr` sets the default authentication mechanism for accessing all applications that leverage your Gluu Server for authentication (unless otherwise specified).    
-
-If FIDO2 should be the default authentication mechanism for all access, change both fields to `fido2`.  
 
 !!! Note
     If FIDO2 is set as a default authentication mechanism users will **not** be able to access the protected resource(s) while using a mobile device or a browser that does not support FIDO2 (e.g. Internet Explorer).  
 
 ## FIDO2 login page
-Below is an illustration of the Gluu Server's default FIDO2 login page:
+Below is an illustration of the Janssen Server's default FIDO2 login page:
 
 ![fido2](../img/user-authn/u2f.png)
 
@@ -120,16 +78,7 @@ FIDO2 device enrollment happens during the first authentication attempt.
 All subsequent FIDO2 authentications for that user account will require the enrolled FIDO2 key. 
 
 ### FIDO2 credential management
-A user's FIDO2 devices can be removed by a Gluu administrator in LDAP under the user entry as shown in the below screenshot. 
+A user's FIDO2 devices can be removed by a Janssen administrator in LDAP under the user entry as shown in the below screenshot. 
 
 ![fidoldap](../img/admin-guide/multi-factor/fido2-ldap-entry.png)
 
-## FIDO2 discovery endpoint
-A discovery document for FIDO2 is published by the Gluu Server at: `https://<hostname>/.well-known/fido2-configuration` This document specifies the URL of the registration and authentication endpoints.
-
-## FIDO2 in Linux 
-
-Older versions of Linux may require a rules file to be backwards compatible with [Hypersecu devices](https://hypersecu.com/products/hyperfido). From your terminal run the below commands and reboot your computer. 
-
-  - `sudo curl https://hypersecu.com/downloads/files/configurations/70-u2f.rules > /etc/udev/rules.d/70-u2f.rules`
-  - `chmod +x /etc/udev/rules.d/70-u2f.rules`
