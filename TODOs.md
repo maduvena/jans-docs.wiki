@@ -13,7 +13,7 @@ Also there are 2 new methods onEvent/modifyActiveSessionsResponse in it
 
 4. Note on `jansExternalUid`
 
-5. 
+5. How user provisioning works - link to the scripts
 
 
 ### Questions for Mike
