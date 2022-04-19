@@ -28,7 +28,9 @@ Also there are 2 new methods onEvent/modifyActiveSessionsResponse in it
         print "Casa. init. uid attribute is '%s'" % uid_attr
         return uid_attr
 ```
+7. https://github.com/christian-fei/Simple-Jekyll-Search
 
+8. 
 ### Questions for Mike
 1. Should all custom scripts implement Logout?
 Incase of Social login, it may be not appropriate to sign out of the social login site because there may be other apps which are using the same session
