@@ -5,14 +5,8 @@
 1. Multiple Authentication Mechanisms
 1. Writing a PersonAuthenticationType script
    * Essential building blocks of an authentication workflow
-   * Class type, methods and psuedo code:
-   * Writing UI pages:
-   * Default pages bundled in the jans-auth.war are:
-   * To override default pages listed above:
-   * Directory structure for customization
-   * Adding java libraries used in the custom script
-   * Custom CSS files:
-   * Custom image files:
+   * Writing a custom script
+   * Writing UI pages
    * Weld 3.0 managed beans containing commonly used functionality
 1. Uses of Person Authentication script
 * Implementing 2FA authentication mechanisms
