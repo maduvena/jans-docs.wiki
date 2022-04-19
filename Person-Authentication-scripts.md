@@ -77,8 +77,9 @@ This [article](https://github.com/maduvena/jans-docs/wiki/Writing-UI-pages) cove
 ## Building business logic in Custom script:  
 Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most important aspects of business logic are implemented through a set of beans. Details and examples of this can be found in this [article](https://github.com/maduvena/jans-docs/wiki/Building-business-logic-in-a-custom-script)
 
-## Adding java libraries used in the custom script
-Details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wiki/Interception-scripts--(or--Custom-scripts)#using-java-libraries-in-a-script)
+## Adding libraries for use in the custom script
+Java or Python libraries to be imported and used very easily. Remember incase you opt for a python library, it should be written in "pure python" only.
+More details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wiki/Interception-scripts--(or--Custom-scripts)#using-java-libraries-in-a-script)
 
 # Uses of Person Authentication script
 
