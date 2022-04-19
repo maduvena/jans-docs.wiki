@@ -51,7 +51,7 @@ Now FIDO2 is an available authentication mechanism for your Janssen Server. This
     configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. 
     Find `"acr_values_supported":` and you should see `"fido2"`. 
 
-## ### Enable Google Script as default authentication script:
+## Enable FIDO2 Script as default authentication script:
 Use this [link](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-default-authentication-method.md) as a reference.
 Follow the steps below to enable FIDO2 authentication:
 1. Create a file say `fido2-auth-default.json` with the following contents
