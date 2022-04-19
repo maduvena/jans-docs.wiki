@@ -287,7 +287,15 @@ Jans AS->User agent:create user session
 ```
 ![Social Sign-In](https://github.com/maduvena/jans-docs/blob/main/images/SocialSignIn.png)
 
+### How user provisioning works
 
+After a user has logged in at an external provider a new record is added in local LDAP - or updated if the user is known.
+
+To determine if a user was already added, a string is composed with the provider name and the user ID. For example, if user "MrBrown123" has logged in at Twitter, the string would look like `passport-twitter:mrbrown123`. An LDAP search is performed for a match in the people branch for an entry where attribute `jansExtUid` equals `passport-twitter:mrbrown123`.
+
+If there are no matches, an entry is added using the values received from the external provider (after having applied the corresponding attribute mapping) attaching the computed value for `jansExtUid`. The user profile can contain single or multivalued attributes.
+
+📝 The prefix `passport-<provider-name>` is used to keep the code compatible with the Passport.js implementation for Inbound Identity
 ## Proactively perform fraud detection
 1. Impossible travel
 
