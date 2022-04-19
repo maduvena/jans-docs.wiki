@@ -84,8 +84,8 @@ More details of this mentioned in the [link](https://github.com/maduvena/jans-do
 # Uses of Person Authentication script
 
 ## Implementing 2FA authentication mechanisms
-1. FIDO2
-2. SMS OTP - Twilio
+1. [FIDO2](https://github.com/maduvena/jans-docs/wiki/FIDO2InterceptionScript.md) : Authentications using platform authenticators embedded into a person's device or physical USB, NFC or Bluetooth security keys that are inserted into a USB slot of a computer
+2. SMS OTP :  
 3. Email OTP 
 4. 
 
