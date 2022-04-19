@@ -72,9 +72,9 @@ Follow the steps below to enable FIDO2 authentication:
 ## FIDO2 login page
 Below is an illustration of the Janssen Server's default FIDO2 login page:
 
-![fido2](../img/user-authn/u2f.png)
+![fido2](https://github.com/maduvena/jans-docs/blob/main/images/fido2.png)
 
-The design is being rendered from the [FIDO2 xhtml page](https://github.com/GluuFederation/oxAuth/blob/master/Server/src/main/webapp/auth/fido2/login.xhtml). To customize the look and feel of this page, follow the [customization guide](../operation/custom-design.md). 
+The design is being rendered from the [FIDO2 xhtml page](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/auth/fido2/login.xhtml). To customize the look and feel of this page, follow the [customization guide](https://github.com/maduvena/jans-docs/wiki/Writing-UI-pages). 
 
 ## Using FIDO2 tokens 
 
