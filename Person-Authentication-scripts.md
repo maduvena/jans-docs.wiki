@@ -260,8 +260,8 @@ Details of this mentioned in the [link](https://github.com/maduvena/jans-docs/wi
 ## Implementing Multistep authentication
 1. Redirect to previous step
 
-## Implementing Social logins
-You can use a `PersonAuthenticationType` script to allow users to sign using credentials from popular Social Identity providers like Facebook, Google and Apple. After users authenticate, we provision their Social Identity Provider credentials into the Jans-auth server. No additional username, password, credentials are needed for this user.
+## Implementing Social logins 
+You can use a `PersonAuthenticationType` script to allow users to sign using credentials from popular **Social Identity providers ** or **Inbound Identity Providers** like Facebook, Google and Apple. After users authenticate, we provision their Social Identity Provider credentials into the Jans-auth server. No additional username, password, credentials are needed for this user.
 1. Facebook
 2. [Google](https://github.com/maduvena/jans-docs/wiki/Google-Authentication-Script)
 3. Apple
