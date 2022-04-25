@@ -25,11 +25,11 @@ The following steps explain how to create credentials for your project. Your app
 
 ## Configure jans-auth server
 
-### Download Google Client JSON file
+### 1. Download Google Client JSON file
 On the following page, https://console.cloud.google.com/apis/credentials, you will see a table containing your recently created client. Click on the download button and download the JSON file containing details of the Client. 
 Place this file in `/etc/certs/google_client_secret.json`
 
-### Add Google libraries to jans-auth-server
+### 2. Add Google libraries to jans-auth-server
 
 1. Copy the library files to `/opt/jans/jetty/jans-auth/custom/libs`
 - `cd /opt/jans/jetty/jans-auth/custom/libs ` 
@@ -47,29 +47,30 @@ Place this file in `/etc/certs/google_client_secret.json`
 3. Restart the `jans-auth` service     
 ` systemctl status jans-auth `
 
-### Properties
+### 3. Update Properties and enable the Google Authentication script 
+Obtain the json contents of `google` custom script by using a jans-cli command like get-config-scripts-by-type, get-config-scripts-by-inum etc.
+```
+e.g : /opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-type --url-suffix type:PERSON_AUTHENTICATION , /opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-inum --url-suffix inum:6122281b-b55d-4dd0-8115-b098eeeee2b7
+```
+To update this setting in Jans persistence, follow this [link](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-custom-scripts.md#update-an-existing-custom-script) 
 
-The custom script has the following properties:    
+Update the custom script in the following ways: 
+
+1. Update the properties to reflect:    
 
 |	Property	|	Description		| Input value     |
 |-----------------------|-------------------------------|---------------|
 |`google_creds_file`		|Details of the client created on https://console.cloud.google.com/apis/credentials. See [this](https://github.com/maduvena/jans-docs/wiki/Google-Authentication-Script/_edit#download-google-client-json-file) step.		| `/etc/certs/google_client_secret.json`|
 
-To update this setting in Jans persistence, follow this [link](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-custom-scripts.md#update-an-existing-custom-script) 
+2 . Enable Google Authentication script by changing the `enabled` attribute to `true`
 
-# Enable Google Authentication script
 By default, users will get the default authentication mechanism as specified above. However, using the OpenID Connect acr_values parameter, web and mobile clients can request any enabled authentication mechanism.
 
-Obtain the json contents of `google` custom script by using a jans-cli command like get-config-scripts-by-type, get-config-scripts-by-inum etc.
-```
-e.g : /opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-type --url-suffix type:PERSON_AUTHENTICATION , /opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-inum --url-suffix inum:6122281b-b55d-4dd0-8115-b098eeeee2b7
-```
-Update the custom script and change the enabled attribute to `true`
 Now Google is an available authentication mechanism for your Janssen Server. This means that, using OpenID Connect acr_values, applications can now request Google authentication for users.
 
 !!! Note To make sure FIDO2 has been enabled successfully, you can check your Janssen's Auth Server OpenID Connect configuration by navigating to the following URL: https://<hostname>/.well-known/openid-configuration. Find "acr_values_supported": and you should see "google".
 
-### Enable Google Script as default authentication script:
+### 4. Enable Google Script as default authentication script:
 
 Use this [link](https://github.com/JanssenProject/jans-cli/blob/main/docs/cli/cli-default-authentication-method.md) as a reference.
 
