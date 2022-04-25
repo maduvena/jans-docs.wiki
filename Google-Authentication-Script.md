@@ -61,6 +61,17 @@ e.g : /opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-type
 |-----------------------|-------------------------------|---------------|
 |`google_creds_file`		|Details of the client created on https://console.cloud.google.com/apis/credentials. See [this](https://github.com/maduvena/jans-docs/wiki/Google-Authentication-Script/_edit#download-google-client-json-file) step.		| `/etc/certs/google_client_secret.json`|
 
+```
+"configurationProperties": [
+    {
+		"value1":"google_creds_file",
+		"value2":"/etc/certs/google_client_secret.json",
+		"hide":false,
+		"description":"Details of the client created on Google console"
+	}
+  ],
+```
+
 2 . Enable Google Authentication script by changing the `enabled` attribute to `true`
 
 By default, users will get the default authentication mechanism as specified above. However, using the OpenID Connect acr_values parameter, web and mobile clients can request any enabled authentication mechanism.
