@@ -19,7 +19,8 @@ The following steps explain how to create credentials for your project. Your app
 2. Click Create credentials > OAuth client ID.
 3. Select the Web application application type.
 4. Name your OAuth 2.0 client and click Create
-5. In the **Authorized redirect URIs** section of the client credentials page, click **ADD URI** and enter `https://<your.jans.server.name>/jans-auth/postlogin.htm`
+5. In the **Authorized redirect URIs** section of the client credentials page, click **ADD URI** and enter `https://<your.jans.server.name>/jans-auth/postlogin.htm`. This URI is where the Jans-auth server receives the authentication response that contains the access token and ID token.
+
 
 
 ## Configure jans-auth server
