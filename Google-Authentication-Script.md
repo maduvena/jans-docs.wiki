@@ -61,6 +61,8 @@ e.g : /opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-type
 |-----------------------|-------------------------------|---------------|
 |`google_creds_file`		|Details of the client created on https://console.cloud.google.com/apis/credentials. See [this](https://github.com/maduvena/jans-docs/wiki/Google-Authentication-Script/_edit#download-google-client-json-file) step.		| `/etc/certs/google_client_secret.json`|
 
+
+Therefore, the json file which contains the `configurationProperties` will contain similar contents:
 ```
 "configurationProperties": [
     {
