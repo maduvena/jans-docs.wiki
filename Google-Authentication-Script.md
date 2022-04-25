@@ -48,7 +48,7 @@ Place this file in `/etc/certs/google_client_secret.json`
 ` systemctl status jans-auth `
 
 ### 3. Update Properties and enable the Google Authentication script 
-Obtain the json contents of `google` custom script by using a jans-cli command like get-config-scripts-by-type, get-config-scripts-by-inum etc.
+Obtain the json contents of `google` custom script by using a jans-cli command like `get-config-scripts-by-type`, `get-config-scripts-by-inum` etc.
 ```
 e.g : /opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-type --url-suffix type:PERSON_AUTHENTICATION , /opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-inum --url-suffix inum:6122281b-b55d-4dd0-8115-b098eeeee2b7
 ```
