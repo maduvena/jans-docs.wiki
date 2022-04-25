@@ -40,11 +40,11 @@ class UpdateToken(UpdateTokenType):
         self.currentTimeMillis = currentTimeMillis
 
     def init(self, customScript, configurationAttributes):
-        < initialization code comes here > 
+        #< initialization code comes here > 
         return True
 
     def destroy(self, configurationAttributes):
-        < clean up code comes here>
+        #< clean up code comes here>
         return True
 
     def getApiVersion(self):
