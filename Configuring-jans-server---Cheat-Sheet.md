@@ -7,7 +7,7 @@ Steps:
 Further reading
 
 ## 2. Enable and modify an authentication script
-Steps
+Steps:
 1. Download this json file, update the values and save it as script.json
 1. Run curl command
 1. Or run cli command
