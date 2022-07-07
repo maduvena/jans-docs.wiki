@@ -3,8 +3,11 @@ Open your browser and type the following URL - `https://<janssen.server.hostname
 
 ## 1. Client creation
 Steps:
-1. Download this json file, update the values and save it as client.json
-1. Run curl command
+1. Download this [json file](https://raw.githubusercontent.com/maduvena/jans-docs/main/client-example.json), update the values and save it as client.json
+1. Run curl command"
+```
+
+```
 1. Or run cli command
 
 Further reading
