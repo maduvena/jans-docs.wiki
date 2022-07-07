@@ -7,6 +7,15 @@ Steps:
 1. Run curl command"
 ```
 
+curl -X POST https://my.jans.server/jans-auth/restv1/register -H "Content-Type: application/json" --data-binary @- <<DATA
+{
+"redirect_uris": [
+    "https://client.example.org/cb"
+  ],
+  "software_statement":"eyJ0....",
+  "jwks_uri":"https://my.server/jwks"
+}
+DATA
 ```
 1. Or run cli command
 
