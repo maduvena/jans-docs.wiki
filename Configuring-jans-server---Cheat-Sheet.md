@@ -4,11 +4,14 @@ Steps:
 1. b. Run curl command
 1. c. Or run cli command
 
+Further reading
+
 ## 2. Enable and modify an authentication script
 Steps
-a. Download this json file, update the values and save it as script.json
-b. Run curl command
-c Or run cli command
+1. a. Download this json file, update the values and save it as script.json
+1. b. Run curl command
+1. c Or run cli command
+Further reading
 
 ## 3. add scope to client
 ## 4. get grant_types for client
