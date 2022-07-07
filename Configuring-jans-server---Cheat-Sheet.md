@@ -1,3 +1,6 @@
+## OpenID Discovery endpoint / Well-known endpoint
+Open your browser and type the following URL - `https://<janssen.server.hostname>/.well-known/openid-configuration`
+
 ## 1. Client creation
 Steps:
 1. a. Download this json file, update the values and save it as client.json
