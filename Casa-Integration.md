@@ -40,3 +40,11 @@ Assuming that you have already installed the Janssen server, the following steps
 
 4. At the end of the installation you will be presented with a URL to access the Casa portal.
 
+## Testing Casa
+
+1. Run this [script]() to install 3 test users, `user1` `user2` `user3`
+2. Goto `/opt/jans/jetty/casa` folder and execute `touch .administrable`. (Further reading)[]
+3. Login using `https://your.jans.server/casa` and type in administrator credentials 
+4. Enable authentication mechanisms in jans-auth server .... jans-cli commands here
+5. Enable authentication mechanisms in Casa - steps
+6. Login as `user1`, enroll your credentials
