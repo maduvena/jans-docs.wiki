@@ -1,0 +1,42 @@
+## Overview
+
+**Casa** is a self service web portal that allows end users to view, enroll, and remove MFA credentials, including hardware tokens, software tokens, commercial services (like Duo), social login, biometric, and mobile.  Casa is also extensible. As new authentication technologies arise, you can download plugins to leverage them in your organization–through Casa
+
+## Installing Casa
+
+Casa is an OpenID connect RP 
+<br/>Jans-auth server is the OpenID Provider.
+<br/>Currently, Casa installation is supported on CentOS 8 and Ubuntu 20.
+
+
+### Steps to deploy Casa 
+Assuming that you have already installed the Janssen server, the following steps will install Casa as an add-on. However, if that is not the case, the script will first install Janssen server and follow it with Casa.
+
+1. Download installer : `wget https://raw.githubusercontent.com/GluuFederation/flex/flex-linux-setup-stand-alone/flex-linux-setup/flex_linux_setup/flex_setup.py -O flex_setup.py`
+2. Run the installer : `python3 flex_setup.py --flex-branch=flex-linux-setup-stand-alone`
+<br/>If you have `setup.properties` file and want to automate installation, you can pass properties file as
+    `python3 flex_setup.py -f /path/to/setup.properties -n -c`
+
+    Minimal example setup.properties file:
+    ```
+    ip=10.146.197.201
+    hostname=flex.gluu.org
+    orgName=Gluu
+    admin_email=flex@gluu.org
+    city=Austing
+    state=Texas
+    countryCode=US
+    installLdap=True
+    admin_password=MyAdminPassword
+    ldapPass=MyLdapPassword
+    casa_client_id=3000.7986c837-2a8f-4c31-9c63-1bd2f6abce77
+    casa_client_pw=MyCasaClientSecret
+    ```
+3. You will be prompted: 
+`Install Admin UI [Y/n]:`. Select `n`
+
+3. You will be prompted: 
+`Install Casa [Y/n]:`. Select `y`
+
+4. At the end of the installation you will be presented with a URL to access the Casa portal.
+
