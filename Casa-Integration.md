@@ -40,7 +40,7 @@ Assuming that you have already installed the Janssen server, the following steps
 
 4. At the end of the installation you will be presented with a URL to access the Casa portal.
 
-## Quick configuration for Casa
+## Quick configuration and Testing
 
 1. Run this [script]() to install 3 test users, `user1` `user2` `user3`
 2. Goto `/opt/jans/jetty/casa` folder and execute `touch .administrable`. (Further reading)[]
