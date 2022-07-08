@@ -2,12 +2,13 @@
 
 **Casa** is a self service web portal that allows end users to view, enroll, and remove MFA credentials, including hardware tokens, software tokens, commercial services (like Duo), social login, biometric, and mobile.  Casa is also extensible. As new authentication technologies arise, you can download plugins to leverage them in your organization through Casa
 
+***
+
 ## Installing Casa
 
 Casa is an OpenID connect RP 
 <br/>Jans-auth server is the OpenID Provider.
 <br/>Currently, Casa installation is supported on CentOS 8 and Ubuntu 20.
-
 
 ### Steps to deploy Casa 
 Assuming that you have already installed the Janssen server, the following steps will install Casa as an add-on. However, if that is not the case, the script will first install Janssen server and follow it with Casa.
@@ -39,6 +40,11 @@ Assuming that you have already installed the Janssen server, the following steps
 `Install Casa [Y/n]:`. Select `y`
 
 4. At the end of the installation you will be presented with a URL to access the Casa portal.
+
+### Uninstalling Casa
+Execute `python3 flex_setup.py -remove casa`
+
+***
 
 ## Quick configuration and Testing
 
