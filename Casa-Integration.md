@@ -48,7 +48,9 @@ Execute `python3 flex_setup.py -remove casa`
 
 ### Administrator configuration:
 1. Goto `/opt/jans/jetty/casa` folder and execute `touch .administrable`. [Further reading]()
-2. [Enable authentication mechanisms](https://github.com/maduvena/jans-docs/wiki/Enabling-an-authentication-mechanism-(or-custom-script)) in Jan-auth server like `otp`, `fido2`, `email_otp`.
+2. (TODO: replace this point with [the API call to patch-script](https://github.com/JanssenProject/jans/issues/1754) )
+
+[Enable authentication mechanisms](https://github.com/maduvena/jans-docs/wiki/Enabling-an-authentication-mechanism-(or-custom-script)) in Jan-auth server like `otp`, `fido2`, `email_otp`.
 ```
 python3 /opt/jans/jans-setup/setup.py -enable-script="<inum_of_script>"
 ```
