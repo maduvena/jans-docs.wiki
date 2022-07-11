@@ -53,6 +53,7 @@ Execute `python3 flex_setup.py -remove casa`
 python3 /opt/jans/jans-setup/setup.py -enable-script="<inum_of_script>"
 ```
 | Inum | displayName |
+|---|---|
 | 09A0-93D7 | smpp  |
 | 5018-D4BF | otp |
 | 5018-F9CF | duo |
