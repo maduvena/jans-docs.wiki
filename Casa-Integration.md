@@ -76,4 +76,4 @@ python3 /opt/jans/jans-setup/setup.py -enable-script="<inum_of_script>"
 /opt/jans/jans-cli/scim-cli.py --operation-id create-user --data /tmp/create-user.json
 ```
 
-3. Login using username and password of the newly created user say `john`, and go ahead enrolling credentials for the user. 
+3. Login using username and password of the newly created user, and go ahead enrolling credentials for the user. 
