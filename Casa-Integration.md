@@ -49,11 +49,9 @@ Execute `python3 flex_setup.py -remove casa`
 ### Administrator configuration:
 1. Goto `/opt/jans/jetty/casa` folder and execute `touch .administrable`. [Further reading]()
 2. [Enable authentication mechanisms](https://github.com/maduvena/jans-docs/wiki/Enabling-an-authentication-mechanism-(or-custom-script)) in Jan-auth server like `otp`, `fido2`, `email_otp`.
-````
+```
 python3 /opt/jans/jans-setup/setup.py -enable-script="<inum_of_script>"
 ```
-
-
 3. Login to `https://your.jans.server/casa` using administrator credentials that you decided when you installed the Janssen server.
 4. Enable authentication mechanisms in casa : Goto `Administration console` -> `Enabled Authentication methods`. Now select all the authentication mechanisms that you wish to enable for user self service and `Save` your selections.
 
