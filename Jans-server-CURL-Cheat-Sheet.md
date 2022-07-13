@@ -1,26 +1,11 @@
 ## 1. OpenID Discovery endpoint / Well-known endpoint
-Open your browser and type the following URL - `https://<janssen.server.hostname>/.well-known/openid-configuration`
-
+`curl https://jans-ui.jans.io/.well-known/openid-configuration`
 ## 2. Client creation
 Steps:
 1. Download this [json file](https://raw.githubusercontent.com/JanssenProject/jans/main/jans-config-api/server/src/test/resources/feature/openid/clients/client.json), update the values and save it as client.json
 1. Run curl command
 
 `curl -X POST https://my.jans.server/jans-auth/restv1/register -H "Content-Type: application/json"  -d @/some/directory/client.json`
-
-Alternatively, fill the contents in of the json as done below:
-```
-curl -X POST https://my.jans.server/jans-auth/restv1/register -H "Content-Type: application/json" --data-binary @- <<DATA
-{
-"redirect_uris": [
-    "https://client.example.org/cb"
-  ],
-  "software_statement":"eyJ0....",
-  "jwks_uri":"https://my.server/jwks"
-}
-DATA
-```
-
 
 Further reading
 
