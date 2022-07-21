@@ -1,6 +1,6 @@
 ## Configuring the Janssen server
 
-To use CURL commands and configure Janssen's Authorization server, you need to have an access token of "Config-api" (which is an RP of Jans-auth server).
+To use CURL commands and configure Janssen's Authorization server, you need to have an access token of "Config-api" (which is an RP of Jans-auth server). Configurations to the AS can be done only through "The Config-API client (RP)".
 
 ### 1. Obtaining an Access token
 All commands to configure the AS are protected by an Access token. According to the use case, you must specify the `scope` for which the access token has been requested.
@@ -8,15 +8,13 @@ All commands to configure the AS are protected by an Access token. According to 
 curl -u client_inum:client_secret https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=put_scope_name_here
 ```
 For e.g.: To modify a custom script, you need to request an access token using the scope `scope=https://jans.io/oauth/config/scripts.write`
-
 ```
 curl -u 1800.c60b3b0c-7841-4898-8209-6d5b2305441f:secret123 https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
-
 ```
 
 ### 2. Enable an authentication script
 Steps:
-1. Obtain an access token, use scope `https://jans.io/oauth/config/scripts.write`
+1. Obtain a token, use scope `https://jans.io/oauth/config/scripts.write`
 ```
 curl -u $TESTCLIENT:$TESTCLIENTSECRET https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
 
