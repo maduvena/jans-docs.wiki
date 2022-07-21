@@ -16,7 +16,7 @@ curl -u 1800.c60b3b0c-7841-4898-8209-6d5b2305441f:secret123 https://<your.jans.s
 
 ### 2. Enable an authentication script
 Steps:
-1. Obtain a token, use scope `https://jans.io/oauth/config/scripts.write`
+1. Obtain an access token, use scope `https://jans.io/oauth/config/scripts.write`
 ```
 curl -u $TESTCLIENT:$TESTCLIENTSECRET https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
 
