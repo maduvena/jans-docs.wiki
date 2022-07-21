@@ -15,7 +15,7 @@ curl -u "client_inum:client_secret" https://<your.jans.server>/jans-auth/restv1/
 ```
 For e.g.: To modify a custom script, you need to request an access token using the scope `scope=https://jans.io/oauth/config/scripts.write`
 ```
-curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
+curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
 ```
 
 ***
@@ -24,7 +24,7 @@ curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_secret_here" https://<you
 Steps:
 1. Obtain a token, use scope `https://jans.io/oauth/config/scripts.write`
 ```
-curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
+curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
 ```
 2. Enable the script
 ```
@@ -52,27 +52,31 @@ Examples of `name_of_the_script` that comes Out of the box with the Janssen serv
 1. Obtain the pre-existing scopes of the client
     1. Obtain an Access Token with scope `https://jans.io/oauth/config/openid/clients.readonly`.
     ```
-     curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.readonly" 
+     curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.readonly" 
     ```
    2. Obtain client information using:
     ```
-     curl -X GET https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/your_client-s_inum -H "Authorization: Bearer put_access_token_here"
+     curl -X GET https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/client-s_inum_for_which_scope_to_be_added -H "Authorization: Bearer put_access_token_here"
     ``` 
-   3. Notice the `scope` field. It is a space-seperated String of scope values e.g `"scope" : "openid username "`. To this append the scope you wish to add say `"scope" : "openid username email"`. Create a json on the same lines as 
-    ```
-	{
-	"scope" : "openid username email"
-	}
-	```
+   3. Notice the `scope` field. It is a space-seperated String of scope values e.g `"scope" : "openid user_name "`. To this, lets append the profile, so the scope attrib should now have value "openid user_name profile"`. This new value will be patched onto the client. 
    
+    
 
-1. Obtain an Access Token using scope `https://jans.io/oauth/config/openid/clients.write`
-```
-curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.write" 
-```
-
-
-
+1. Patch the client
+	1. Obtain an Access Token with scope `https://jans.io/oauth/config/openid/clients.write`
+	```
+	curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.write" 
+	```
+	2. Patch the new scope for the client 
+	```
+	curl -X PATCH -k -H 'Content-Type: application/json-patch+json' -i 'https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/61daeea0-9c12-4b95-b14c-c08765c63198' -H "Authorization: Bearer 8049c338-3043-40ab-805c-f14d9a24de4d" --data '[
+	  {
+		"op": "add",
+		"path": "/scope",
+		"value": "openid user_name profile"
+	  }
+	]'
+		```
 
 ### Using the Janssen server
 
