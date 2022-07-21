@@ -1,6 +1,6 @@
 ## Configuring the Janssen server
 
-To use CURL commands and configure Janssen's Authorization server, you need to have an access token of "Config-api" (which is an RP of Jans-auth server). Configurations to the AS can be done only through "The Config-API client (RP)".
+To use CURL commands and configure Janssen's Authorization server, you need to have an access token of "Config-API" (which is an RP of Jans-auth server). Configurations to the AS can be done only through "The Config-API client (RP)".
 
 ### 1. Obtaining an Access token
 All commands to configure the AS are protected by an Access token. According to the use case, you must specify the `scope` for which the access token has been requested.
