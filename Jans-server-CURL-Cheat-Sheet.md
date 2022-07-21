@@ -52,8 +52,7 @@ curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret_here" https
 ```
 b. Obtain client information using:
 ```
-curl -i -H  "Content-Type: application/json" -X GET https://<your.jans.server>/jans-config-api/api/v1/openid/clients/{inum}
-
+curl -X GET https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/1800.c60b3b0c-7841-4898-8209-6d5b2305441f -H "Authorization: Bearer put_access_token_here"
 ```
 1. Obtain an Access Token using scope `https://jans.io/oauth/config/openid/clients.write`
 ```
