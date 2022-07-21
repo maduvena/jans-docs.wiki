@@ -59,7 +59,7 @@ b. Obtain client information using:
 curl -X GET https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/1800.c60b3b0c-7841-4898-8209-6d5b2305441f -H "Authorization: Bearer put_access_token_here"
 ``` 
 c. Notice the `scope` field. It is a comma-seperated String of scope values e.g `"scope" : "openid username "` 
-```
+
 1. Obtain an Access Token using scope `https://jans.io/oauth/config/openid/clients.write`
 ```
 curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.write" 
