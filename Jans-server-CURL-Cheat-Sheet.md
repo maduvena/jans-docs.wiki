@@ -4,20 +4,25 @@ To use CURL commands and configure Janssen's Authorization server, you need to h
 
 ### 1. Obtaining an Access token
 All commands to configure the AS are protected by an Access token. According to the use case, you must specify the `scope` for which the access token has been requested.
+
+|  📝 Note: |
+|:---|
+| The client_id for Config-API is  `1800.c60b3b0c-7841-4898-8209-6d5b2305441f`. <br/>For the client_secret, contact your administrator.|
+
+
 ```
-curl -u client_inum:client_secret https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=put_scope_name_here
+curl -u "client_inum:client_secret" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=put_scope_name_here
 ```
 For e.g.: To modify a custom script, you need to request an access token using the scope `scope=https://jans.io/oauth/config/scripts.write`
 ```
-curl -u 1800.c60b3b0c-7841-4898-8209-6d5b2305441f:secret123 https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
+curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
 ```
 
 ### 2. Enable an authentication script
 Steps:
 1. Obtain a token, use scope `https://jans.io/oauth/config/scripts.write`
 ```
-curl -u $TESTCLIENT:$TESTCLIENTSECRET https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
-
+curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
 ```
 2. Enable the script
 ```
@@ -38,6 +43,22 @@ Examples of `name_of_the_script` that comes Out of the box with the Janssen serv
 | duo |
 | fido2 |
 | super_gluu |
+
+## 3. Add scope to client
+1. Obtain the pre-existing scopes of the client
+a. Obtain an Access Token with scope `https://jans.io/oauth/config/openid/clients.readonly`.
+```
+curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.readonly" 
+```
+b. Obtain client information using:
+```
+curl -i -H  "Content-Type: application/json" -X GET https://<your.jans.server>/jans-config-api/api/v1/openid/clients/{inum}
+
+```
+1. Obtain an Access Token using scope `https://jans.io/oauth/config/openid/clients.write`
+```
+curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.write" 
+```
 
 ### Using the Janssen server
 
@@ -63,26 +84,8 @@ Steps:
 curl -u $TESTCLIENT:$TESTCLIENTSECRET https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
 
 ```
-2. Enable the script
-```
-curl https://<your.jans.server>//jans-config-api/api/v1/config/scripts/name/name_of_the_script
-```
-Examples of `name_of_the_script`
 
-| displayName |
-|---|
-| smpp  |
-| otp |
-| duo |
-| fido2 |
-| super_gluu |
-| twilio_sms |
-| smpp |
-| otp |
-| duo |
-| fido2 |
-| super_gluu |
-## 3. add scope to client
+
 ## 4. get grant_types for client
 ## 5. add OpenID scope and map to database attribute
 ## 6. Add users
