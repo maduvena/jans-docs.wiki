@@ -76,7 +76,21 @@ Examples of `name_of_the_script` that comes Out of the box with the Janssen serv
 		"value": "openid user_name profile"
 	  }
 	]'
-		```
+	```
+***	
+### 4. Get grant_types for client
+
+1. Obtain an Access Token with scope `https://jans.io/oauth/config/openid/clients.readonly`.
+```
+ curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.readonly" 
+```
+2. Obtain client information using:
+```
+ curl -X GET https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/client-s_inum_for_which_grant_types_to_check -H "Authorization: Bearer put_access_token_here"
+``` 
+3. Notice the `grant_types` field in the response.  
+   
+
 
 ### Using the Janssen server
 
