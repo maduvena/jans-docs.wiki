@@ -50,25 +50,27 @@ Examples of `name_of_the_script` that comes Out of the box with the Janssen serv
 
 ### 3. Add scope to client
 1. Obtain the pre-existing scopes of the client
-<br/>a. Obtain an Access Token with scope `https://jans.io/oauth/config/openid/clients.readonly`.
-```
-curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.readonly" 
-```
-b. Obtain client information using:
-```
-curl -X GET https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/1800.c60b3b0c-7841-4898-8209-6d5b2305441f -H "Authorization: Bearer put_access_token_here"
-``` 
-c. Notice the `scope` field. It is a comma-seperated String of scope values e.g `"scope" : "openid username "` 
+    1. Obtain an Access Token with scope `https://jans.io/oauth/config/openid/clients.readonly`.
+    ```
+     curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.readonly" 
+    ```
+   2. Obtain client information using:
+    ```
+     curl -X GET https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/your_client-s_inum -H "Authorization: Bearer put_access_token_here"
+    ``` 
+   3. Notice the `scope` field. It is a space-seperated String of scope values e.g `"scope" : "openid username "`. To this append the scope you wish to add say `"scope" : "openid username email"`. Create a json on the same lines as 
+    ```
+	{
+	"scope" : "openid username email"
+	}
+	```
+   
 
 1. Obtain an Access Token using scope `https://jans.io/oauth/config/openid/clients.write`
 ```
 curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.write" 
 ```
 
-1. A numbered list
-    1. A nested numbered list
-    2. Which is numbered
-2. Which is numbered
 
 
 
