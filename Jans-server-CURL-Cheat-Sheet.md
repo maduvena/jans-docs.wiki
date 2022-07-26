@@ -91,6 +91,25 @@ Examples of `name_of_the_script` that comes Out of the box with the Janssen serv
 3. Notice the `grant_types` field in the response.  
    
 
+## 5. Add OpenID scope and map to database attribute
+
+Steps 
+    1. Obtain access token
+       `curl -k -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scopes.write" 
+`
+    2. Run curl. Note the `claims` field which maps to the database attrib
+       `curl -k -X POST https://jans-ui.jans.io/jans-config-api/api/v1/scopes -H "Content-Type: application/json" -H "Authorization: Bearer 37389b15-5d7c-4482-b199-ea6899b5ae52"  --data '{
+  "dn": "inum=AAC1,ou=scopes,o=jans",
+  "inum": "AAC1",
+  "displayName": "website",
+  "id": "website",
+    "description": "website",
+  "scopeType": "openid",
+  "claims": ["website"],
+  "umaType": false,
+  "deletable": false
+  
+}'`
 
 ### Using the Janssen server
 
@@ -117,6 +136,3 @@ curl -u $TESTCLIENT:$TESTCLIENTSECRET https://<your.jans.server>/jans-auth/restv
 
 ```
 
-
-## 4. get grant_types for client
-## 5. add OpenID scope and map to database attribute
