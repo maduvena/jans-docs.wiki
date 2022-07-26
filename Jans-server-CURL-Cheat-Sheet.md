@@ -193,7 +193,8 @@ Steps:
 Note that the client_id that is used in the curl command should have grant_type `urn:ietf:params:oauth:grant-type:device_code`
     1. Call the Device Authorization Endpoint :
     ```
-    curl -k -u "client_id_here:client_secret_here" https://jans-ui.jans.io/jans-auth/restv1/device_authorization  -d  scope=openid+profile+email+offline_access" 
+    curl -k -u "client_id_here:client_secret_here" https://jans-ui.jans.io/jans-auth/restv1/device_authorization  -d  
+    scope=openid+profile+email+offline_access" 
     ```
     2. Response recieved will be like this
     ```
