@@ -183,9 +183,9 @@ Steps:
 1. On a browser type `https://my.jans.server/jans-auth/restv1/authorize?redirect_uri=https://my-redirect-app:8080&client_id=Put_client_id_here&scope=username+openid&response_type=code`
 2. Based on the default authentication method set, the user will be presented with credentials for login. The OpenID Provider (Gluu Server) verifies the user’s identity and authenticates the user.
 3. In the back channel the following steps take place : 
-   a. The OpenID Provider (Gluu Server) sends the user back to the application with an authorization code.
-   b. The application sends the code to the Token Endpoint to receive an Access Token and ID Token in the response.
-   c. The application uses the ID Token to authorize the user. At this point the application/RP can access the UserInfo endpoint for claims.
+   1. The OpenID Provider (Gluu Server) sends the user back to the application with an authorization code.
+   2. The application sends the code to the Token Endpoint to receive an Access Token and ID Token in the response.
+   3. The application uses the ID Token to authorize the user. At this point the application/RP can access the UserInfo endpoint for claims.
 
 
 ## 4. Device Authorization code flow
