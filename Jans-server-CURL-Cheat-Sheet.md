@@ -89,7 +89,7 @@ Examples of `name_of_the_script` that comes Out of the box with the Janssen serv
  curl -X GET https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/client-s_inum_for_which_grant_types_to_check -H "Authorization: Bearer put_access_token_here"
 ``` 
 3. Notice the `grant_types` field in the response.  
-   
+***   
 
 ## 5. Add OpenID scope and map to database attribute
 
