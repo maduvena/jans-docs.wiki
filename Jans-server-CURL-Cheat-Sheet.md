@@ -190,6 +190,7 @@ Steps:
 
 
 ## 4. Device Authorization code flow
+
     1. Client_id that is used in the curl command below should have grant_type `urn:ietf:params:oauth:grant-type:device_code`
     2. Call the Device Authorization Endpoint :
     ```
@@ -210,7 +211,8 @@ Steps:
     4. User should visit the `verification_uri` link on a browser and enter the `user_code`.
     5. Until the user to activates the device, begin polling token URL to request an Access Token. Use `interval` from step 2 as the pollling interval.
     ```
-    curl -k -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token -d  "grant_type=client_credentials&grant_type=urn:ietf:params:oauth:grant-type:device_code&device_code=YOUR_DEVICE_CODE&client_id=YOUR_CLIENT_ID" 
+    curl -k -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token -d  
+    "grant_type=client_credentials&grant_type=urn:ietf:params:oauth:grant-type:device_code&device_code=YOUR_DEVICE_CODE&client_id=YOUR_CLIENT_ID" 
     ```
  
 
