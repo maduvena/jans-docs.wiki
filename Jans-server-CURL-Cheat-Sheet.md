@@ -177,9 +177,16 @@ Further reading
 
 ## 2. Client Credentials Flow
 `curl -k -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scopes.write" `
+
 ## 3. Authorization code flow
 Steps:
-On a browser type `https://my.jans.server/jans-auth/restv1/authorize?redirect_uri=https://my-redirect-app:8080&client_id=Put_client_id_here&scope=username+openid&response_type=code`
+1. On a browser type `https://my.jans.server/jans-auth/restv1/authorize?redirect_uri=https://my-redirect-app:8080&client_id=Put_client_id_here&scope=username+openid&response_type=code`
+2. Based on the default authentication method set, the user will be presented with credentials for login. The OpenID Provider (Gluu Server) verifies the user’s identity and authenticates the user.
+3. In the back channel the following steps take place : 
+   a. The OpenID Provider (Gluu Server) sends the user back to the application with an authorization code.
+   b. The application sends the code to the Token Endpoint to receive an Access Token and ID Token in the response.
+   c. The application uses the ID Token to authorize the user. At this point the application/RP can access the UserInfo endpoint for claims.
+
 
 ## 4. Device Authorization code flow
 
