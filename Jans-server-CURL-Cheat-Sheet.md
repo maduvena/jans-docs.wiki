@@ -176,7 +176,7 @@ curl -X POST https://my.jans.server/jans-auth/restv1/register -H "Content-Type: 
 Further reading
 
 ## 2. Client Credentials Flow
-
+`curl -k -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scopes.write" `
 ## 3. Authorization code flow
 Steps:
 1. Obtain a token
