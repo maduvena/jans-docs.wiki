@@ -164,10 +164,11 @@ curl -k -X POST https://jans-ui.jans.io/jans-config-api/api/v1/scopes -H "Conten
 curl https://jans-ui.jans.io/.well-known/openid-configuration
 ```
 ## 2. Client creation
-Steps:
-1. Download this [json file](https://raw.githubusercontent.com/JanssenProject/jans/main/jans-config-api/server/src/test/resources/feature/openid/clients/client.json), update the values and save it as client.json
-1. Run curl command
 
+Steps:
+1. Download this [json file](https://raw.githubusercontent.com/JanssenProject/jans/main/jans-config-api/server/src/test/resources/feature/openid/clients/client.json), update the values and save it as client.json.
+<br/>Few important fields to populate are `scope`,`responseTypes`,`redirectUris` (The only mandatory field), `grantTypes`
+1. Run curl command
 ```
 curl -X POST https://my.jans.server/jans-auth/restv1/register -H "Content-Type: application/json"  -d @/some/directory/client.json
 ```
