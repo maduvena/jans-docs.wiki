@@ -68,7 +68,7 @@ Examples of `name_of_the_script` that comes Out of the box with the Janssen serv
     ```
    2. Obtain client information using:
     ```
-     curl -X GET https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/client-s_inum_for_which_scope_to_be_added -H "Authorization: Bearer put_access_token_here"
+     curl -X GET https://my.jans.server/jans-config-api/api/v1/openid/clients/client-s_inum_for_which_scope_to_be_added -H "Authorization: Bearer put_access_token_here"
     ``` 
    3. Notice the `scope` field. It is a space-seperated String of scope values e.g `"scope" : "openid user_name "`. To this, lets append the profile, so the scope attrib should now have value "openid user_name profile"`. This new value will be patched onto the client. 
    
@@ -81,7 +81,7 @@ Examples of `name_of_the_script` that comes Out of the box with the Janssen serv
 	```
 	2. Patch the new scope for the client 
 	```
-	curl -X PATCH -k -H 'Content-Type: application/json-patch+json' -i 'https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/61daeea0-9c12-4b95-b14c-c08765c63198' -H "Authorization: Bearer put_access_token_here" --data '[
+	curl -X PATCH -k -H 'Content-Type: application/json-patch+json' -i 'https://my.jans.server/jans-config-api/api/v1/openid/clients/61daeea0-9c12-4b95-b14c-c08765c63198' -H "Authorization: Bearer put_access_token_here" --data '[
 	  {
 		"op": "add",
 		"path": "/scope",
@@ -98,7 +98,7 @@ Examples of `name_of_the_script` that comes Out of the box with the Janssen serv
 ```
 2. Obtain client information using:
 ```
- curl -X GET https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/client-s_inum_for_which_grant_types_to_check -H "Authorization: Bearer put_access_token_here"
+ curl -X GET https://my.jans.server/jans-config-api/api/v1/openid/clients/client-s_inum_for_which_grant_types_to_check -H "Authorization: Bearer put_access_token_here"
 ``` 
 3. Notice the `grant_types` field in the response.  
 ***   
@@ -182,7 +182,6 @@ Steps:
 1. Obtain a token
 ```
 curl -u $TESTCLIENT:$TESTCLIENTSECRET https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
-
 ```
 
 ## 4. Device Authorization code flow
