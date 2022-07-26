@@ -189,4 +189,7 @@ Steps:
 
 
 ## 4. Device Authorization code flow
-
+Note that the client_id that is used in the curl command should have grant_type `urn:ietf:params:oauth:grant-type:device_code`
+```
+curl -k -u "client_id_here:client_secret_here" https://jans-ui.jans.io/jans-auth/restv1/device_authorization  -d  "scope=openid+profile+email+offline_access" 
+```
