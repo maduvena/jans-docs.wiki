@@ -1,3 +1,15 @@
+### Contents
+1. [Configuring the Janssen server](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#configuring-the-janssen-server)
+   1. [Obtaining an Access token](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#1-obtaining-an-access-token)
+   2. [Enable an authentication script](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#2-enable-an-authentication-script)
+   3. [Add scope to client](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#3-add-scope-to-client)
+   4. [Get grant_types for client](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#4-get-grant_types-for-client)
+   5. [Add OpenID scope and map to database attribute](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#5-add-openid-scope-and-map-to-database-attribute)
+2. [Using the Janssen server](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#using-the-janssen-server)
+   1. [OpenID Discovery endpoint / Well-known endpoint](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#1-openid-discovery-endpoint--well-known-endpoint)
+   2. [Client creation](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#2-client-creation)
+   3. [Enable an authentication script](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#2-enable-an-authentication-script-1)
+
 ## Configuring the Janssen server
 
 To use CURL commands and configure Janssen's Authorization server, you need to have an access token of "Config-API" (which is an RP of Jans-auth server). Configurations to the AS can be done **only** through "The Config-API client (RP)".
@@ -169,4 +181,5 @@ Steps:
 curl -u $TESTCLIENT:$TESTCLIENTSECRET https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
 
 ```
+
 
