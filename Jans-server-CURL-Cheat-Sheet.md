@@ -69,7 +69,7 @@ Examples of `name_of_the_script` that comes Out of the box with the Janssen serv
 	```
 	2. Patch the new scope for the client 
 	```
-	curl -X PATCH -k -H 'Content-Type: application/json-patch+json' -i 'https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/61daeea0-9c12-4b95-b14c-c08765c63198' -H "Authorization: Bearer 8049c338-3043-40ab-805c-f14d9a24de4d" --data '[
+	curl -X PATCH -k -H 'Content-Type: application/json-patch+json' -i 'https://jans-ui.jans.io/jans-config-api/api/v1/openid/clients/61daeea0-9c12-4b95-b14c-c08765c63198' -H "Authorization: Bearer put_access_token_here" --data '[
 	  {
 		"op": "add",
 		"path": "/scope",
@@ -120,5 +120,3 @@ curl -u $TESTCLIENT:$TESTCLIENTSECRET https://<your.jans.server>/jans-auth/restv
 
 ## 4. get grant_types for client
 ## 5. add OpenID scope and map to database attribute
-## 6. Add users
-## 7. Obtain and Access Token or ID token
