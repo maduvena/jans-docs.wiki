@@ -191,6 +191,21 @@ Steps:
 
 ## 4. Device Authorization code flow
 Note that the client_id that is used in the curl command should have grant_type `urn:ietf:params:oauth:grant-type:device_code`
-```
-curl -k -u "client_id_here:client_secret_here" https://jans-ui.jans.io/jans-auth/restv1/device_authorization  -d  "scope=openid+profile+email+offline_access" 
-```
+    1. Call the Device Authorization Endpoint :
+    ```
+    curl -k -u "client_id_here:client_secret_here" https://jans-ui.jans.io/jans-auth/restv1/device_authorization  -d  scope=openid+profile+email+offline_access" 
+    ```
+    2. Response recieved will be like this
+    ```
+    {
+      "user_code": "HJDN-BMHQ",
+      "device_code": "b8a5e5e6b1c10506af4f4bbb5400ca2587dcfe44974d7e62",
+      "interval": 5,
+      "verification_uri_complete": "https://jans-ui.jans.io/device-code?user_code=HJDN-BMHQ",
+      "verification_uri": "https://jans-ui.jans.io/device-code",
+      "expires_in": 1800
+    }
+    ```
+    3. Use the `verification_uri_complete` link on a browser.
+
+
