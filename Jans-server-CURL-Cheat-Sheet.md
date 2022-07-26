@@ -174,7 +174,9 @@ curl -X POST https://my.jans.server/jans-auth/restv1/register -H "Content-Type: 
 
 Further reading
 
-## 2. Enable an authentication script
+## 2. Client Credentials Flow
+
+## 3. Authorization code flow
 Steps:
 1. Obtain a token
 ```
@@ -182,4 +184,5 @@ curl -u $TESTCLIENT:$TESTCLIENTSECRET https://<your.jans.server>/jans-auth/restv
 
 ```
 
+## 4. Device Authorization code flow
 
