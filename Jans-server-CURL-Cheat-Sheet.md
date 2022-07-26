@@ -8,8 +8,9 @@
 2. [Using the Janssen server](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#using-the-janssen-server)
    1. [OpenID Discovery endpoint / Well-known endpoint](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#1-openid-discovery-endpoint--well-known-endpoint)
    2. [Client creation](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#2-client-creation)
-   3. [Enable an authentication script](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#2-enable-an-authentication-script-1)
-
+   3. [Client Credentials Flow](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#2-client-credentials-flow)
+   4. [Authorization code flow](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#3-authorization-code-flow)
+   5. [Device Authorization code flow](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#4-device-authorization-code-flow)
 ## Configuring the Janssen server
 
 To use CURL commands and configure Janssen's Authorization server, you need to have an access token of "Config-API" (which is an RP of Jans-auth server). Configurations to the AS can be done **only** through "The Config-API client (RP)".
