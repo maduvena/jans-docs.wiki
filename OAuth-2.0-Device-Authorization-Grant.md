@@ -118,7 +118,7 @@ Design device interface following these rules:
 
 3. `verification_url_complete` will be used for those cases where device can show QR (Quick Response) codes or NFC (Near Field Communication) to save the user from typing the whole URI. Interaction between device and Jans server will be the same, however user can process the authorization faster. For example:
 
-![DeviceFlowQR](../img/admin-guide/device-authz/device-flow-qr.png)
+
 
 ## User Login & Authorization
 
