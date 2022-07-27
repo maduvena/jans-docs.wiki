@@ -55,7 +55,7 @@ Third Party App->Device App: return Response
 
 ## Request user and device codes
 
-This first step, device sends an HTTP POST request to Jans authorization server, at `/oxauth/restv1/device_authorization` which is also presented in the `Discovery url` published by Jans Server, this endpoint could process a common authentication method or it could also not do any authentication, depending on the configuration for the client in Jans Server.
+This first step, device sends an HTTP POST request to Jans authorization server, at `/jans-auth/restv1/device_authorization` which is also presented in the `Discovery url` published by Jans Server, this endpoint could process a common authentication method or it could also not do any authentication, depending on the configuration for the client in Jans Server.
 
 #### Parameters
 
@@ -130,7 +130,7 @@ Since the user will be using a separate device to navigate to the `verification_
 
 The requesting device should continue sending polling requests until it receives a response indicating that the user has responded to the access request or until the `device_code` expires. The parameter `interval` returned in step 2 specifies the amount of time, in seconds, to wait between requests.
 
-The URL of the endpoint to poll is `/oxauth/restv1/token`. The polling request contains the following parameters:
+The URL of the endpoint to poll is `/jans-auth/restv1/token`. The polling request contains the following parameters:
 
 #### Parameters
 
