@@ -52,19 +52,6 @@ Third Party App->Device App: return Response
 
 ![DeviceFlow4](https://github.com/maduvena/jans-docs/blob/main/images/device-flow-4.png)
 
-## How it works
-
-This flow is processed between the device and a user-agent like the browser. Different messages are sent to the authorization server between them.
-
-![Diagram](../img/admin-guide/device-authz/diagram.png)
-
-The flow has the following steps:
-
-1. Device sends a reuqest to Jans authorization server that identifies the scopes that the application will request permission to access.
-2. Jans server responds with different fields used in the following steps, mainly `user_code` and `device_code`.
-3. Device displays `user_code` and `verification_url` to the user.
-4. User should open `verification_url` using a different user-agent like a web browser from a computer, login and authorize.
-5. Device continuously requests the token from Jans server every N seconds until server has a result, it could be many results like: `access_denied`, `expired_token`, `authorization_pending` or it could be also the token generated when user grants the permissions.
 
 ## Request user and device codes
 
