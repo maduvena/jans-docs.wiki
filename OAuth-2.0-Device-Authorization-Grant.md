@@ -22,7 +22,7 @@ Device App ->User: Instructs the user to access Verification URL \nand enter use
 note over Device App:Device App will keep polling AS for Access Token \nuntil device authorization is completed
 loop till Device App recieves Access Token:
 Device App->Jans AS:request Access Token
-Jans AS->Device App:Response - \nauthorization_pending \nOR slow_down \nOR Access token
+Jans AS->Device App:Response - \naccess_denied \nOR expired_token \nOR authorization_pending \nOR Access token
 end 
 User->Browser on Computer / Smartphone:Opens a browser \nand access verification URL
 Browser on Computer / Smartphone->Jans AS:send user_code to verification URL
