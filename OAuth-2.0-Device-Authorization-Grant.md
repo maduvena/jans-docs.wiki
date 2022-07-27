@@ -6,19 +6,19 @@ This OAuth 2.0 protocol extension enables OAuth clients to request user authoriz
 
 1. First, the user requests authorization from the device:
 
-![DeviceFlow1](../img/admin-guide/device-authz/device-flow-1.png)
+![DeviceFlow1](https://github.com/maduvena/jans-docs/blob/main/images/device-flow-1.png)
 
 2. At the URL displayed on the screen, the user can input the displayed code in the device.
 
-![DeviceFlow2](../img/admin-guide/device-authz/device-flow-2.png)
+![DeviceFlow2](https://github.com/maduvena/jans-docs/blob/main/images/device-flow-2.png)
 
 3. After that, user could need to authenticate, then decide whether permissions will be granted.
 
-![DeviceFlow3](../img/admin-guide/device-authz/device-flow-3.png)
+![DeviceFlow3](https://github.com/maduvena/jans-docs/blob/main/images/device-flow-3.png)
 
 4. Finally, the confirmation screen will be shown.
 
-![DeviceFlow4](../img/admin-guide/device-authz/device-flow-4.png)
+![DeviceFlow4](https://github.com/maduvena/jans-docs/blob/main/images/device-flow-4.png)
 
 ## How it works
 
