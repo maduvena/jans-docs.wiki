@@ -1,5 +1,4 @@
-## Writing UI pages:
-All pages are **xhtml** files. 
+All web pages are **xhtml** files. 
 
 ### Default pages bundled in the `jans-auth.war` are: 
 * Login page: [login.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/login.xhtml)
@@ -8,7 +7,7 @@ All pages are **xhtml** files.
 * Error page: [error.xhtml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/error.xhtml)
 
 ### To override default pages listed above:
-1. Put a modified `login.xhtml` or `authorize.xhtml` or `error.xhtml` or `logout.xhtml` under `/opt/gluu/jetty/jans-auth/custom/pages/`
+Put a modified `login.xhtml` or `authorize.xhtml` or `error.xhtml` or `logout.xhtml` under `/opt/gluu/jetty/jans-auth/custom/pages/`
 
 ### Directory structure for customization
 ```
@@ -17,9 +16,9 @@ All pages are **xhtml** files.
 |   |-- i18n (resource bundles)
 |   |-- libs (library files used by custom script)
 |   |-- pages (web pages)
-|   `-- static (images and css files) 
+|   |-- static (images and css files) 
 ```
-### Custom web pages 
+### Adding a new web page for Person Authentication scripts 
 1. If `enterOTP.xhtml` is your webpage for step 2 of authentication, place under `/opt/jans/jetty/jans-auth/custom/pages/enterOTP.xhtml`
 2. Reference it in the custom script as follows:
 ```
