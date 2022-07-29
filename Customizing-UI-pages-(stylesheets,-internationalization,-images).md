@@ -32,21 +32,20 @@ Put a modified `login.xhtml` or `authorize.xhtml` or `error.xhtml` or `logout.xh
 
 
 ### Customized resource bundles:
-The `.properties` files should be placed in the following file under this path : `/opt/jans/jetty/jans-auth/custom/i18n/jans-auth.properties`
-Following are the resource bundle names to support other languages which should be placed under the same folder `/opt/jans/jetty/jans-auth/custom/i18n/jans-auth.properties`
-```
-jans-auth_en.properties
-jans-auth_bg.properties
-jans-auth_de.properties
-jans-auth_es.properties
-jans-auth_fr.properties
-jans-auth_it.properties
-jans-auth_ru.properties
-jans-auth_tr.properties
-````
-The contents of the above files placed inside `/opt/jans/jetty/jans-auth/custom/i18n/` override [the default .properties file bundled with the jans-auth.war](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/resources/) 
+1. Resource bundles that are present in the jans-auth.war are present in this [folder](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/resources/) 
 
-To add translation for a language that is not yet supported, create new properties file in resource folder and name it jans-auth_[language_code].properties, then add language code as supported-locale to the [faces-config.xml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/resources/faces-config.xml).
+2. To override the defaults, custom `.properties` files should be placed in the following file under this path : `/opt/jans/jetty/jans-auth/custom/i18n/jans-auth.properties`
+Resource bundle names to support other languages should be placed under the same folder `/opt/jans/jetty/jans-auth/custom/i18n/`. Some examples of file names are : 
+    * jans-auth_en.properties
+    * jans-auth_bg.properties
+    * jans-auth_de.properties
+    * jans-auth_es.properties
+    * jans-auth_fr.properties
+    * jans-auth_it.properties
+    * jans-auth_ru.properties
+    * jans-auth_tr.properties
+
+3. To add translation for a language that is not yet supported, create new properties file in resource folder and name it jans-auth_[language_code].properties, then add language code as supported-locale to the [faces-config.xml](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/resources/faces-config.xml) present in the same folder.
 
 ### Custom CSS files:
 
