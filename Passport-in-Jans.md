@@ -22,7 +22,7 @@ After users authenticate at the external social identity provider, the control f
 
 1. Passport-js library encrypts and signs user data before passing it to the Janssen server.
 2. Janssen Auth server verifies the received JWT, decrypts data, add/update user into LDAP, and marks the user as authenticated. 
-For details see [Passport Social authentication script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/passport-social-jans-script.py). You can check logic and flow in [the script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/passport-social-jans-script.py).
+For details see [Passport Social authentication script](https://github.com/GluuFederation/tutorials/blob/master/oidc-sso-tutorials/code/node/jans-passport/passport-social-jans-script.py).
 
 [Diagram source file](https://github.com/GluuFederation/tutorials/files/9219915/passport-data-sequence.txt)
 
