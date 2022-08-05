@@ -18,11 +18,12 @@ To use CURL commands and configure Janssen's Authorization server, you need to h
 ### 1. Obtaining an Access token
 All commands to configure the AS are protected by an Access token. According to the use case, you must specify the `scope` for which the access token has been requested.
 For the client_id and client_secret, contact your administrator.
-
+<br/>**Template**:
 ```
-curl -u "client_inum:client_secret" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=put_scope_name_here
+curl -u "client_inum:client_secret" https://<your.jans.server>/jans-auth/restv1/token \
+    -d  "grant_type=client_credentials&scope=put_scope_name_here
 ```
-For e.g.: To modify a custom script, you need to request an access token using the scope `scope=https://jans.io/oauth/config/scripts.write`
+**Example**: To modify a custom script, you need to request an access token using the scope `scope=https://jans.io/oauth/config/scripts.write`
 ```
 curl -u "put_client_id_here:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token \
      -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
