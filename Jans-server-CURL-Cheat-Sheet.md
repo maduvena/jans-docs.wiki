@@ -86,7 +86,7 @@ Examples of `name_of_the_script` ( Authentication methods that are present in th
 
 1. Obtain an Access Token with scope `https://jans.io/oauth/config/openid/clients.readonly`.
 ```
- curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.readonly" 
+ curl -u "put_client_id:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.readonly" 
 ```
 2. Obtain client information using:
 ```
@@ -99,7 +99,7 @@ Examples of `name_of_the_script` ( Authentication methods that are present in th
 
 1. Obtain access token
 ```
-curl -k -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scopes.write" 
+curl -k -u "put_client_id:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scopes.write" 
 ```
 2. Build json on similar lines
 ```
@@ -168,7 +168,10 @@ curl -X POST https://my.jans.server/jans-auth/restv1/register -H "Content-Type: 
 Further reading
 
 ## 2. Client Credentials Flow
-`curl -k -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scopes.write" `
+``
+curl -k -u "put_client_id:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token \ 
+      -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scopes.write" 
+```
 
 ## 3. Authorization code flow
 Steps:
