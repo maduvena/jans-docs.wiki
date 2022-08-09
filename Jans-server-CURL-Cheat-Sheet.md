@@ -63,22 +63,23 @@ Examples of `name_of_the_script` ( Authentication methods that are present in th
     ``` 
    3. Notice the `scope` field. It is a space-seperated String of scope values e.g `"scope" : "openid user_name "`. To this, lets append the profile, so the scope attrib should now have value "openid user_name profile"`. This new value will be patched onto the client. 
    
-    
-
 1. Patch the client
 	1. Obtain an Access Token with scope `https://jans.io/oauth/config/openid/clients.write`
 	```
-	curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.write" 
+	curl -u "put_client_id_here:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token \
+             -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.write" 
 	```
 	2. Patch the new scope for the client 
 	```
-	curl -X PATCH -k -H 'Content-Type: application/json-patch+json' -i 'https://my.jans.server/jans-config-api/api/v1/openid/clients/61daeea0-9c12-4b95-b14c-c08765c63198' -H "Authorization: Bearer put_access_token_here" --data '[
-	  {
+	curl -X PATCH -k -H 'Content-Type: application/json-patch+json' \ 
+             -i 'https://my.jans.server/jans-config-api/api/v1/openid/clients/put_client_inum_here' \ 
+             -H "Authorization: Bearer put_access_token_here" --data '[
+	     {
 		"op": "add",
 		"path": "/scope",
 		"value": "openid user_name profile"
-	  }
-	]'
+	     }
+	     ]'
 	```
 ***	
 ### 4. Get grant_types for client
