@@ -89,3 +89,5 @@ A user's FIDO2 devices can be removed by a Janssen administrator in LDAP under t
 
 ![fidoldap](../img/admin-guide/multi-factor/fido2-ldap-entry.png)
 
+FIDO2 discovery endpoint[#](https://gluu.org/docs/gluu-server/4.4/authn-guide/fido2/#fido2-discovery-endpoint)
+A discovery document for FIDO2 is published by the Gluu Server at: https://<hostname>/.well-known/fido2-configuration This document specifies the URL of the registration and authentication endpoints.
