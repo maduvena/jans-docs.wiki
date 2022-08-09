@@ -173,7 +173,7 @@ curl -X POST https://my.jans.server/jans-auth/restv1/register \
 Further reading
 
 ## 2. Client Credentials Flow
-``
+```
 curl -k -u "put_client_id:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token \ 
       -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scopes.write" 
 ```
@@ -210,8 +210,8 @@ Steps:
 4. User should visit the `verification_uri` link on a browser and enter the `user_code`.
 5. Until the user to activates the device, begin polling token URL to request an Access Token. Use `interval` from step 2 as the polling interval.
     ```
-    curl -k -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token -d  
-    "grant_type=client_credentials&grant_type=urn:ietf:params:oauth:grant-type:device_code&device_code=YOUR_DEVICE_CODE&client_id=YOUR_CLIENT_ID" 
+    curl -k -u "client_id:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token \
+         -d "grant_type=client_credentials&grant_type=urn:ietf:params:oauth:grant-type:device_code&device_code=YOUR_DEVICE_CODE&client_id=YOUR_CLIENT_ID" 
     ```
  
 
