@@ -97,7 +97,7 @@ Examples of `name_of_the_script` ( Authentication methods that are present in th
 3. Notice the `grant_types` field in the response.  
 ***   
 
-## 5. Add OpenID scope and map to database attribute
+### 5. Add OpenID scope and map to database attribute
 
 1. Obtain access token
 ```
@@ -153,13 +153,13 @@ curl -k -X POST https://jans-ui.jans.io/jans-config-api/api/v1/scopes -H "Conten
 }'
 ```
 
-### Using the Janssen server
+## Using the Janssen server
 
-## 1. OpenID Discovery endpoint / Well-known endpoint
+### 1. OpenID Discovery endpoint / Well-known endpoint
 ```
 curl https://jans-ui.jans.io/.well-known/openid-configuration
 ```
-## 2. Client creation
+### 2. Client creation
 
 Steps:
 1. Download this [json file](https://raw.githubusercontent.com/JanssenProject/jans/main/jans-config-api/server/src/test/resources/feature/openid/clients/client.json), update the values and save it as client.json.
@@ -172,13 +172,13 @@ curl -X POST https://my.jans.server/jans-auth/restv1/register \
 
 Further reading
 
-## 2. Client Credentials Flow
+### 2. Client Credentials Flow
 ```
 curl -k -u "put_client_id:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token \ 
       -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scopes.write" 
 ```
 
-## 3. Authorization code flow
+### 3. Authorization code flow
 Steps:
 1. On a browser type `https://my.jans.server/jans-auth/restv1/authorize?redirect_uri=https://my-redirect-app:8080&client_id=Put_client_id_here&scope=username+openid&response_type=code`
 2. Based on the default authentication method set, the user will be presented with credentials for login. The OpenID Provider (Gluu Server) verifies the user’s identity and authenticates the user.
@@ -188,7 +188,7 @@ Steps:
    3. The application uses the ID Token to authorize the user. At this point the application/RP can access the UserInfo endpoint for claims.
 
 
-## 4. Device Authorization code flow
+### 4. Device Authorization code flow
 
 1. Client_id that is used in the curl command below should have grant_type `urn:ietf:params:oauth:grant-type:device_code`
 2. Call the Device Authorization Endpoint :
