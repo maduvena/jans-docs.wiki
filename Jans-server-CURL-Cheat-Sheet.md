@@ -1,16 +1,4 @@
-### Contents
-1. [Configuring the Janssen server](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#configuring-the-janssen-server)
-   1. [Obtaining an Access token](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#1-obtaining-an-access-token)
-   2. [Enable an authentication script](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#2-enable-an-authentication-script)
-   3. [Add scope to client](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#3-add-scope-to-client)
-   4. [Get grant_types for client](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#4-get-grant_types-for-client)
-   5. [Add OpenID scope and map to database attribute](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#5-add-openid-scope-and-map-to-database-attribute)
-2. [Using the Janssen server](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#using-the-janssen-server)
-   1. [OpenID Discovery endpoint / Well-known endpoint](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#1-openid-discovery-endpoint--well-known-endpoint)
-   2. [Client creation](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#2-client-creation)
-   3. [Client Credentials Flow](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#2-client-credentials-flow)
-   4. [Authorization code flow](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#3-authorization-code-flow)
-   5. [Device Authorization code flow](https://github.com/maduvena/jans-docs/wiki/Jans-server-CURL-Cheat-Sheet#4-device-authorization-code-flow)
+
 ## Configuring the Janssen server
 
 To use CURL commands and configure Janssen's Authorization server, you need to have an access token of "Config-API" (which is an RP of Jans-auth server). Configurations to the AS can be done **only** through "The Config-API client (RP)".
@@ -35,13 +23,15 @@ curl -u "put_client_id_here:put_config_api_client_secret_here" https://<your.jan
 Steps:
 1. Obtain a token, use scope `https://jans.io/oauth/config/scripts.write`
 ```
-curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
+curl -u "put_client_id_here:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token \
+     -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scripts.write" 
 ```
 2. Enable the script
 ```
-curl https://<your.jans.server>//jans-config-api/api/v1/config/scripts/name/name_of_the_script
+curl https://<your.jans.server>//jans-config-api/api/v1/config/scripts/name/name_of_the_script \ 
+    -H "Authorization: Bearer put_access_token_here"
 ```
-Examples of `name_of_the_script` that comes Out of the box with the Janssen server.
+Examples of `name_of_the_script` ( Authentication methods that are present in the Janssen server.)
 
 | Name of the script |
 |---|
@@ -63,11 +53,13 @@ Examples of `name_of_the_script` that comes Out of the box with the Janssen serv
 1. Obtain the pre-existing scopes of the client
     1. Obtain an Access Token with scope `https://jans.io/oauth/config/openid/clients.readonly`.
     ```
-     curl -u "1800.c60b3b0c-7841-4898-8209-6d5b2305441f:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.readonly" 
+     curl -u "put_client_id_here:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token \ 
+          -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.readonly" 
     ```
    2. Obtain client information using:
     ```
-     curl -X GET https://my.jans.server/jans-config-api/api/v1/openid/clients/client-s_inum_for_which_scope_to_be_added -H "Authorization: Bearer put_access_token_here"
+     curl -X GET https://my.jans.server/jans-config-api/api/v1/openid/clients/client-s_inum_for_which_scope_to_be_added 
+          -H "Authorization: Bearer put_access_token_here"
     ``` 
    3. Notice the `scope` field. It is a space-seperated String of scope values e.g `"scope" : "openid user_name "`. To this, lets append the profile, so the scope attrib should now have value "openid user_name profile"`. This new value will be patched onto the client. 
    
