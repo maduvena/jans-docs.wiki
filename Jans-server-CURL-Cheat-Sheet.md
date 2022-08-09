@@ -86,11 +86,13 @@ Examples of `name_of_the_script` ( Authentication methods that are present in th
 
 1. Obtain an Access Token with scope `https://jans.io/oauth/config/openid/clients.readonly`.
 ```
- curl -u "put_client_id:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.readonly" 
+ curl -u "put_client_id:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token \
+      -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.readonly" 
 ```
 2. Obtain client information using:
 ```
- curl -X GET https://my.jans.server/jans-config-api/api/v1/openid/clients/client-s_inum_for_which_grant_types_to_check -H "Authorization: Bearer put_access_token_here"
+ curl -X GET https://my.jans.server/jans-config-api/api/v1/openid/clients/client-s_inum_for_which_grant_types_to_check \ 
+      -H "Authorization: Bearer put_access_token_here"
 ``` 
 3. Notice the `grant_types` field in the response.  
 ***   
@@ -99,7 +101,8 @@ Examples of `name_of_the_script` ( Authentication methods that are present in th
 
 1. Obtain access token
 ```
-curl -k -u "put_client_id:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scopes.write" 
+curl -k -u "put_client_id:put_client_secret" https://jans-ui.jans.io/jans-auth/restv1/token \
+     -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/scopes.write" 
 ```
 2. Build json on similar lines
 ```
@@ -136,7 +139,8 @@ curl -k -u "put_client_id:put_client_secret" https://jans-ui.jans.io/jans-auth/r
 ```
 3. Run curl. Note the `claims` field which maps to the database attrib
 ```
-curl -k -X POST https://jans-ui.jans.io/jans-config-api/api/v1/scopes -H "Content-Type: application/json" -H "Authorization: Bearer 37389b15-5d7c-4482-b199-ea6899b5ae52"  --data '{
+curl -k -X POST https://jans-ui.jans.io/jans-config-api/api/v1/scopes -H "Content-Type: application/json" 
+     -H "Authorization: Bearer use_bearer_token_here"  --data '{
   "dn": "inum=AAC1,ou=scopes,o=jans",
   "inum": "AAC1",
   "displayName": "website",
@@ -162,7 +166,8 @@ Steps:
 <br/>Few important fields to populate are `scope`,`responseTypes`,`redirectUris` (The only mandatory field), `grantTypes`
 1. Run curl command
 ```
-curl -X POST https://my.jans.server/jans-auth/restv1/register -H "Content-Type: application/json"  -d @/some/directory/client.json
+curl -X POST https://my.jans.server/jans-auth/restv1/register \ 
+     -H "Content-Type: application/json"  -d @/some/directory/client.json
 ```
 
 Further reading
@@ -188,8 +193,8 @@ Steps:
 1. Client_id that is used in the curl command below should have grant_type `urn:ietf:params:oauth:grant-type:device_code`
 2. Call the Device Authorization Endpoint :
     ```
-    curl -k -u "client_id_here:client_secret_here" https://jans-ui.jans.io/jans-auth/restv1/device_authorization  -d  
-    scope=openid+profile+email+offline_access" 
+    curl -k -u "client_id_here:client_secret_here" https://jans-ui.jans.io/jans-auth/restv1/device_authorization \
+         -d  scope=openid+profile+email+offline_access" 
     ```
 3. Response recieved will be like this
     ```
