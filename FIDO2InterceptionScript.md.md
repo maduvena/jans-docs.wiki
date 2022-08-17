@@ -90,4 +90,4 @@ A user's FIDO2 devices can be removed by a Janssen administrator in LDAP under t
 ![fidoldap](../img/admin-guide/multi-factor/fido2-ldap-entry.png)
 
 ### FIDO2 discovery endpoint
-A discovery document for FIDO2 is published by the Janssen Server at: https://<hostname>/.well-known/fido2-configuration This document specifies the URL of the registration and authentication endpoints.
+A discovery document for FIDO2 is published by the Janssen Server at: https://your.hostname/.well-known/fido2-configuration This document specifies the URL of the registration and authentication endpoints.
