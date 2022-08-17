@@ -4,6 +4,7 @@ Jans-auth server uses Weld 3.0 (JSR-365 aka CDI 2.0) for managed beans. The most
 ### 1. [AuthenticationService](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/java/io/jans/as/server/service/AuthenticationService.java) 
 
 Allows to authenticate a user or obtain the current authenticated user
+<br/>
 Relevant methods:
 
 |Signature|Description|
