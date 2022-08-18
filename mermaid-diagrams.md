@@ -10,6 +10,7 @@ graph TD
     C --> C1[inum=.....]
     C --> C2[inum=.....]
     C --> Cn[inum=.....]
+
     A[ou=jans] --> D(ou=authorizations)
     D --> D1[jansId=...]
     D --> D2[jansId=...]
@@ -20,16 +21,35 @@ graph TD
     E --> E1[uuid.....]
 
     A[ou=jans] --> F(ou=ciba)
+
     A[ou=jans] --> G(ou=clients)
     G --> G1[inum=....]
     G --> G2[inum=....]
     G --> Gn[inum=....]
 
     A[ou=jans] --> H(ou=groups)
+    H --> H1[inum=...]
+    H --> H2[inum=...]
+    H --> Hn[inum=...]
+
+
     A[ou=jans] --> I(ou=metric)
+    
+
     A[ou=jans] --> J(ou=par)
+
     A[ou=jans] --> K(ou=people)
+    K --> K1[inum=....]
+    K1 --> ou=
+
+    K --> K2[inum=....]
+    K --> K3[inum=....]
+    K --> K4[inum=....]
+    K --> K5[inum=....]
+
     A[ou=jans] --> L(ou=push)
+    
+
     A[ou=jans] --> M(ou=resetPasswordRequests)
     A[ou=jans] --> N(ou=scope)
     A[ou=jans] --> O(ou=scripts)
