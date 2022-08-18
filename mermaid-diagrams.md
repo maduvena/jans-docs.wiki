@@ -3,11 +3,28 @@
 ```
 graph TD
     A[ou=jans] --> B(ou=agama)
+    B --> B1[ou=flows]
+    B --> B2[ou=runs]
+    
     A[ou=jans] --> C(ou=attributes)
+    C --> C1[inum=.....]
+    C --> C2[inum=.....]
+    C --> Cn[inum=.....]
     A[ou=jans] --> D(ou=authorizations)
+    D --> D1[jansId=...]
+    D --> D2[jansId=...]
+    D --> D3[jansId=...]
+    D --> Dn[jansId=...]
+
     A[ou=jans] --> E(ou=cache)
+    E --> E1[uuid.....]
+
     A[ou=jans] --> F(ou=ciba)
     A[ou=jans] --> G(ou=clients)
+    G --> G1[inum=....]
+    G --> G2[inum=....]
+    G --> Gn[inum=....]
+
     A[ou=jans] --> H(ou=groups)
     A[ou=jans] --> I(ou=metric)
     A[ou=jans] --> J(ou=par)
