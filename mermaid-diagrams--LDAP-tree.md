@@ -4,8 +4,15 @@
 graph TD
     A[ou=jans] --> B(ou=agama)
     B --> B1[ou=flows]
+    B1 --> B11[agFlowQname=flow_name1]
+    B1 --> B12[agFlowQname=flow_name2]
+    B1 --> B13[agFlowQname=flow_name3]
+    B1 --> B14[agFlowQname=flow_name4]
+
     B --> B2[ou=runs]
-    
+    B2 --> B21[jansId=....]
+    B2 --> B22[jansId=....]
+
     A[ou=jans] --> C(ou=attributes)
     C --> C1[inum=.....]
     C --> C2[inum=.....]
