@@ -48,7 +48,15 @@ graph TD
 
     A[ou=jans] --> K(ou=people)
     K --> K1[inum=....]
-    K1 --> ou=
+    K1 --> K11[ou=fido2_register]
+    K11 --> K111[oxId=....]
+    K11 --> K112[oxId=....]
+    K11 --> K112[oxId=....]
+
+    K1 --> K12[ou=fido2_auth]
+    K12 --> K121[oxId=....]
+    K12 --> K122[oxId=....]
+    K12 --> K123[oxId=....]
 
     K --> K2[inum=....]
     K --> K3[inum=....]
@@ -56,14 +64,32 @@ graph TD
     K --> K5[inum=....]
 
     A[ou=jans] --> L(ou=push)
-    
+    L --> L1[ou=application]
+    L --> L1[ou=device]
 
     A[ou=jans] --> M(ou=resetPasswordRequests)
+    
+
     A[ou=jans] --> N(ou=scope)
+    N --> N1[inum=...]
+    N --> N2[inum=...]
+    N --> N3[inum=...]
+
     A[ou=jans] --> O(ou=scripts)
+    O --> O1[inum=...]
+    O --> O2[inum=...]
+
     A[ou=jans] --> P(ou=sector_identifiers)
+    
+
     A[ou=jans] --> Q(ou=sessions)
+    Q --> Q1[oxId=....]
+
     A[ou=jans] --> R(ou=stat)
+    R --> R1[ou=yyyymm]
+    R --> R2[ou=yyyymm]
+    
+
     A[ou=jans] --> S(ou=tokens)
     A[ou=jans] --> T(ou=trustRelationships)
     A[ou=jans] --> U(ou=uma)
