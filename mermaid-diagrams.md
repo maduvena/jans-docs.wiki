@@ -65,7 +65,7 @@ graph TD
 
     A[ou=jans] --> L(ou=push)
     L --> L1[ou=application]
-    L --> L1[ou=device]
+    L --> L2[ou=device]
 
     A[ou=jans] --> M(ou=resetPasswordRequests)
     
@@ -84,6 +84,8 @@ graph TD
 
     A[ou=jans] --> Q(ou=sessions)
     Q --> Q1[oxId=....]
+    Q --> Q2[oxId=....]
+    Q --> Q3[oxId=....]
 
     A[ou=jans] --> R(ou=stat)
     R --> R1[ou=yyyymm]
@@ -91,10 +93,28 @@ graph TD
     
 
     A[ou=jans] --> S(ou=tokens)
+    S --> S1[ou=uma_rpt]
+    S --> S2[tknCde=....]
+    S --> S3[tknCde=....]
+    S --> S4[tknCde=....]
+
     A[ou=jans] --> T(ou=trustRelationships)
+    T --> T1[inum=...]
+    T --> T2[inum=...]
+    T --> T3[inum=...]
+
     A[ou=jans] --> U(ou=uma)
     U --> W[ou=pct]
+    W --> W1[tknCde=...]
+    W --> W2[tknCde=...]
+    W --> W3[tknCde=...]
+    
+
     U --> X[ou=resources]
+    X --> X1[oxId=...]
+    X --> X2[oxId=...]
+    X --> X3[oxId=...]
+
     A[ou=jans] --> V(ou=configuration)
     V --> V1[ou=admin-ui]
     V --> V2[ou=casa]
