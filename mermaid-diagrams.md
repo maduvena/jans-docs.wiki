@@ -24,7 +24,15 @@ graph TD
 
     A[ou=jans] --> G(ou=clients)
     G --> G1[inum=....]
+    G1 --> G12[ou=uma_permission]
+    G12 --> G121[oxTicket=.....]
+    G12 --> G122[oxTicket=.....]
+    
     G --> G2[inum=....]
+    G2 --> G21[ou=uma_permission]
+    G21 --> G211[oxTicket=.....]
+    G21 --> G212[oxTicket=.....]
+
     G --> Gn[inum=....]
 
     A[ou=jans] --> H(ou=groups)
