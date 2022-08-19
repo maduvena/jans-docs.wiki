@@ -275,7 +275,7 @@ jansSessId {
 
 }
 jansClnt ||--o{ jansSectorIdentifer : contains
-jansPairwiseIdentifier ||--|| jansSectorIdentifer : linked-with 
+jansPairwiseIdentifier }o--|| jansPerson : linked-with 
 
 jansSectorIdentifer {
     string doc_id	PK 
@@ -284,7 +284,7 @@ jansSectorIdentifer {
     string jansId	
     string description	
     string jansRedirectURI	
-    string jansClntId	json array of multiple inums from jansClnt"	
+    string jansClntId	FK "json array of multiple inums from jansClnt"	
 
 }
 
@@ -299,7 +299,6 @@ jansPairwiseIdentifier{
     string jansUsrId FK "doc_id from jansPerson"
 
 }
-
 
 
 ```
