@@ -229,8 +229,6 @@ jansUmaResource {
     string jansRevision	
     string jansTyp	
     string jansScopeExpression	
-    datetime iat	
-    datetime exp	
     string description	
 
 }
@@ -289,7 +287,6 @@ jansSectorIdentifer {
 }
 
 jansPairwiseIdentifier{
-    
     string doc_id	PK
     string objectClass
     string dn	
@@ -297,12 +294,15 @@ jansPairwiseIdentifier{
     string jansSectorIdentifier	FK ""
     string jansClntId FK "json array of multiple inums from jansClnt"
     string jansUsrId FK "doc_id from jansPerson"
-
 }
 
 
-jansAdminConfDyn {}
-jansStatEntry{}
+jansAdminConfDyn {
+
+}
+jansStatEntry{
+
+}
 jansDeviceRegistration{}
 jansInumMap{}
 jansMetric{}
@@ -313,6 +313,7 @@ jansPushDevice{}
 jansRp{}
 rpExpiredObject{}
 jansAgama{}
+
 
 
 
