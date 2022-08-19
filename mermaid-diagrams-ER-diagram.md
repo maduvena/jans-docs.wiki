@@ -1,5 +1,3 @@
-```
-
 erDiagram
     jansConfiguration {
         string doc_id PK ""
@@ -12,11 +10,21 @@ erDiagram
         string dn "eg: inum=username1,ou=person,o=jans"
         string displayName
         string inum 
-        string memberOf FK "array of Group names in JSON"
+        string memberOf FK "JSON array of dn from jansGrp"
         string mail
         string uid
         string userPassword
         string jansAdminUIRole FK "...."
     }
+jansPerson ||--o{ jansGrp: belongs-to 
+jansGrp ||--o{ jansPerson : contains 
+    
+jansGrp {
+    string doc_id PK "60B7"
+    string dn "inum=60B7,ou=groups,o=jans"
+    string displayName
+    string member FK "json array of dn from jansPerson" 
+    string inum "inum=60B7"
+    string owner FK "dn from jansPerson"
 
-```
+}
