@@ -2,6 +2,7 @@
 ```
 
 erDiagram
+    erDiagram
     jansConfiguration {
         string doc_id PK ""
         string ou  "casa,jans-conf-api,jans-scim, jans-fido2"
@@ -109,15 +110,103 @@ jansClntAuthz{
     string jansScope FK "JSON array of 1 or more scopes from jansScope"
 }
 jansScope{
-
+    string doc_id PK "1200.ABCB46"
+    string dn "inum=1200.ABCB46,ou=scope,o=jans"
+    string displayName
+    string inum "same as doc_id"
+    string jansScopeTyp "openid, oauth"
+    string jansClaim FK "JSON array of 0 or more inums from jansAttr"
 }
+jansScope ||--o{ jansAttr : mapped-to 
+
 jansAttr{
+    string doc_id PK "11AA"
+    string dn "inum=11AA,ou=attributes,o=jans" 
+    string displayName
+    string jansAttrName 
+    string inum "same as doc_id"
 
 }
-
+jansCache {
+    string doc_id PK "7934d59de2bd01746b7"
+    string uuid "same as doc_id"
+    string dn "uuid=7934d59de...,ou=cache,o=jans"
+    string dat "rO0ABXNyAB......."
+}
 jansSectorIdentifier{
 
 }
+jansCibaReq{
+    string doc_id	PK 
+    string dn	
+    string authReqId	FK ""	
+    string clnId	FK ""	
+    
+    string usrId FK "doc_id from jansPerson"
+    datetime creationDate	
+    datetime exp	
+    string jansStatus	"active or inactive"	
+
+}
+
+jansToken ||--o{ jansClnt : mapped-to
+
+jansToken{
+    string doc_id PK 
+    string dn 
+    string usrId FK "doc_id from jansPerson"
+    string ssnId FK ""
+    string uuid 
+    string tknCde
+    string clnId FK "JSOn array containing dn of jansClnt"
+    }
+
+jansUmaPCT {
+    string doc_id	PK
+    string dn	
+    string clnId	FK ""
+    string tknCde	FK ""
+    string usrId	FK "doc_id from jansPerson"
+    string ssnId	FK ""
+    string jansUmaPermission	FK ""
+    string uuid	
+    string dpop	
+    string authzCode
+    string grtId	FK ""
+    string grtTyp	FK ""	
+    string jwtReq	
+    string nnc	
+    string scp	FK ""	
+    string tknTyp
+    string jansUsrDN	FK ""
+    string acr	
+    string chlng
+    string chlngMth	
+    string clms FK ""
+    string attr	FK ""
+    string tknBndCnf	
+
+}
+jansUmaRPT {
+
+}
+jansUmaResource {
+
+}
+jansUmaResourcePermission {
+    string doc_id	PK
+    string dn	
+    string exp
+    string del
+    string jansUmaScope	
+    string jansConfCode	
+    string jansResourceSetId	
+    string jansAttrs
+    string jansTicket
+    string jansStatus	
+  
+}
+
 
 
 ```
