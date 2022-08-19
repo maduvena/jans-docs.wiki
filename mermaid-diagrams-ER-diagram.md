@@ -32,4 +32,54 @@ jansGrp {
 
 }
 
+jansCustomScr {
+    string doc_id PK "eg : 031C-4A65"
+    string dn "inum=031C-4A65, ou=script,o=jans" 
+    string inum "same as doc_id"
+    string displayName
+    string jansScr "the entire script content"
+    string jansScrType "person_authentication,update_token"
+    boolean jansEnabled "0/1" 
+}
+
+jansScr {
+    string doc_id PK 
+    string dn 
+    string inum 
+    string jansScr
+    string jansScrTyp
+}
+jansFido2AuthnEntry {
+    string doc_id	PK 	
+    string dn	
+    string jansId	
+    datetime creationDate	
+    string jansSessStateId	
+    string jansCodeChallenge	
+    string personInum FK "inum from jansPerson"
+    string jansAuthData	
+    string jansStatus	
+    string jansCodeChallengeHash	
+}
+jansPerson ||--o{ jansFido2AuthnEntry : contains 
+jansFido2RegistrationEntry {
+    string doc_id	PK 
+    string dn	
+    string jansId	
+    datetime creationDate	
+    string displayName	
+    string jansSessStateId	
+    string jansCodeChallenge	
+    string jansCodeChallengeHash	
+    string jansPublicKeyId	
+    string personInum	FK "inum from jansPerson"
+    string jansRegistrationData	
+    string jansDeviceNotificationConf	
+    string jansCounter	
+    string jansStatus
+
+}
+jansPerson ||--o{ jansFido2RegistrationEntry : contains 
+
+
 ```
