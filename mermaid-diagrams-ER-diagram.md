@@ -1,3 +1,6 @@
+
+```
+
 erDiagram
     jansConfiguration {
         string doc_id PK ""
@@ -28,3 +31,5 @@ jansGrp {
     string owner FK "dn from jansPerson"
 
 }
+
+```
