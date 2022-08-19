@@ -81,5 +81,43 @@ jansFido2RegistrationEntry {
 }
 jansPerson ||--o{ jansFido2RegistrationEntry : contains 
 
+jansClnt { 
+    string doc_id PK "fd46d193-bca6-4343-b49f-6e0b020197c3"
+    string dn "inum=fd46d193-bca6-4343-b49f-6e0b020197c3,ou=clients,o=jans"
+    string displayName "some name"
+    string inum "same as doc_id"
+    string jansScope FK "json array containing inum values from jansScope"
+    string jansClaim FK "json array containing inum from jansAttr"
+}
+jansClnt ||--o{ jansScope : contains 
+jansClnt ||--o{ jansSectorIdentifier : contains 
+
+jansClnt ||--o{ jansAttr : contains 
+
+jansClntAuthz ||--|{ jansClnt : linked with
+jansClntAuthz ||--|{ jansPerson : linked with
+jansClntAuthz ||--|{ jansScope : linked with
+
+
+
+jansClntAuthz{
+    string doc_id PK "86ff3d19-4885-4f36-b536-17efcc802a27_2000.efad6d0e-c17b-4694-aedf-b322d10476ce"
+    string dn "jansId=86ff3d19-4885-4f36-b536-17efcc802a27_2000.efad6d0e-c17b-4694-aedf-b322d10476ce,ou=authorizations,o=jans"
+    string jansId "same as docId"
+    string jansClntId FK "JSON array of 1 or more client-s doc_id"
+    string jansUserId FK "doc_id from jansPerson"
+    string jansScope FK "JSON array of 1 or more scopes from jansScope"
+}
+jansScope{
+
+}
+jansAttr{
+
+}
+
+jansSectorIdentifier{
+
+}
+
 
 ```
