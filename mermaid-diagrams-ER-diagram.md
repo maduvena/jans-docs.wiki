@@ -1,8 +1,6 @@
 
 ```
-
 erDiagram
-    erDiagram
     jansConfiguration {
         string doc_id PK ""
         string ou  "casa,jans-conf-api,jans-scim, jans-fido2"
@@ -95,9 +93,9 @@ jansClnt ||--o{ jansSectorIdentifier : contains
 
 jansClnt ||--o{ jansAttr : contains 
 
-jansClntAuthz ||--|{ jansClnt : linked with
-jansClntAuthz ||--|{ jansPerson : linked with
-jansClntAuthz ||--|{ jansScope : linked with
+jansClntAuthz ||--|{ jansClnt : linked-with
+jansClntAuthz ||--|{ jansPerson : linked-with
+jansClntAuthz ||--|{ jansScope : linked-with
 
 
 
@@ -162,7 +160,36 @@ jansToken{
     }
 
 jansUmaPCT {
-    string doc_id	PK
+   string doc_id	PK 
+
+   string dn
+   string clnId	FK "json array of multiple inums from jansClnt"
+   string iat	
+   string tknCde FK ""
+   string ssnId	FK
+   string jansClaimValues	FK ""
+   string dpop	
+   string authzCode
+   string grtId	FK "... from jansGrant"
+   string grtTyp	
+   string jwtReq
+   string nnc	
+   string scp	FK ""
+   string tknTyp
+   string usrId	FK "doc_id from jansPerson"
+   string jansUsrDN	FK "dn from jansPerson"
+   strin acr
+   string uuid
+   string chlng	
+   string chlngMth	
+   string clms	
+   string attr	FK ""	
+   string tknBndCnf
+ 
+
+}
+jansUmaRPT {
+string doc_id	PK
     string dn	
     string clnId	FK ""
     string tknCde	FK ""
@@ -178,19 +205,33 @@ jansUmaPCT {
     string nnc	
     string scp	FK ""	
     string tknTyp
-    string jansUsrDN	FK ""
+    string jansUsrDN	FK "doc_id from jansPerson"
     string acr	
     string chlng
     string chlngMth	
     string clms FK ""
     string attr	FK ""
     string tknBndCnf	
-
-}
-jansUmaRPT {
-
 }
 jansUmaResource {
+    string doc_id	PK
+    string objectClass	
+    string dn	
+    string displayName
+    string inum	
+    string owner	FK ""
+    string jansAssociatedClnt	FK ""
+    string jansUmaScope	FK ""
+    string jansFaviconImage	
+    string jansGrp	FK ""
+    string jansId	
+    string jansResource	
+    string jansRevision	
+    string jansTyp	
+    string jansScopeExpression	
+    datetime iat	
+    datetime exp	
+    string description	
 
 }
 jansUmaResourcePermission {
@@ -205,6 +246,58 @@ jansUmaResourcePermission {
     string jansTicket
     string jansStatus	
   
+}
+
+jansGrant {
+    string doc_id PK 
+    string dn 
+    string grtId 
+}
+jansPerson ||--o{ jansSessId : has
+jansSessId ||--|{ jansClnt : associated-with
+jansSessId {
+    string doc_id	PK 
+    string objectClass	
+    string dn	
+    string jansId
+    string sid
+    string creationDate
+    string jansUsrDN FK "dn from jansPerson"
+    string authnTime
+    string jansState	
+    string jansSessState
+    string jansPermissionGranted
+    string jansAsJwt	
+    string jansJwt	
+    string jansPermissionGrantedMap	
+    string jansInvolvedClnts	FK ""
+    string jansSessAttr	
+
+}
+jansClnt ||--o{ jansSectorIdentifer : contains
+jansPairwiseIdentifier ||--|| jansSectorIdentifer : linked-with 
+
+jansSectorIdentifer {
+    string doc_id	PK 
+    string objectClass	
+    string dn	
+    string jansId	
+    string description	
+    string jansRedirectURI	
+    string jansClntId	json array of multiple inums from jansClnt"	
+
+}
+
+jansPairwiseIdentifier{
+    
+    string doc_id	PK
+    string objectClass
+    string dn	
+    string jansId	
+    string jansSectorIdentifier	FK ""
+    string jansClntId FK "json array of multiple inums from jansClnt"
+    string jansUsrId FK "doc_id from jansPerson"
+
 }
 
 
