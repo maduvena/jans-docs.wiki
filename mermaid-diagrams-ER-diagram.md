@@ -301,4 +301,20 @@ jansPairwiseIdentifier{
 }
 
 
+jansAdminConfDyn {}
+jansStatEntry{}
+jansDeviceRegistration{}
+jansInumMap{}
+jansMetric{}
+jansPar{}
+jansPassResetReq{}
+jansPushApp{}
+jansPushDevice{}
+jansRp{}
+rpExpiredObject{}
+jansAgama{}
+
+
+
+
 ```
