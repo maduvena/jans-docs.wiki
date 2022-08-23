@@ -1,7 +1,5 @@
 1. jans-ldap-graph
 
-```
-1. jans-ldap-graph
 
 ```
 graph TD
