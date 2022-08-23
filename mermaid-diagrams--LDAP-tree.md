@@ -132,5 +132,3 @@ graph TD
     V --> V6[ou=jans-scim]
 
 ```
-
-```
