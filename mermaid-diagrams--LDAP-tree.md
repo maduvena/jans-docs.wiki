@@ -1,6 +1,9 @@
 1. jans-ldap-graph
 
 ```
+1. jans-ldap-graph
+
+```
 graph TD
     A[ou=jans] --> B(ou=agama)
     B --> B1[ou=flows]
@@ -32,13 +35,13 @@ graph TD
     A[ou=jans] --> G(ou=clients)
     G --> G1[inum=....]
     G1 --> G12[ou=uma_permission]
-    G12 --> G121[oxTicket=.....]
-    G12 --> G122[oxTicket=.....]
+    G12 --> G121[jansTicket=.....]
+    G12 --> G122[jansTicket=.....]
     
     G --> G2[inum=....]
     G2 --> G21[ou=uma_permission]
-    G21 --> G211[oxTicket=.....]
-    G21 --> G212[oxTicket=.....]
+    G21 --> G211[jansTicket=.....]
+    G21 --> G212[jansTicket=.....]
 
     G --> Gn[inum=....]
 
@@ -56,14 +59,14 @@ graph TD
     A[ou=jans] --> K(ou=people)
     K --> K1[inum=....]
     K1 --> K11[ou=fido2_register]
-    K11 --> K111[oxId=....]
-    K11 --> K112[oxId=....]
-    K11 --> K112[oxId=....]
+    K11 --> K111[jansId=....]
+    K11 --> K112[jansId=....]
+    K11 --> K112[jansId=....]
 
     K1 --> K12[ou=fido2_auth]
-    K12 --> K121[oxId=....]
-    K12 --> K122[oxId=....]
-    K12 --> K123[oxId=....]
+    K12 --> K121[jansId=....]
+    K12 --> K122[jansId=....]
+    K12 --> K123[jansId=....]
 
     K --> K2[inum=....]
     K --> K3[inum=....]
@@ -90,9 +93,9 @@ graph TD
     
 
     A[ou=jans] --> Q(ou=sessions)
-    Q --> Q1[oxId=....]
-    Q --> Q2[oxId=....]
-    Q --> Q3[oxId=....]
+    Q --> Q1[jansId=....]
+    Q --> Q2[jansId=....]
+    Q --> Q3[jansId=....]
 
     A[ou=jans] --> R(ou=stat)
     R --> R1[ou=yyyymm]
@@ -118,9 +121,9 @@ graph TD
     
 
     U --> X[ou=resources]
-    X --> X1[oxId=...]
-    X --> X2[oxId=...]
-    X --> X3[oxId=...]
+    X --> X1[jansId=...]
+    X --> X2[jansId=...]
+    X --> X3[jansId=...]
 
     A[ou=jans] --> V(ou=configuration)
     V --> V1[ou=admin-ui]
@@ -129,5 +132,7 @@ graph TD
     V --> V4[ou=jans-config-api]
     V --> V5[ou=jans-fido2]
     V --> V6[ou=jans-scim]
+
+```
 
 ```
