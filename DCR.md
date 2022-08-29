@@ -10,7 +10,7 @@ The Janssen Authorization server will serve a DCR request if the following confi
 1. `dynamicRegistrationEnabled` : `true`
 2. `dynamicRegistrationExpirationTime` : `true`
 
-To configure the AS use [link](### CURL commands to configure Jans-auth server)
+To configure the AS use [link](#curl-commands-to-configure-jans-auth-server)
 
 ### Handling JWT validation
 [RFC-7591](https://tools.ietf.org/html/rfc7591#section-3.1) supports JWS as payload. The jans-auth-server has to be configured so that client registration requests are served in the following 2 cases.
