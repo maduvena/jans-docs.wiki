@@ -7,8 +7,8 @@ The registration URL can be found at the configuration endpoint `https://<hostna
 
 The Janssen Authorization server will serve a DCR request if the following configuration parameters are set:
 
-1. `dynamicRegistrationEnabled` : `true`
-2. `dynamicRegistrationExpirationTime` : `true`
+1. `dynamicRegistrationEnabled` : `true` or `false`
+2. `dynamicRegistrationExpirationTime` : Expiration time in seconds for clients created with dynamic registration, 0 or -1 means never expire
 
 Configure the AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
 
@@ -52,6 +52,15 @@ Configure the AS using steps explained in the [link](#curl-commands-to-configure
 
 ### Customizing the behavior of OP during DCR using an interception script: 
 The Janssen Authorization Server uses [`ClientRegistrationType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/client/ClientRegistrationType.java) interception scripts to enable you to customize the behavior of the OpenID Provider during client registration. Examples of business customizations in the client registration script are validating certificates against a certificate directory, manage client claims, modify scopes, perform validation and checks.
+
+### Security Pointers
+If `dynamicRegistrationEnabled` is enabled in the Authorization Server, assess the following points to minimize potential exposure of sensitive personal data:
+
+1. `trustedClientEnabled` and `dynamicRegistrationPersistClientAuthorizations` properties determine whether clients are trusted and if consent if consent should be sought from the user before releasing their personal data to the RP
+
+2. `dynamicRegistrationScopesParamEnabled ` - allows to quickly assess which scopes clients can potentially add to their registration entry without consent of OP's administrator; set Allow for dynamic registration property to False for all scopes you want to assign in a controlled fashion; in addition, make sure none of sensitive scopes have their type set to Default if dynamicRegistrationScopesParamEnabled is set to True (see below)
+
+dynamicRegistrationScopesParamEnabled at Configuration > JSON Configuration > oxAuth - controls whether default scopes are globally enabled at this instance; scopes defined as default will be automatically added to any dynamically registered client entry
 
 ### CURL commands to configure Jans-auth server 
 Jans-auth server is configured using [Jans Config Api](https://github.com/JanssenProject/jans/tree/main/jans-config-api) :
