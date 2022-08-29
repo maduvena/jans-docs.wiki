@@ -10,7 +10,7 @@ The Janssen Authorization server will serve a DCR request if the following confi
 1. `dynamicRegistrationEnabled` : `true`
 2. `dynamicRegistrationExpirationTime` : `true`
 
-To configure the AS use [link](#curl-commands-to-configure-jans-auth-server)
+Configure the AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
 
 ### Handling JWT validation
 [RFC-7591](https://tools.ietf.org/html/rfc7591#section-3.1) supports JWS as payload. The jans-auth-server has to be configured so that client registration requests are served in the following 2 cases.
@@ -48,7 +48,7 @@ To configure the AS use [link](#curl-commands-to-configure-jans-auth-server)
     - `dcrSignatureValidationSoftwareStatementJwksURIClaim` - specifies claim name inside software statement that should point to JWKS URI.
 	- `dcrSignatureValidationSoftwareStatementJwksClaim` - specifies claim name inside software statement. Value of claim should point to inlined JWKS.
 
-To configure the AS use [link](#curl-commands-to-configure-jans-auth-server)
+Configure the AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
 
 If above properties does not provide JWKs then Dynamic Registration Script methods are invoked : 
 - for HMAC family -> `public String getDcrHmacSecret(HttpServletRequest httpRequest, Jwt dcr) ` [link](https://github.com/JanssenProject/jans-auth-server/blob/b83c1e2721cdc25f5b6b8b88e9d24b2f878d810a/server/src/main/java/io/jans/as/server/service/external/ExternalDynamicClientRegistrationService.java#L150)
