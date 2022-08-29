@@ -96,7 +96,7 @@ If above properties does not provide JWKs then Dynamic Registration Script metho
 If the redirect URI to be added to a client is in the same domain as the server, the URI can be added via the Add Redirect URI field in the Client Registration form.
 If the URI is in a different domain, it must be added via a sector identifier.
 
-### Interception script for DCR
+### Customizing the behavior of OP during DCR using an interception script: 
 The Janssen Authorization Server uses [`ClientRegistrationType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/client/ClientRegistrationType.java) interception scripts to enable you to customize the behavior of the OpenID Provider during client registration. Examples of business customizations in the client registration script are validating certificates against a certificate directory, manage client claims, modify scopes, perform validation and checks.
 
 ## Configuration Prerequisites
