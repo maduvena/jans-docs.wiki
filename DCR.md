@@ -10,7 +10,7 @@ The Janssen Authorization server will serve a DCR request if the following confi
 1. `dynamicRegistrationEnabled` : `true`
 2. `dynamicRegistrationExpirationTime` : `true`
 
-
+To configure the AS use [link](### CURL commands to configure Jans-auth server)
 
 ### Handling JWT validation
 [RFC-7591](https://tools.ietf.org/html/rfc7591#section-3.1) supports JWS as payload. The jans-auth-server has to be configured so that client registration requests are served in the following 2 cases.
@@ -48,6 +48,8 @@ The Janssen Authorization server will serve a DCR request if the following confi
     - `dcrSignatureValidationSoftwareStatementJwksURIClaim` - specifies claim name inside software statement that should point to JWKS URI.
 	- `dcrSignatureValidationSoftwareStatementJwksClaim` - specifies claim name inside software statement. Value of claim should point to inlined JWKS.
 
+To configure the AS use [link](#curl-commands-to-configure-jans-auth-server)
+
 If above properties does not provide JWKs then Dynamic Registration Script methods are invoked : 
 - for HMAC family -> `public String getDcrHmacSecret(HttpServletRequest httpRequest, Jwt dcr) ` [link](https://github.com/JanssenProject/jans-auth-server/blob/b83c1e2721cdc25f5b6b8b88e9d24b2f878d810a/server/src/main/java/io/jans/as/server/service/external/ExternalDynamicClientRegistrationService.java#L150)
 - for key based algs -> `public String getDcrJwks(HttpServletRequest httpRequest, Jwt dcr) ` [link](https://github.com/JanssenProject/jans-auth-server/blob/b83c1e2721cdc25f5b6b8b88e9d24b2f878d810a/server/src/main/java/io/jans/as/server/service/external/ExternalDynamicClientRegistrationService.java#L132)
@@ -55,7 +57,8 @@ If above properties does not provide JWKs then Dynamic Registration Script metho
 ### Customizing the behavior of OP during DCR using an interception script: 
 The Janssen Authorization Server uses [`ClientRegistrationType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/client/ClientRegistrationType.java) interception scripts to enable you to customize the behavior of the OpenID Provider during client registration. Examples of business customizations in the client registration script are validating certificates against a certificate directory, manage client claims, modify scopes, perform validation and checks.
 
-### CURL commands to configure Jans-auth server using [Jans Config Api](https://github.com/JanssenProject/jans/tree/main/jans-config-api) :
+### CURL commands to configure Jans-auth server 
+Jans-auth server is configured using [Jans Config Api](https://github.com/JanssenProject/jans/tree/main/jans-config-api) :
 1. Obtain the access token 
    ```
       curl -u "put_client_id_here:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token \
@@ -74,10 +77,10 @@ The Janssen Authorization Server uses [`ClientRegistrationType`](https://github.
 	       }
 	      ]'
    ```
- Example Patch jans-auth server configurations to reflect `dynamicRegistrationEnabled` value as `true`
+ Example : Patch jans-auth server configurations to reflect `dynamicRegistrationEnabled` with value as `true`
 
-  ```
-	curl -X PATCH -k -H 'Content-Type: application/json-patch+json' \ 
+      ```
+	   curl -X PATCH -k -H 'Content-Type: application/json-patch+json' \ 
 	   -i 'https://<your.jans.server>/jans-config-api/api/v1/jans-auth-server/config' \ 
 	   -H "Authorization: Bearer put_access_token_here" --data '[
 	      {
@@ -86,5 +89,5 @@ The Janssen Authorization Server uses [`ClientRegistrationType`](https://github.
 	       "value": "true"
 	       }
 	      ]'
-   ```
+       ```
 	 
