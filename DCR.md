@@ -56,11 +56,9 @@ The Janssen Authorization Server uses [`ClientRegistrationType`](https://github.
 ### Security Pointers
 If `dynamicRegistrationEnabled` is enabled in the Authorization Server, assess the following points to minimize potential exposure of sensitive personal data:
 
-1. `trustedClientEnabled` and `dynamicRegistrationPersistClientAuthorizations` properties determine whether clients are trusted and if consent if consent should be sought from the user before releasing their personal data to the RP
+1. `trustedClientEnabled` and `dynamicRegistrationPersistClientAuthorizations` properties determine whether clients are trusted and if consent should be sought from the user before releasing their personal data to the RP
 
-2. `dynamicRegistrationScopesParamEnabled ` - allows to quickly assess which scopes clients can potentially add to their registration entry without consent of OP's administrator; set Allow for dynamic registration property to False for all scopes you want to assign in a controlled fashion; in addition, make sure none of sensitive scopes have their type set to Default if dynamicRegistrationScopesParamEnabled is set to True (see below)
-
-dynamicRegistrationScopesParamEnabled at Configuration > JSON Configuration > oxAuth - controls whether default scopes are globally enabled at this instance; scopes defined as default will be automatically added to any dynamically registered client entry
+2. `dynamicRegistrationScopesParamEnabled` controls whether default scopes are globally enabled. If `dynamicRegistrationScopesParamEnabled` is `true` then scopes defined as default will be automatically added to any dynamically registered client entry without consent of OP's administrator. Therefore, make an informed decision before setting this field to `true`.
 
 ### CURL commands to configure Jans-auth server 
 Jans-auth server is configured using [Jans Config Api](https://github.com/JanssenProject/jans/tree/main/jans-config-api) :
