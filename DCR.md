@@ -50,10 +50,6 @@ Configure the AS using steps explained in the [link](#curl-commands-to-configure
 
 Configure the AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
 
-If above properties does not provide JWKs then Dynamic Registration Script methods are invoked : 
-- for HMAC family -> `public String getDcrHmacSecret(HttpServletRequest httpRequest, Jwt dcr) ` [link](https://github.com/JanssenProject/jans-auth-server/blob/b83c1e2721cdc25f5b6b8b88e9d24b2f878d810a/server/src/main/java/io/jans/as/server/service/external/ExternalDynamicClientRegistrationService.java#L150)
-- for key based algs -> `public String getDcrJwks(HttpServletRequest httpRequest, Jwt dcr) ` [link](https://github.com/JanssenProject/jans-auth-server/blob/b83c1e2721cdc25f5b6b8b88e9d24b2f878d810a/server/src/main/java/io/jans/as/server/service/external/ExternalDynamicClientRegistrationService.java#L132)
-
 ### Customizing the behavior of OP during DCR using an interception script: 
 The Janssen Authorization Server uses [`ClientRegistrationType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/client/ClientRegistrationType.java) interception scripts to enable you to customize the behavior of the OpenID Provider during client registration. Examples of business customizations in the client registration script are validating certificates against a certificate directory, manage client claims, modify scopes, perform validation and checks.
 
