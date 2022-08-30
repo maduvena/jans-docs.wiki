@@ -16,38 +16,37 @@ Configure the AS using steps explained in the [link](#curl-commands-to-configure
 
 ### Client Registration Request Using a signed request object
 
-	Example:
-	```
-	  curl -X POST -k -H 'Content-Type: application/jwt' \
-	       -H 'Accept: application/json' \
-	       -i 'https://my-jans-server/jans-auth/restv1/register'  \
-	       --data 'eyJraWQiOiJrWTIyZXBUT......ueOg2HkjpggwAEP84jq9Q' 
-	  ```
-	 If DCR requests will contained a signed JWT as a request payload, then the following configuration properties to be set in the authorization server:
-	- `dcrSignatureValidationEnabled` - enables DCR signature validation
-	- `dcrSignatureValidationJwksUri` - specifies JWKS URI for all DCR's validations.
-	- `dcrSignatureValidationJwks` - specifies JWKS for all DCR's validations.
+Example:
+```
+  curl -X POST -k -H 'Content-Type: application/jwt' \
+       -H 'Accept: application/json' \
+       -i 'https://my-jans-server/jans-auth/restv1/register'  \
+       --data 'eyJraWQiOiJrWTIyZXBUT......ueOg2HkjpggwAEP84jq9Q' 
+```
+If DCR requests will contained a signed JWT as a request payload, then the following configuration properties to be set in the authorization server:
+- `dcrSignatureValidationEnabled` - enables DCR signature validation
+- `dcrSignatureValidationJwksUri` - specifies JWKS URI for all DCR's validations.
+- `dcrSignatureValidationJwks` - specifies JWKS for all DCR's validations.
 
 
 ### Client Registration Request Using a Software Statement
-   
-	```
-	     #!/bin/bash curl -X POST https://my.jans.server/jans-auth/restv1/register \
-		              -H "Content-Type: application/json" \
-			      --data-binary @- <<DATA \
-			      { "redirect_uris": [ "https://client.example.org/cab1" ], \
-			        "software_statement":"eyJ0eXAi........j3ouyeYOv8", \
-			        "jwks_uri":"https://my.portal/portal/jwks" \
-			      } DATA
-	```
-	Configuration Parameters:
-	- `softwareStatementValidationType` - The value of this variable is one of the following: 
-		- NONE - validation is skipped for software statement
-		- SCRIPT - (default), invokes `getSoftwareStatementJwks` of dynamic registration script which has to return jwks.
-		- JWKS - claim name within software statement that has inlined JWKS
-		- JWKS_URI - claim name within software statement that points to JWKS URI that should lead to keys.
-    - `dcrSignatureValidationSoftwareStatementJwksURIClaim` - specifies claim name inside software statement that should point to JWKS URI.
-	- `dcrSignatureValidationSoftwareStatementJwksClaim` - specifies claim name inside software statement. Value of claim should point to inlined JWKS.
+```
+  #!/bin/bash curl -X POST https://my.jans.server/jans-auth/restv1/register \
+                   -H "Content-Type: application/json" \
+	           --data-binary @- <<DATA \
+		    { "redirect_uris": [ "https://client.example.org/cab1" ], \
+		      "software_statement":"eyJ0eXAi........j3ouyeYOv8", \
+		      "jwks_uri":"https://my.portal/portal/jwks" \
+		    } DATA
+```
+Configuration Parameters:
+ - `softwareStatementValidationType` - The value of this variable is one of the following: 
+        - NONE - validation is skipped for software statement
+        - SCRIPT - (default), invokes `getSoftwareStatementJwks` of dynamic registration script which has to return jwks.
+	- JWKS - claim name within software statement that has inlined JWKS
+	- JWKS_URI - claim name within software statement that points to JWKS URI that should lead to keys.
+ - `dcrSignatureValidationSoftwareStatementJwksURIClaim` - specifies claim name inside software statement that should point to JWKS URI.
+ - `dcrSignatureValidationSoftwareStatementJwksClaim` - specifies claim name inside software statement. Value of claim should point to inlined JWKS.
 
 Configure the AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
 
