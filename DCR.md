@@ -11,7 +11,24 @@ The URI to dynamically register a client to a Janssen Auth Server can be found b
 
 ### Client registration request
 
+1. A simple client registration request (with mandatory parameter):
+```
+curl -X POST -k -i 'https://my.jans.server/jans-auth/restv1/register'  \
+     --data '{ \ 
+              "redirect_uris": ["https://client.example.org/cb"] \
+             }' \
+```
 
+2. A typical client registration request
+```
+
+```
+
+3. Client Registration Request Using a signed request object
+
+4. Client registration using software statement 
+
+ 
 ### Enable DCR in the jans-auth server:
 
 The Janssen Authorization server will serve a DCR request if the following configuration parameters are set:
