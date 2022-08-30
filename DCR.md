@@ -51,7 +51,7 @@ A typical client registration request : A client or developer calls the client r
 	       -i 'https://my-jans-server/jans-auth/restv1/register'  \
 	       --data 'eyJraWQiOiJrWTIyZXBUT......ueOg2HkjpggwAEP84jq9Q' 
 	```
-	In some usecases like FAPI implementation,  DCR request payload is a JWT, In this case, the following configuration properties to be set in the authorization server:
+ In some usecases like FAPI implementation,  DCR request payload is a JWT, In this case, the following configuration properties to be set in the authorization server:
 - `dcrSignatureValidationEnabled` - enables DCR signature validation
 - `dcrSignatureValidationJwksUri` - specifies JWKS URI for all DCR's validations.
 - `dcrSignatureValidationJwks` - specifies JWKS for all DCR's validations.
