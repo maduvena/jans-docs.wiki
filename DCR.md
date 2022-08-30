@@ -102,4 +102,5 @@ Jans-auth server is configured using [Jans Config Api](https://github.com/Jansse
 	       }
 	      ]'
        ```
-	 
+
+### CRUD Operations 
