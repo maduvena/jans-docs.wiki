@@ -14,9 +14,8 @@ The Janssen Authorization server will serve a DCR request if the following confi
 
 Configure the AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
 
-### Handling JWT validation
-[RFC-7591](https://tools.ietf.org/html/rfc7591#section-3.1) supports JWS as payload. The jans-auth-server has to be configured so that client registration requests are served in the following 2 cases.
-1. **JWT validation of the DCR payload** : Here the entire request object itself is a JWT
+### Client Registration Request Using a signed request object
+
 	Example:
 	```
 	  curl -X POST -k -H 'Content-Type: application/jwt' \
@@ -30,7 +29,7 @@ Configure the AS using steps explained in the [link](#curl-commands-to-configure
 	- `dcrSignatureValidationJwks` - specifies JWKS for all DCR's validations.
 
 
-1. **JWT validation of the software statement** : Here the Software statement alone is a JWT
+### Client Registration Request Using a Software Statement
    
 	```
 	     #!/bin/bash curl -X POST https://my.jans.server/jans-auth/restv1/register \
