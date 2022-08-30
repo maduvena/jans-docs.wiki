@@ -1,7 +1,9 @@
 ### Dynamic Client Registration (DCR)
 
 OpenID Connect defines a standard API for Dynamic Client Registration - [RFC 7591: OAuth 2.0 Dynamic Client Registration Protocol (rfc-editor.org)](https://www.rfc-editor.org/rfc/rfc7591#section-3.1). 
-The URI to dynamically register a client to a Janssen Auth Server can be found by checking the registration_endpoint claim of the OpenID Connect configuration reponse, typically deployed at `https://<my.jans.server>/.well-known/openid-configuration`
+
+### Client Registration endpoint
+The URI to dynamically register a client to a Janssen Auth Server can be found by checking the `registration_endpoint` claim of the OpenID Connect configuration reponse, typically deployed at `https://<my.jans.server>/.well-known/openid-configuration`
 
 ### Enable DCR in the jans-auth server:
 
