@@ -1,3 +1,4 @@
+
 ### Dynamic Client Registration (DCR)
 
 Dynamic client registration refers to the process by which a client submits a registration request to the Authorization server and how that request is served by the Authorization server. It is explained in the following specifications:
@@ -9,60 +10,63 @@ Dynamic client registration refers to the process by which a client submits a re
 ### Client Registration endpoint
 The URI to dynamically register a client to a Janssen Auth Server can be found by checking the `registration_endpoint` claim of the OpenID Connect configuration reponse, typically deployed at `https://<my.jans.server>/.well-known/openid-configuration`
 
-### Client registration request
-
-1. A simple client registration request (with mandatory parameter):
-```
-curl -X POST -k -i 'https://my.jans.server/jans-auth/restv1/register'  \
-     --data '{ \ 
-              "redirect_uris": ["https://client.example.org/cb"] \
-             }' \
-```
-
-2. A typical client registration request
-```
-
-```
-
-3. Client Registration Request Using a signed request object
-
-4. Client registration using software statement 
-
- 
-### Enable DCR in the jans-auth server:
-
+### Configuring Janssen AS to allow clients to dynamically register
 The Janssen Authorization server will serve a DCR request if the following configuration parameters are set:
 
 1. `dynamicRegistrationEnabled` : `true` or `false`
 2. `dynamicRegistrationExpirationTime` : Expiration time in seconds for clients created with dynamic registration, 0 or -1 means never expire
 
-Configure the AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
+Configure the Janssen AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
 
-### Client Registration Request Using a signed request object
+### Client registration Requests
 
-Example:
-```
-  curl -X POST -k -H 'Content-Type: application/jwt' \
-       -H 'Accept: application/json' \
-       -i 'https://my-jans-server/jans-auth/restv1/register'  \
-       --data 'eyJraWQiOiJrWTIyZXBUT......ueOg2HkjpggwAEP84jq9Q' 
-```
-If DCR requests will contained a signed JWT as a request payload, then the following configuration properties to be set in the authorization server:
+#### 1. A simple client registration request (with mandatory parameter):
+	```
+	curl -X POST -k -i 'https://my.jans.server/jans-auth/restv1/register'  \
+	     --data '{ \ 
+	              "redirect_uris": ["https://client.example.org/cb"] \
+	             }' \
+	```
+
+#### 2. A typical client registration request : 
+A typical client registration request : A client or developer calls the client registration endpoint with a set of client metadata as specified in [RFC7591](https://www.rfc-editor.org/rfc/rfc7591.html#page-8)
+
+		```
+			curl -X POST -k -i 'https://my.jans.server/jans-auth/restv1/register'  \
+			     --data '{ \ 
+			              "redirect_uris": ["https://client.example.org/cb"] \
+			              "client_id": "c3BhdRkqfX", \
+			                 "client_secret": "bd136123eeffeef234235805d", \
+			                 "grant_types": ["authorization_code", "refresh_token"], \
+			                 "token_endpoint_auth_method": "client_secret_basic", \
+			                 "jwks_uri": "https://client.example.org/my_public_keys.jwks", \
+			                 "client_name": "My Example", \
+			                 "client_name#fr": "Mon Exemple" \
+			             }' \
+		```
+#### 3. Client Registration Request Using a signed request object
+	```
+	  curl -X POST -k -H 'Content-Type: application/jwt' \
+	       -H 'Accept: application/json' \
+	       -i 'https://my-jans-server/jans-auth/restv1/register'  \
+	       --data 'eyJraWQiOiJrWTIyZXBUT......ueOg2HkjpggwAEP84jq9Q' 
+	```
+	In some usecases like FAPI implementation,  DCR request payload is a JWT, In this case, the following configuration properties to be set in the authorization server:
 - `dcrSignatureValidationEnabled` - enables DCR signature validation
 - `dcrSignatureValidationJwksUri` - specifies JWKS URI for all DCR's validations.
 - `dcrSignatureValidationJwks` - specifies JWKS for all DCR's validations.
+Configure the Janssen AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
 
-
-### Client Registration Request Using a Software Statement
-```
-  #!/bin/bash curl -X POST https://my.jans.server/jans-auth/restv1/register \
-                   -H "Content-Type: application/json" \
-	           --data-binary @- <<DATA \
-		    { "redirect_uris": [ "https://client.example.org/cab1" ], \
-		      "software_statement":"eyJ0eXAi........j3ouyeYOv8", \
-		      "jwks_uri":"https://my.portal/portal/jwks" \
-		    } DATA
-```
+#### 4. Client registration using software statement 
+	```
+	  #!/bin/bash curl -X POST https://my.jans.server/jans-auth/restv1/register \
+	                   -H "Content-Type: application/json" \
+		           --data-binary @- <<DATA \
+			    { "redirect_uris": [ "https://client.example.org/cab1" ], \
+			      "software_statement":"eyJ0eXAi........j3ouyeYOv8", \
+			      "jwks_uri":"https://my.portal/portal/jwks" \
+			    } DATA
+	```
 Configuration Parameters:
  - `softwareStatementValidationType` - The value of this variable is one of the following: 
         - NONE - validation is skipped for software statement
@@ -73,6 +77,8 @@ Configuration Parameters:
  - `dcrSignatureValidationSoftwareStatementJwksClaim` - specifies claim name inside software statement. Value of claim should point to inlined JWKS.
 
 Configure the AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
+ 
+
 
 ### Customizing the behavior of OP during DCR using an interception script: 
 The Janssen Authorization Server uses [`ClientRegistrationType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/client/ClientRegistrationType.java) interception scripts to enable you to customize the behavior of the OpenID Provider during client registration. Examples of business customizations in the client registration script are validating certificates against a certificate directory, manage client claims, modify scopes, perform validation and checks.
@@ -121,3 +127,5 @@ Jans-auth server is configured using [Jans Config Api](https://github.com/Jansse
        ```
 
 ### CRUD Operations 
+
+### Internationalization for Client metadata
