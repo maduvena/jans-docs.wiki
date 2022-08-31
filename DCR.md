@@ -1,4 +1,3 @@
-
 ### Dynamic Client Registration (DCR)
 
 Dynamic client registration refers to the process by which a client submits a registration request to the Authorization server and how that request is served by the Authorization server. It is explained in the following specifications:
@@ -78,7 +77,20 @@ Configuration Parameters:
 
 Configure the AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
  
+ ### Client Authentication methods
+-   Client secret based authentication:
+    -   `client_secret_basic`
+    -   `client_secret_post`
+    -   `client_secret_jwt`
+        
+-   JSON Web Token based authentication:
+    -   `private_key_jwt`
 
+-   Mutual Transport Layer Security (mTLS) based authentication:
+    -   `tls_client_auth`
+    -   `self_signed_tls_client_auth`
+        
+-   `none`
 
 ### Customizing the behavior of OP during DCR using an interception script: 
 The Janssen Authorization Server uses [`ClientRegistrationType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/client/ClientRegistrationType.java) interception scripts to enable you to customize the behavior of the OpenID Provider during client registration. Examples of business customizations in the client registration script are validating certificates against a certificate directory, manage client claims, modify scopes, perform validation and checks.
@@ -125,7 +137,165 @@ Jans-auth server is configured using [Jans Config Api](https://github.com/Jansse
 	       }
 	      ]'
        ```
+### Client metadata
+```json
+{
+  "dn": "string",
+  "inum": "string",
+  "displayName": "string",
+  "clientSecret": "string",
+  "frontChannelLogoutUri": "string",
+  "frontChannelLogoutSessionRequired": true,
+  "registrationAccessToken": "string",
+  "clientIdIssuedAt": "2022-08-31T10:39:31.385Z",
+  "clientSecretExpiresAt": "2022-08-31T10:39:31.385Z",
+  "redirectUris": [
+    "https://client.example.org/cb"
+  ],
+  "claimRedirectUris": [
+    "string"
+  ],
+  "responseTypes": [
+    "code"
+  ],
+  "grantTypes": [
+    "authorization_code"
+  ],
+  "applicationType": "web",
+  "contacts": [
+    "string"
+  ],
+  "idTokenTokenBindingCnf": "string",
+  "logoUri": "string",
+  "clientUri": "string",
+  "policyUri": "string",
+  "tosUri": "string",
+  "jwksUri": "string",
+  "jwks": "{ \"keys\" : [ { \"e\" : \"AQAB\", \"n\" : \"gmlDX_mgMcHX..\" ] }",
+  "sectorIdentifierUri": "string",
+  "subjectType": "pairwise",
+  "idTokenSignedResponseAlg": "HS256",
+  "idTokenEncryptedResponseAlg": "RSA1_5",
+  "idTokenEncryptedResponseEnc": "A128CBC+HS256",
+  "userInfoSignedResponseAlg": "HS256",
+  "userInfoEncryptedResponseAlg": "RSA1_5",
+  "userInfoEncryptedResponseEnc": "A128CBC+HS256",
+  "requestObjectSigningAlg": "HS256",
+  "requestObjectEncryptionAlg": "RSA1_5",
+  "requestObjectEncryptionEnc": "A128CBC+HS256",
+  "tokenEndpointAuthMethod": "client_secret_basic",
+  "tokenEndpointAuthSigningAlg": "HS256",
+  "defaultMaxAge": 1000000,
+  "requireAuthTime": true,
+  "defaultAcrValues": [
+    "string"
+  ],
+  "initiateLoginUri": "string",
+  "postLogoutRedirectUris": [
+    "https://client.example.org/logout/page1",
+    "https://client.example.org/logout/page2",
+    "https://client.example.org/logout/page3"
+  ],
+  "requestUris": [
+    "string"
+  ],
+  "scopes": [
+    "read write dolphin"
+  ],
+  "claims": [
+    "string"
+  ],
+  "trustedClient": false,
+  "lastAccessTime": "2022-08-31T10:39:31.385Z",
+  "lastLogonTime": "2022-08-31T10:39:31.385Z",
+  "persistClientAuthorizations": true,
+  "includeClaimsInIdToken": false,
+  "refreshTokenLifetime": 100000000,
+  "accessTokenLifetime": 100000000,
+  "customAttributes": [
+    {
+      "name": "name, displayName, birthdate, email",
+      "multiValued": true,
+      "values": [
+        "string"
+      ]
+    }
+  ],
+  "customObjectClasses": [
+    "string"
+  ],
+  "rptAsJwt": true,
+  "accessTokenAsJwt": true,
+  "accessTokenSigningAlg": "HS256",
+  "disabled": false,
+  "authorizedOrigins": [
+    "string"
+  ],
+  "softwareId": "4NRB1-0XZABZI9E6-5SM3R",
+  "softwareVersion": "2.1",
+  "softwareStatement": "string",
+  "attributes": {
+    "tlsClientAuthSubjectDn": "string",
+    "runIntrospectionScriptBeforeAccessTokenAsJwtCreationAndIncludeClaims": true,
+    "keepClientAuthorizationAfterExpiration": true,
+    "allowSpontaneousScopes": true,
+    "spontaneousScopes": [
+      "string"
+    ],
+    "spontaneousScopeScriptDns": [
+      "string"
+    ],
+    "updateTokenScriptDns": [
+      "string"
+    ],
+    "backchannelLogoutUri": [
+      "string"
+    ],
+    "backchannelLogoutSessionRequired": true,
+    "additionalAudience": [
+      "string"
+    ],
+    "postAuthnScripts": [
+      "string"
+    ],
+    "consentGatheringScripts": [
+      "string"
+    ],
+    "introspectionScripts": [
+      "string"
+    ],
+    "rptClaimsScripts": [
+      "string"
+    ],
+    "ropcScripts": [
+      "string"
+    ],
+    "parLifetime": 0,
+    "requirePar": true,
+    "jansAuthSignedRespAlg": "string",
+    "jansAuthEncRespAlg": "string",
+    "jansAuthEncRespEnc": "string",
+    "jansSubAttr": "string",
+    "redirectUrisRegex": "string",
+    "jansAuthorizedAcr": [
+      "string"
+    ],
+    "jansDefaultPromptLogin": true
+  },
+  "backchannelTokenDeliveryMode": "poll",
+  "backchannelClientNotificationEndpoint": "string",
+  "backchannelAuthenticationRequestSigningAlg": "RS256",
+  "backchannelUserCodeParameter": true,
+  "expirationDate": "2022-08-31T10:39:31.385Z",
+  "deletable": false,
+  "jansId": "string",
+  "description": "string"
+}
+```
+
 
 ### CRUD Operations 
 
 ### Internationalization for Client metadata
+
+
