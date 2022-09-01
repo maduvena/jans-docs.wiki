@@ -1,3 +1,4 @@
+
 ### Dynamic Client Registration (DCR)
 
 Dynamic client registration refers to the process by which a client submits a registration request to the Authorization server and how that request is served by the Authorization server. It is explained in the following specifications:
@@ -44,19 +45,23 @@ A typical client registration request : A client or developer calls the client r
 			             }' \
 		```
 #### 3. Client Registration Request Using a signed request object
+In some usecases like FAPI implementation,  DCR request payload is a JWT. 
+Example:  
 	```
 	  curl -X POST -k -H 'Content-Type: application/jwt' \
 	       -H 'Accept: application/json' \
 	       -i 'https://my-jans-server/jans-auth/restv1/register'  \
 	       --data 'eyJraWQiOiJrWTIyZXBUT......ueOg2HkjpggwAEP84jq9Q' 
 	```
- In some usecases like FAPI implementation,  DCR request payload is a JWT, In this case, the following configuration properties to be set in the authorization server:
+When such will be the nature of client registration requests, the following configuration properties should be set in the authorization server:
 - `dcrSignatureValidationEnabled` - enables DCR signature validation
 - `dcrSignatureValidationJwksUri` - specifies JWKS URI for all DCR's validations.
 - `dcrSignatureValidationJwks` - specifies JWKS for all DCR's validations.
 Configure the Janssen AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
 
 #### 4. Client registration using software statement 
+A signed assertion from a trusted party, a Software statement or Software Statement Assertion (SSA), is used to dynamically register clients to an Authorization server.
+Example: 
 	```
 	  #!/bin/bash curl -X POST https://my.jans.server/jans-auth/restv1/register \
 	                   -H "Content-Type: application/json" \
