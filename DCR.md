@@ -87,32 +87,17 @@ Configure the AS using steps explained in the [link](#curl-commands-to-configure
 
  ### Client Authentication methods
 
-Configuring the Jans-Auth server:
+Configuring the Jans-Auth server so that clients can support a fixed set of authentication methods:
 Field | Value| Description
 -- | -- | --
-tokenEndpointAuthMethodsSupported |  | A list of Client Authentication methods supported by this Token Endpoint
-tokenEndpointAuthSigningAlgValuesSupported |   | A list of the JWS signing algorithms (alg values) supported by the Token Endpoint for the signature on the JWT used to authenticate the Client at the Token Endpoint for the private_key_jwt and client_secret_jwt authentication methods
+tokenEndpointAuthMethodsSupported | [client_secret_basic,client_secret_post,client_secret_jwt,private_key_jwt,tls_client_auth,self_signed_tls_client_auth] | A list of Client Authentication methods supported by this Token Endpoint
+tokenEndpointAuthSigningAlgValuesSupported | [HS256,]  | A list of the JWS signing algorithms (alg values) supported by the Token Endpoint for the signature on the JWT used to authenticate the Client at the Token Endpoint for the private_key_jwt and client_secret_jwt authentication methods
 
 
  
 
 
- "tokenEndpointAuthMethod": "client_secret_basic",
- "tokenEndpointAuthSigningAlg": "HS256",
 
--   Client secret based authentication:
-    -   `client_secret_basic`
-    -   `client_secret_post`
-    -   `client_secret_jwt`
-        
--   JSON Web Token based authentication:
-    -   `private_key_jwt`
-
--   Mutual Transport Layer Security (mTLS) based authentication:
-    -   `tls_client_auth`
-    -   `self_signed_tls_client_auth`
-        
--   `none`
 
 ### Customizing the behavior of OP during DCR using an interception script: 
 The Janssen Authorization Server uses [`ClientRegistrationType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/client/ClientRegistrationType.java) interception scripts to enable you to customize the behavior of the OpenID Provider during client registration. Examples of business customizations in the client registration script are validating certificates against a certificate directory, manage client claims, modify scopes, perform validation and checks.
