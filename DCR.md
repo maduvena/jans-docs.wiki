@@ -82,6 +82,9 @@ Configuration Parameters:
 
 Configure the AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
  
+### Trusted Client
+
+
  ### Client Authentication methods
 -   Client secret based authentication:
     -   `client_secret_basic`
