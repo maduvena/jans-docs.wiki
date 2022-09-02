@@ -31,28 +31,28 @@ Configure the Janssen AS using steps explained in the [link](#curl-commands-to-c
 #### 2. A typical client registration request : 
 A typical client registration request : A client or developer calls the client registration endpoint with a set of client metadata as specified in [RFC7591](https://www.rfc-editor.org/rfc/rfc7591.html#page-8)
 
-		```
-			curl -X POST -k -i 'https://my.jans.server/jans-auth/restv1/register'  \
-			     --data '{ \ 
-			              "redirect_uris": ["https://client.example.org/cb"] \
-			              "client_id": "c3BhdRkqfX", \
-			                 "client_secret": "bd136123eeffeef234235805d", \
-			                 "grant_types": ["authorization_code", "refresh_token"], \
-			                 "token_endpoint_auth_method": "client_secret_basic", \
-			                 "jwks_uri": "https://client.example.org/my_public_keys.jwks", \
-			                 "client_name": "My Example", \
-			                 "client_name#fr": "Mon Exemple" \
-			             }' \
-		```
+```
+   curl -X POST -k -i 'https://my.jans.server/jans-auth/restv1/register'  \
+        --data '{ \ 
+                      "redirect_uris": ["https://client.example.org/cb"] \
+	              "client_id": "c3BhdRkqfX", \
+	              "client_secret": "bd136123eeffeef234235805d", \
+	              "grant_types": ["authorization_code", "refresh_token"], \
+	              "token_endpoint_auth_method": "client_secret_basic", \
+	              "jwks_uri": "https://client.example.org/my_public_keys.jwks", \
+	              "client_name": "My Example", \
+	              "client_name#fr": "Mon Exemple" \
+	        }' \
+```
 #### 3. Client Registration Request Using a signed request object
 In some usecases like FAPI implementation,  DCR request payload is a JWT. 
 Example:  
-	```
-	  curl -X POST -k -H 'Content-Type: application/jwt' \
-	       -H 'Accept: application/json' \
-	       -i 'https://my-jans-server/jans-auth/restv1/register'  \
-	       --data 'eyJraWQiOiJrWTIyZXBUT......ueOg2HkjpggwAEP84jq9Q' 
-	```
+```
+  curl -X POST -k -H 'Content-Type: application/jwt' \
+       -H 'Accept: application/json' \
+       -i 'https://my-jans-server/jans-auth/restv1/register'  \
+       --data 'eyJraWQiOiJrWTIyZXBUT......ueOg2HkjpggwAEP84jq9Q' 
+```
 When such will be the nature of client registration requests, the following configuration properties should be set in the authorization server:
 - `dcrSignatureValidationEnabled` - enables DCR signature validation
 - `dcrSignatureValidationJwksUri` - specifies JWKS URI for all DCR's validations.
@@ -62,15 +62,15 @@ Configure the Janssen AS using steps explained in the [link](#curl-commands-to-c
 #### 4. Client registration using software statement 
 A signed assertion from a trusted party, a Software statement or Software Statement Assertion (SSA), is used to dynamically register clients to an Authorization server.
 Example: 
-	```
-	  #!/bin/bash curl -X POST https://my.jans.server/jans-auth/restv1/register \
-	                   -H "Content-Type: application/json" \
-		           --data-binary @- <<DATA \
-			    { "redirect_uris": [ "https://client.example.org/cab1" ], \
-			      "software_statement":"eyJ0eXAi........j3ouyeYOv8", \
-			      "jwks_uri":"https://my.portal/portal/jwks" \
-			    } DATA
-	```
+```
+  #!/bin/bash curl -X POST https://my.jans.server/jans-auth/restv1/register \
+                   -H "Content-Type: application/json" \
+	           --data-binary @- <<DATA \
+		    { "redirect_uris": [ "https://client.example.org/cab1" ], \
+		      "software_statement":"eyJ0eXAi........j3ouyeYOv8", \
+		      "jwks_uri":"https://my.portal/portal/jwks" \
+		    } DATA
+```
 Configuration Parameters:
  - `softwareStatementValidationType` - The value of this variable is one of the following: 
         - NONE - validation is skipped for software statement
@@ -86,6 +86,20 @@ Configure the AS using steps explained in the [link](#curl-commands-to-configure
 
 
  ### Client Authentication methods
+
+Configuring the Jans-Auth server:
+Field | Value| Description
+-- | -- | --
+tokenEndpointAuthMethodsSupported |  | A list of Client Authentication methods supported by this Token Endpoint
+tokenEndpointAuthSigningAlgValuesSupported |   | A list of the JWS signing algorithms (alg values) supported by the Token Endpoint for the signature on the JWT used to authenticate the Client at the Token Endpoint for the private_key_jwt and client_secret_jwt authentication methods
+
+
+ 
+
+
+ "tokenEndpointAuthMethod": "client_secret_basic",
+ "tokenEndpointAuthSigningAlg": "HS256",
+
 -   Client secret based authentication:
     -   `client_secret_basic`
     -   `client_secret_post`
