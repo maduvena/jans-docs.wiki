@@ -71,7 +71,7 @@ Example:
 		      "jwks_uri":"https://my.portal/portal/jwks" \
 		    } DATA
 ```
-Configuration Parameters:
+For Client registrations using Software statements, the AS should be configured using the following configuration parameters:
  - `softwareStatementValidationType` - The value of this variable is one of the following: 
         - NONE - validation is skipped for software statement
         - SCRIPT - (default), invokes `getSoftwareStatementJwks` of dynamic registration script which has to return jwks.
