@@ -2,6 +2,35 @@
 
 [Duo Security](https://duosecurity.com) is a SaaS authentication provider. This document will explain how to use Gluu's [Duo interception script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/duo-universal-prompt/DuoUniversalPromptExternalAuthenticator.py) to configure the Gluu Server for a two-step authentication process with username and password as the first step, and Duo as the second step. The script invokes the Universal Prompt which is a redesign of Duo’s traditional authentication prompt. 
 
+```
+mermaid 
+sequenceDiagram
+	title Integrating DUO's Universal Prompt as an authentication method in Janssen server
+	autonumber 1
+	Jans AS<-User agent: Invoke /authorize endpoint
+	Jans AS->User agent: Present Username password screen
+	User agent->Jans AS: Submit credentials
+	Jans AS->DUO Security Service: Redirects login request to IDP
+
+	loop n times - (multistep authentication)
+	DUO Security Service->User agent: Present universal prompt screen
+	User agent->DUO Security Service: Present credentials
+	end
+
+	DUO Security Service->Jans AS: return state, code(duo_code)
+	Jans AS->Jans AS: check state
+	Jans AS->DUO Security Service: send code (duo_code) in exchange for token
+	DUO Security Service ->   Jans AS: token
+	Jans AS->Jans AS: inspect token if (token.getAuth_result().getStatus() == success), \nmark user as authenticated
+
+	opt if new user
+	  Jans AS->Jans AS: 9. Dynamic enrollment or registration
+	end
+
+	Jans AS->User agent: 10. write Jans session cookie
+```
+
+
 In order to use this authentication mechanism your organization will need a Duo account and users will need to download the Duo mobile app. 
 
 ## Prerequisites
