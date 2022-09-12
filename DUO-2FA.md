@@ -78,10 +78,16 @@ Note: The dependencies have to be added seperately as mentioned in the steps bel
 /opt/jans/jans-cli/config-cli.py --schema /components/schemas/CustomScript > /tmp/cs.json
 ```
 2. Edit the file's contents to reflect the addition of the duo custom script. 
-	a. Set enabled flag `true`
-	b. Configure the api_hostname, client_id and client_secret
-	c. `name` field should reflect the use case
-	d. `script_type` should be `PERSON_AUTHENTICATION`
+ *  Set enabled flag `true`
+ *  Configure the api_hostname, client_id and client_secret
+     |	Property	|Status		|	Description	|	Example		|
+     |-----------------------|---------------|-----------------------|-----------------------|
+     |api_hostname		|Mandatory     |URL of the Duo API Server|api-random.duosecurity.com|
+     |client_id		|Mandatory    |Value from the Duo application using Web SDK 4 that was registered using DUO Admin console|DI3ICTTJKLL8PPPNGH7YI|
+     |client_secret	|Mandatory|Value from the Duo application using Web SDK 4 that was registered using DUO Admin console|eEbJdi3hg42zxyFYbHArU5RuioPP|   
+   
+  *  `name` field should reflect the use case
+  *  `script_type` should be `PERSON_AUTHENTICATION`
 
 ```
 
@@ -136,14 +142,6 @@ Note: The dependencies have to be added seperately as mentioned in the steps bel
 ```
 /opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/cs.json
 ```
-
-### Configuration properties 
-|	Property	|Status		|	Description	|	Example		|
-|-----------------------|---------------|-----------------------|-----------------------|
-|api_hostname		|Mandatory     |URL of the Duo API Server|api-random.duosecurity.com|
-|client_id		|Mandatory    |Value from the Duo application using Web SDK 4 that was registered using DUO Admin console|DI3ICTTJKLL8PPPNGH7YI|
-|client_secret	|Mandatory|Value from the Duo application using Web SDK 4 that was registered using DUO Admin console|eEbJdi3hg42zxyFYbHArU5RuioPP|   
-
 
 Now Duo is an available authentication mechanism for your Janssen Server. This means that, using OpenID Connect `acr_values`, applications can now request Duo authentication for users. 
 
