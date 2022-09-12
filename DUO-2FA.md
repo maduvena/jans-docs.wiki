@@ -73,7 +73,7 @@ Note: The dependencies have to be added seperately as mentioned in the steps bel
 Follow the steps below to configure the Duo module in the oxTrust Admin GUI.
 
 1. Navigate to `Configuration` > `Person Authentication Scripts`.
-   Add a custom script for the 2 factor authentication using DUO credentials and name it duo2 (specifically because this is version 2 ).  
+   Add a custom script for the 2 factor authentication using DUO credentials and name it duo. 
 
 
 1. Add the following Custom Property ( key/value pairs ) 
@@ -91,7 +91,7 @@ Follow the steps below to configure the Duo module in the oxTrust Admin GUI.
 Now Duo is an available authentication mechanism for your Gluu Server. This means that, using OpenID Connect `acr_values`, applications can now request Duo authentication for users. 
 
 !!! Note 
-    To make sure Duo has been enabled successfully, you can check your Gluu Server's OpenID Connect configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. Find `"acr_values_supported":` and you should see `"duo2"`. 
+    To make sure Duo has been enabled successfully, you can check your Gluu Server's OpenID Connect configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. Find `"acr_values_supported":` and you should see `"duo"`. 
 
 ## Make Duo the Default Authentication Mechanism
 
