@@ -1,3 +1,4 @@
+
 ## Integrating DUO's Universal Prompt as an authentication method in Janssen server
 
 [Duo Security](https://duosecurity.com) is a SaaS authentication provider. This document will explain how to use Gluu's [Duo interception script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/duo-universal-prompt/DuoUniversalPromptExternalAuthenticator.py) to configure the Gluu Server for a two-step authentication process with username and password as the first step, and Duo as the second step. The script invokes the Universal Prompt which is a redesign of Duo’s traditional authentication prompt. 
@@ -47,7 +48,8 @@ sequenceDiagram
 
 For additional info for the steps refer to Duo's Web SDK 4, check [this article](https://duo.com/docs/duoweb-v4). 
 
-## Add the duo-universal Dependency to your jans-auth server
+## Configure Jans-auth server (AS)
+### 1. Add the duo-universal Dependency to your jans-auth server
 
 Note: The dependencies have to be added seperately as mentioned in the steps below. Using a fat jar (duo-universal-sdk-1.0.3-with-dependencies.jar leads to conflicts.)
 	1. Copy these jar files to the following jans-auth folder inside the Janssen Server chroot: /opt/jans/jetty/jans-auth/custom/libs
@@ -69,56 +71,108 @@ Note: The dependencies have to be added seperately as mentioned in the steps bel
 	1. Restart the jans-auth service
 
 
-## Configure Jans-auth server
+### Add custom script
 
-Follow the steps below to configure the Duo module in the oxTrust Admin GUI.
+1. Create `cs.json` with the contents of a CUSTOM script. To do that, run the following command.
+```
+/opt/jans/jans-cli/config-cli.py --schema /components/schemas/CustomScript > /tmp/cs.json
+```
+2. Edit the file's contents to reflect the addition of the duo custom script. 
+	a. Set enabled flag `true`
+	b. Configure the api_hostname, client_id and client_secret
+	c. `name` field should reflect the use case
+	d. `script_type` should be `PERSON_AUTHENTICATION`
 
-1. Navigate to `Configuration` > `Person Authentication Scripts`.
-   Add a custom script for the 2 factor authentication using DUO credentials and name it duo. 
+```
 
+{
+  "dn": null,
+  "inum": null,
+  "name": "duo",
+  "aliases": [],
+  "description": "DUO's custom script",
+  "script": "_file /root/script.py",
+  "scriptType": "PERSON_AUTHENTICATION",
+  "programmingLanguage": "JYTHON",
+  "moduleProperties": {
+    "value1": null,
+    "value2": null,
+    "description": null
+  },
+  "configurationProperties": 
 
-1. Add the following Custom Property ( key/value pairs ) 
+[{
+  	"value1": "api_hostname",
+  	"value2": "api-random.duosecurity.com",
+  	"description": "URL of the Duo API Server",
+  	"hide": true
+  },
+{
+  	"value1": "client_id",
+  	"value2": "DI3ICTTJKLL8PPPNGH7YI",
+  	"description": "Value from the Duo application using Web SDK 4 that was registered using DUO Admin console",
+  	"hide": true
+  },
+  {
+  	"value1": "client_secret",
+  	"value2": "eEbJdi3hg42zxyFYbHArU5RuioPP",
+  	"description": "Value from the Duo application using Web SDK 4 that was registered using DUO Admin console",
+  	"hide": true
+  }
+]
+,
+  "level": "integer",
+  "revision": 0,
+  "enabled": true,
+  "scriptError": {
+    "raisedAt": null,
+    "stackTrace": null
+  },
+  "modified": false,
+  "internal": false
+}
+```
+3. Add the custom script 
+```
+/opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/cs.json
+```
 
-
+### Configuration properties 
 |	Property	|Status		|	Description	|	Example		|
 |-----------------------|---------------|-----------------------|-----------------------|
 |api_hostname		|Mandatory     |URL of the Duo API Server|api-random.duosecurity.com|
 |client_id		|Mandatory    |Value from the Duo application using Web SDK 4 that was registered using DUO Admin console|DI3ICTTJKLL8PPPNGH7YI|
 |client_secret	|Mandatory|Value from the Duo application using Web SDK 4 that was registered using DUO Admin console|eEbJdi3hg42zxyFYbHArU5RuioPP|   
 
-1. Enable the script by ticking the check box    
-![enable](../img/admin-guide/enable.png)
 
-Now Duo is an available authentication mechanism for your Gluu Server. This means that, using OpenID Connect `acr_values`, applications can now request Duo authentication for users. 
+Now Duo is an available authentication mechanism for your Janssen Server. This means that, using OpenID Connect `acr_values`, applications can now request Duo authentication for users. 
 
 !!! Note 
-    To make sure Duo has been enabled successfully, you can check your Gluu Server's OpenID Connect configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. Find `"acr_values_supported":` and you should see `"duo"`. 
+    To make sure Duo has been enabled successfully, you can check your Janssen Server's OpenID Connect configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. Find `"acr_values_supported":` and you should see `"duo"`. 
 
 ## Make Duo the Default Authentication Mechanism
+For CURL commands, use this [link](https://github.com/JanssenProject/jans/blob/main/docs/admin/config-guide/curl.md#2-enable-an-authentication-script) as a reference.
 
-Now applications can request Duo authentication, but what if you want to make Duo your default authentication mechanism? You can follow these instructions: 
+Steps:
+1. Create a file say `duo-auth-default.json` with the following contents
+```
+{
+  "defaultAcr": "duo"
+}
+```
+2.Update the default authentication method to Google Sign-in
+```
+/opt/jans/jans-cli/config-cli.py --operation-id put-acrs --data /tmp/duo-auth-default.json
+```
+:memo: **NOTE**
 
-1. Navigate to `Configuration` > `Manage Authentication`. 
-2. Select the `Default Authentication Method` tab. 
-3. In the Default Authentication Method window you will see two options: `Default acr` and `oxTrust acr`. 
+To make sure `duo` has been enabled successfully as a default authentication method, you can check your Janssen Server's OpenID Connect configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. Find `"acr_values_supported":` and you should see `"duo"`. 
 
-    - The `oxTrust acr` field controls the authentication mechanism that is presented to access the oxTrust dashboard GUI (the application you are in).    
-    - The `Default acr` field controls the default authentication mechanism that is presented to users from all applications that leverage your Gluu Server for authentication.    
+## Test the feature 
+To test , enter the complete URL for authorization in a browser or create a simple web page with a link that simulates the user sign-in attempt. If the server is configured properly, the first page for the selected authentication method will be displayed to the user.
 
-You can change one or both fields to Duo authentication as you see fit. If you want Duo to be the default authentication mechanism for access to oxTrust and all other applications that leverage your Gluu Server, change both fields to Duo.  
- 
-!!! Note 
-    Currently, the DUO Universal Prompt has not yet been released. However, DUO has enabled customers to be application ready so that the switch to the newer User Interface can be seamless.  
+An example of a complete URL looks like this -
+```
+https://<your.jans.server>/jans-auth/authorize.htm?response_type=code&redirect_uri=https://<your.jans.server>/admin&client_id=<replace_with_inum_client_id>&scope=openid+profile+email+user_name&state=faad2cdjfdddjfkdf&nonce=dajdffdfsdcfff
+```
 
-## Upgrading to the DUO Universal Prompt from the older user interface for enrolling DUO credentials
-
-### In DUO Admin Console:
-1. Register a new Duo's Web SDK 4 application, check [this article](https://duo.com/docs/duoweb-v4).  
-1. Save the client id and secret
-
-### In oxTrust :
-1. Update the original duo script to reflect the latest contents.
-1. Add script properties as mentioned in the above steps. The client ID and client secret can be obtained from the Web SDK 4 application of the DUO admin console.
-
-### Add the duo-universal Dependency to your oxAuth
-Follow the exact steps mentioned previously in the document
