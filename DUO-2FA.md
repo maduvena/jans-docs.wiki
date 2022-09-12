@@ -71,7 +71,7 @@ Note: The dependencies have to be added seperately as mentioned in the steps bel
 	1. Restart the jans-auth service
 
 
-### Add custom script
+### 2. Add custom script
 
 1. Create `cs.json` with the contents of a CUSTOM script. To do that, run the following command.
 ```
