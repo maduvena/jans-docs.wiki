@@ -30,16 +30,13 @@ sequenceDiagram
 	Jans AS->User agent: 10. write Jans session cookie
 ```
 
-
-In order to use this authentication mechanism your organization will need a Duo account and users will need to download the Duo mobile app. 
-
 ## Prerequisites
-- A Gluu Server ([installation instructions](../installation-guide/index.md));
-- [Duo interception script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/duo-universal-prompt/DuoUniversalPromptExternalAuthenticator.py) (included in the default Gluu Server distribution);
+- A Janssen Server ([installation instructions](../installation-guide/index.md));
+- [Duo interception script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/duo-universal-prompt/DuoUniversalPromptExternalAuthenticator.py) (included in the default Janssen Server distribution);
 - An account with [Duo Security](https://duo.com/).   
+- Users should download the DUO mobile app
 
-
-## Configure Duo AccountS
+## Configure Duo Account
 
 1. [Sign up](https://duo.com/) for a Duo account.
 
@@ -49,10 +46,10 @@ In order to use this authentication mechanism your organization will need a Duo 
 
 For additional info for the steps refer to Duo's Web SDK 4, check [this article](https://duo.com/docs/duoweb-v4). 
 
-## Add the duo-universal Dependency to your oxAuth
+## Add the duo-universal Dependency to your jans-auth server
 
 Note: The dependencies have to be added seperately as mentioned in the steps below. Using a fat jar (duo-universal-sdk-1.0.3-with-dependencies.jar leads to conflicts.)
-	1. Copy these jar files to the following oxAuth folder inside the Gluu Server chroot: /opt/gluu/jetty/oxauth/custom/libs
+	1. Copy these jar files to the following jans-auth folder inside the Janssen Server chroot: /opt/jans/jetty/jans-auth/custom/libs
        Dependency jars : 
 		[duo-universal-sdk-1.0.3.jar](https://repo1.maven.org/maven2/com/duosecurity/duo-universal-sdk/1.0.3/duo-universal-sdk-1.0.3.jar) ,
 		[converter-jackson-2.1.0.jar](https://repo1.maven.org/maven2/com/squareup/retrofit2/converter-jackson/2.1.0/converter-jackson-2.1.0.jar) ,
@@ -64,14 +61,14 @@ Note: The dependencies have to be added seperately as mentioned in the steps bel
 		[okhttp-3.12.0.jar](https://repo1.maven.org/maven2/com/squareup/okhttp3/okhttp/3.12.0/okhttp-3.12.0.jar),
 		[kotlin-stdlib-1.4.21.jar](https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/1.4.21/kotlin-stdlib-1.4.21.jar)	   
 
-	1. Edit /opt/gluu/jetty/oxauth/webapps/oxauth.xml and add the following line:
+	1. Edit /opt/jans/jetty/jans-auth/webapps/jans-auth.xml and add the following line:
 <Set name="extraClasspath">./custom/libs/duo-universal-sdk-1.0.3.jar,./custom/libs/converter-jackson-2.1.0.jar,./custom/libs/java-jwt-3.3.0.jar,./custom/libs/logging-interceptor-3.3.1.jar,./custom/libs/lombok-1.18.16.jar,./custom/libs/retrofit-2.5.0.jar,./custom/libs/okio-2.9.0.jar,./custom/libs/okhttp-3.12.0.jar,./custom/libs/kotlin-stdlib-1.4.21.jar</Set>
 
 
-	1. Restart the oxauth service
+	1. Restart the jans-auth service
 
 
-## Configure oxTrust 
+## Configure Jans-auth server
 
 Follow the steps below to configure the Duo module in the oxTrust Admin GUI.
 
