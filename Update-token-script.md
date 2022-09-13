@@ -1,4 +1,10 @@
-This script can be used to add custom claims to the id_token. As per the open banking standard, the token should contain claim openbanking_intent_id and the same value should also reflect in the sub claim. A similar expectation is required to be fulfilled by the FAPI-RW standard where the sub claim should have the user id.
+ By overriding the interface methods in [`UpdateTokenType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/token/UpdateTokenType.java) inside a custom script you can
+
+ 1. Add a custom claim to an Access Token, Refresh Token or ID token
+ 2. Modify values of Registered (header claims), public or private claims.
+
+For e.g.:  As per the open banking standard, the access token should contain claim `openbanking_intent_id` and the same value should also reflect in the `sub` claim. A similar expectation is required to be fulfilled by the FAPI-RW standard where the `sub` claim should have the user id. 
+In such cases, by overriding the interface methods in `UpdateTokenType` inside a custom script, any claim value whether Registered claims, Custom claims, Public or private claims can easily be modified.
 
 ## Configuration Prerequisites
 - A Janssen Authorization Server installation
