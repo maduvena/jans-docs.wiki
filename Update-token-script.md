@@ -159,6 +159,8 @@ However, in a real scenario, you may want to modify claims, or perform checks on
 
 Steps to associate the script with the client.
 
+1. patch-oauth-openid-clients-by-inum
+
 1. Obtain an Access Token with scope https://jans.io/oauth/config/openid/clients.write
 ```
 curl -u "put_client_id_here:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token \
