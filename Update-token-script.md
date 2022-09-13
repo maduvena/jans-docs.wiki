@@ -159,7 +159,16 @@ However, in a real scenario, you may want to modify claims, or perform checks on
 
 Steps to associate the script with the client.
 
-1. patch-oauth-openid-clients-by-inum
+2. ```
+ /opt/jans/jans-cli/config-cli.py --operation-id patch-oauth-openid-clients-by-inum --url-suffix inum:inum_value
+  --data '[
+     {
+	"op": "add",
+	"path": "updateTokenScriptDns",
+	"value":  ["inum={SCRIPT_ID},ou=scripts,o=jans"]
+     }
+     ]' 
+```
 
 1. Obtain an Access Token with scope https://jans.io/oauth/config/openid/clients.write
 ```
