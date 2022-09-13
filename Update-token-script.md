@@ -7,6 +7,17 @@ Example 1:  As per the open banking standard, the access token should contain cl
 
 Example 2: A similar expectation is required to be fulfilled by the FAPI-RW standard where the `sub` claim should have the user id. 
 
+## Flow 
+```mermaid
+title UpdateToken script
+autonumber 1
+RP->AS:Request token (Access Token, Refresh Token or ID token)
+AS->AS:check if UpdateToken script is enabled
+AS->AS: modifyIdToken(), modifyRefreshToken(), \n modifyAccessToken() called from the custom script
+
+AS->RP: return token reflecting relevant claims
+```
+
 ## Configuration Prerequisites
 - A Janssen Authorization Server installation
 - [Update Token script](https://github.com/JanssenProject/jans-setup/blob/openbank/static/extension/update_token/UpdateToken.py) - this is just an example that is present in Janssen's OpenBanking distribution
