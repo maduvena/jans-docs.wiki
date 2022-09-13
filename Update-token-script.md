@@ -2,11 +2,13 @@
 
  1. Add a custom claim to an Access Token, Refresh Token or ID token
  2. Modify values of Registered (header claims), public or private claims.
- 3. Return a token only if a condition is fulfilled. 
+ 3. Tweak the functionality of the AS to return a token only if a condition (check) is fulfilled. 
 
 Example 1:  As per the open banking standard, the access token should contain claim `openbanking_intent_id` and the same value should also reflect in the `sub` claim. 
 
 Example 2: A similar expectation is required to be fulfilled by the FAPI-RW standard where the `sub` claim should have the user id. 
+
+Example 3: Return an Access Token only if organization's account balance is greater than x.
 
 ## Flow 
 ```mermaid
