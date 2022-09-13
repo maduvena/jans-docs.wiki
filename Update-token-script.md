@@ -18,7 +18,7 @@ Jans AS->Jans AS: modifyIdToken(), modifyRefreshToken(), \n modifyAccessToken() 
 Jans AS->RP: return token reflecting relevant claims
 ```
 
-## Configuration Prerequisites
+## Pre-requisites
 - A Janssen Authorization Server installation
 - [Update Token script](https://github.com/JanssenProject/jans-setup/blob/openbank/static/extension/update_token/UpdateToken.py) - this is just an example that is present in Janssen's OpenBanking distribution
 
