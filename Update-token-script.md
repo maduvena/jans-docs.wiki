@@ -12,10 +12,10 @@ Example 2: A similar expectation is required to be fulfilled by the FAPI-RW stan
 sequenceDiagram
 title UpdateToken script
 autonumber 1
-RP->AS:Request token (Access Token, Refresh Token or ID token)
-AS->AS:check if UpdateToken script is enabled
-AS->AS: modifyIdToken(), modifyRefreshToken(), \n modifyAccessToken() called from the custom script
-AS->RP: return token reflecting relevant claims
+RP->Jans AS:Request token (Access Token, Refresh Token or ID token)
+Jans AS->Jans AS:check if UpdateToken script is enabled
+Jans AS->Jans AS: modifyIdToken(), modifyRefreshToken(), \n modifyAccessToken() called from the custom script
+Jans AS->RP: return token reflecting relevant claims
 ```
 
 ## Configuration Prerequisites
