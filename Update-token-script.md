@@ -132,7 +132,7 @@ Pseudocode and example :
 
 ### 4.  modifyAccessToken():  Used to modify claims in a Access Token
 
-Pseudo code - Issue Access token only if account balance is greater than 0
+Pseudo code and example - Issue Access token only if account balance is greater than 0
 ```
     # Returns boolean, true - indicates that script applied changes 
     # jsonWebResponse - is JwtHeader, you can use any method to manipulate JWT
