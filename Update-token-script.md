@@ -4,7 +4,7 @@
  <br/>Example use-case:  As per the open banking standard, the access token should contain claim `openbanking_intent_id` and the same value should also reflect in the `sub` claim. 
     
  2. Modify values of Registered (header claims), public or private claims.
- <br/>Example use-case: A similar expectation is required to be fulfilled by the FAPI-RW standard where the `sub` claim should have the user id. 
+ <br/>Example use-case: An expectation required to be fulfilled by the FAPI-RW standard where the `sub` claim should have the user id. 
 
  3. Tweak the functionality of the AS to return a token only if a condition (check) is fulfilled. 
  <br/>Example use-case: Return an Access Token only if organization's account balance is greater than x.
