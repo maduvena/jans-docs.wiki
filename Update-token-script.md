@@ -83,7 +83,7 @@ Jans AS->RP: return token reflecting relevant claims
   "internal": false
 }
 ```
-3. Add the custom script 
+3. Add the custom script. Save the response, it will contain the inum of the newly added script.
 ```
 /opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/cs.json
 ```
@@ -156,13 +156,24 @@ Pseudo code and example - Issue Access token only if account balance is greater 
 Until this section of the document, we have going by the assumption that the UpdateToken script will apply to requests from all RPs (clients) registered with Janssen's Authentication server.
 However, in a real scenario, you may want to modify claims, or perform checks only when specific RPs (clients ) request for tokens.
 
-Associate the script update_token on table jansClnt.
 
-Modify the jansAttrs field which contains a json and the ropcScripts field and add the dn from the ropc script record in the previous step
+Steps to associate the script with the client.
 
-Example:
-
-"updateTokenScriptDns": [
-    "inum={SCRIPT_ID},ou=scripts,o=jans",
-],
+1. Obtain an Access Token with scope https://jans.io/oauth/config/openid/clients.write
+```
+curl -u "put_client_id_here:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token \
+         -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.write" 
+```
+2. Patch the new `updateTokenScriptDns` for the client using `inum` from previous step
+```
+curl -X PATCH -k -H 'Content-Type: application/json-patch+json' \ 
+         -i 'https://my.jans.server/jans-config-api/api/v1/openid/clients/put_client_inum_here' \ 
+         -H "Authorization: Bearer put_access_token_here" --data '[
+     {
+	"op": "add",
+	"path": "updateTokenScriptDns",
+	"value":  ["inum={SCRIPT_ID},ou=scripts,o=jans"]
+     }
+     ]'
+```
 
