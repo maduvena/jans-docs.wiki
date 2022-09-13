@@ -9,12 +9,12 @@ Example 2: A similar expectation is required to be fulfilled by the FAPI-RW stan
 
 ## Flow 
 ```mermaid
+sequenceDiagram
 title UpdateToken script
 autonumber 1
 RP->AS:Request token (Access Token, Refresh Token or ID token)
 AS->AS:check if UpdateToken script is enabled
 AS->AS: modifyIdToken(), modifyRefreshToken(), \n modifyAccessToken() called from the custom script
-
 AS->RP: return token reflecting relevant claims
 ```
 
