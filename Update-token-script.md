@@ -109,26 +109,21 @@ class UpdateToken(UpdateTokenType):
 ````
 ### 2. modifyIdToken () : Used to modify claims in an ID token 
 
+Pseudocode and example : 
 ```
     # Returns boolean, true - indicates that script applied changes 
     # jsonWebResponse - is JwtHeader, you can use any method to manipulate JWT
     # context is reference of io.jans.oxauth.service.external.context.ExternalUpdateTokenContext 
     def modifyIdToken(self, jsonWebResponse, context):
               
-         #read from session 
-	sessionIdService = CdiUtil.bean(SessionIdService)
-	sessionId = sessionIdService.getSessionByDn(context.getGrant().getSessionDn()) # fetch from persistence
-        openbanking_intent_id = sessionId.getSessionAttributes().get("openbanking_intent_id")
-	acr = sessionId.getSessionAttributes().get("acr_ob")
-
-            # header claims
-	jsonWebResponse.getHeader().setClaim("custom_header_name", "custom_header_value")
+        # header claims
+	jsonWebResponse.getHeader().setClaim("header_name", "header_value")
 			
 	#custom claims
-	jsonWebResponse.getClaims().setClaim("openbanking_intent_id", openbanking_intent_id)
+	jsonWebResponse.getClaims().setClaim("openbanking_intent_id", openbanking_intent_id_value)
 			
 	#regular claims        
-	jsonWebResponse.getClaims().setClaim("sub", openbanking_intent_id)
+	jsonWebResponse.getClaims().setClaim("sub", claimValue)
 
 	return True
 	
