@@ -136,3 +136,7 @@ class UpdateToken(UpdateTokenType):
 ### 3.  modifyRefreshToken() :  Used to modify claims in a Refresh Token
 
 ### 4.  modifyAccessToken():  Used to modify claims in a Access Token
+
+## Attaching an Update Token script to a client
+Until this section of the document, we have going by the assumption that the UpdateToken script will apply to requests from all RPs (clients) registered with Janssen's Authentication server.
+However, in a real scenario, this may be applicable to a specific client
