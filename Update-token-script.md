@@ -157,9 +157,9 @@ Until this section of the document, we have going by the assumption that the Upd
 However, in a real scenario, you may want to modify claims, or perform checks only when specific RPs (clients ) request for tokens.
 
 
-Steps to associate the script with the client.
+To associate the script with the client.
 
-2. ```
+ ```
  /opt/jans/jans-cli/config-cli.py --operation-id patch-oauth-openid-clients-by-inum --url-suffix inum:inum_value
   --data '[
      {
@@ -168,23 +168,5 @@ Steps to associate the script with the client.
 	"value":  ["inum={SCRIPT_ID},ou=scripts,o=jans"]
      }
      ]' 
-```
-
-1. Obtain an Access Token with scope https://jans.io/oauth/config/openid/clients.write
-```
-curl -u "put_client_id_here:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token \
-         -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.write" 
-```
-2. Patch `updateTokenScriptDns` for the client using `inum` from previous step
-```
-curl -X PATCH -k -H 'Content-Type: application/json-patch+json' \ 
-         -i 'https://my.jans.server/jans-config-api/api/v1/openid/clients/put_client_inum_here' \ 
-         -H "Authorization: Bearer put_access_token_here" --data '[
-     {
-	"op": "add",
-	"path": "updateTokenScriptDns",
-	"value":  ["inum={SCRIPT_ID},ou=scripts,o=jans"]
-     }
-     ]'
 ```
 
