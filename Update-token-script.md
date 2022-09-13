@@ -38,6 +38,7 @@ Jans AS->RP: return token reflecting relevant claims
  *  Configure any parameters that the script may use.
  *  `name` field should reflect the use case
  *  `script_type` should be `UPDATE_TOKEN`
+ *  `script.py` can have contents similar to [Sample Script]((https://github.com/JanssenProject/jans-setup/blob/openbank/static/extension/update_token/UpdateToken.py))
 
 ```
 
@@ -57,22 +58,17 @@ Jans AS->RP: return token reflecting relevant claims
   },
   "configurationProperties": 
 
-[{
-  	"value1": "api_hostname",
-  	"value2": "api-random.duosecurity.com",
-  	"description": "URL of the Duo API Server",
-  	"hide": true
-  },
+[
 {
-  	"value1": "client_id",
+  	"value1": "param_name",
   	"value2": "DI3ICTTJKLL8PPPNGH7YI",
-  	"description": "Value from the Duo application using Web SDK 4 that was registered using DUO Admin console",
+  	"description": "This is just an example",
   	"hide": true
   },
   {
-  	"value1": "client_secret",
+  	"value1": "param_name_2",
   	"value2": "eEbJdi3hg42zxyFYbHArU5RuioPP",
-  	"description": "Value from the Duo application using Web SDK 4 that was registered using DUO Admin console",
+  	"description": "yet another example",
   	"hide": true
   }
 ]
