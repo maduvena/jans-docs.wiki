@@ -38,7 +38,7 @@ Jans AS->RP: return token reflecting relevant claims
  *  Configure any parameters that the script may use.
  *  `name` field should reflect the use case
  *  `script_type` should be `UPDATE_TOKEN`
- *  `script.py` can have contents similar to [Sample Script]((https://github.com/JanssenProject/jans-setup/blob/openbank/static/extension/update_token/UpdateToken.py))
+ *  `script.py` can have contents similar to [Sample Script](https://github.com/JanssenProject/jans-setup/blob/openbank/static/extension/update_token/UpdateToken.py)
 
 ```
 
