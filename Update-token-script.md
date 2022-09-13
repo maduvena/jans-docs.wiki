@@ -9,8 +9,8 @@ Example 2: A similar expectation is required to be fulfilled by the FAPI-RW stan
 
 ## Configuration Prerequisites
 - A Janssen Authorization Server installation
-- [Update Token script](https://github.com/JanssenProject/jans-setup/blob/openbank/static/extension/update_token/UpdateToken.py) - included in the default Janssen OpenBanking distribution
-- Setting configuration Parameters
+- [Update Token script](https://github.com/JanssenProject/jans-setup/blob/openbank/static/extension/update_token/UpdateToken.py) - this is just an example that is present in Janssen's OpenBanking distribution
+
 
 ## Adding the custom script
 
