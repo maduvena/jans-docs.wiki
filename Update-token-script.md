@@ -112,7 +112,7 @@ class UpdateToken(UpdateTokenType):
 ```
     # Returns boolean, true - indicates that script applied changes 
     # jsonWebResponse - is JwtHeader, you can use any method to manipulate JWT
-    # context is reference of io.jans.oxauth.service.external.context.ExternalUpdateTokenContext (in https://github.com/GluuFederation/oxauth project, )
+    # context is reference of io.jans.oxauth.service.external.context.ExternalUpdateTokenContext 
     def modifyIdToken(self, jsonWebResponse, context):
               
          #read from session 
@@ -136,6 +136,27 @@ class UpdateToken(UpdateTokenType):
 ### 3.  modifyRefreshToken() :  Used to modify claims in a Refresh Token
 
 ### 4.  modifyAccessToken():  Used to modify claims in a Access Token
+
+Pseudo code - Issue Access token only if account balance is greater than 0
+```
+    # Returns boolean, true - indicates that script applied changes 
+    # jsonWebResponse - is JwtHeader, you can use any method to manipulate JWT
+    # context is reference of io.jans.oxauth.service.external.context.ExternalUpdateTokenContext 
+    def modifyAccessToken(self, jsonWebResponse, context):
+              
+         #read from session 
+	sessionIdService = CdiUtil.bean(SessionIdService)
+	sessionId = sessionIdService.getSessionByDn(context.getGrant().getSessionDn()) # fetch from persistence
+
+        org_id = sessionId.getSessionAttributes().get("org_id")
+	balance = thirdPartyApi.checkBalance(org_id)
+
+        if balance > 0 :
+           return True
+        else:
+           return False # in this case an AT will not be issued
+	
+```
 
 ## Attaching an Update Token script to a client
 Until this section of the document, we have going by the assumption that the UpdateToken script will apply to requests from all RPs (clients) registered with Janssen's Authentication server.
