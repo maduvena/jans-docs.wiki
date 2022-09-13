@@ -164,7 +164,7 @@ Steps to associate the script with the client.
 curl -u "put_client_id_here:put_config_api_client_secret_here" https://<your.jans.server>/jans-auth/restv1/token \
          -d  "grant_type=client_credentials&scope=https://jans.io/oauth/config/openid/clients.write" 
 ```
-2. Patch the new `updateTokenScriptDns` for the client using `inum` from previous step
+2. Patch `updateTokenScriptDns` for the client using `inum` from previous step
 ```
 curl -X PATCH -k -H 'Content-Type: application/json-patch+json' \ 
          -i 'https://my.jans.server/jans-config-api/api/v1/openid/clients/put_client_inum_here' \ 
