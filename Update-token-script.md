@@ -157,7 +157,7 @@ Until this section of the document, we have going by the assumption that the Upd
 However, in a real scenario, you may want to modify claims, or perform checks only when specific RPs (clients ) request for tokens.
 
 
-To associate the script with the client execute the command below with appropriate values for
+To associate the script with a client execute the command below with appropriate values for
 1. inum of the client 
 2. inum of the update_token script
 
