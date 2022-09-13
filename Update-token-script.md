@@ -89,24 +89,9 @@ Jans AS->RP: return token reflecting relevant claims
 /opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/cs.json
 ```
 
-1. To add or update custom scripts, you can use either jans-cli or curl. jans-cli in interactive mode, option 13 enables you manage custom scripts. For more info, see the [docs](https://github.com/JanssenProject/home/wiki/Custom-Scripts-using-jans-cli).
-1. jans-cli in command line argument mode is more conducive to scripting and automation. To display the available operations for custom scripts, use config-cli.py --info CustomScripts. See the [docs](https://github.com/GluuFederation/docs-openbanking-prod/wiki/Managing-Scripts-with-the-CLI) for more info.
-1. To use `curl` see these [docs](https://github.com/GluuFederation/docs-openbanking-prod/wiki/Managing-scripts-with-CURL)
+## How to write the custom script
 
-!!! Note: you can normally find `jans-cli.py` in the `/opt/jans/jans-cli/` folder. 
-
- 
-## Steps to add / edit / delete configuration parameters:
-1. Place a [json file] containing configuration parameters and the [custom script](https://github.com/JanssenProject/jans-setup/blob/openbank/static/extension/update_token/updatetoken.json) in a folder. 
-
-1. From this folder, run the following command: 
-```
-/opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /updatetoken.json \
--cert-file yourcertfile.pem -key-file yourkey.key
-```
-## Psuedocode
-
-1. UpdateTokenType class and default methods
+### 1. Mandatory methods:
 ```
 class UpdateToken(UpdateTokenType):
 
@@ -122,11 +107,10 @@ class UpdateToken(UpdateTokenType):
     def getApiVersion(self):
         return 11
 ````
-2. modifyIdToken () : the crucial business logic. This script overrides the header and claims. 
+### 2. modifyIdToken () : Used to modify claims in an ID token 
 
 ```
-    # Returns boolean, true - indicates that script applied changes
-    # Note :
+    # Returns boolean, true - indicates that script applied changes 
     # jsonWebResponse - is JwtHeader, you can use any method to manipulate JWT
     # context is reference of io.jans.oxauth.service.external.context.ExternalUpdateTokenContext (in https://github.com/GluuFederation/oxauth project, )
     def modifyIdToken(self, jsonWebResponse, context):
