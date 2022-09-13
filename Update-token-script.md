@@ -1,14 +1,13 @@
  By overriding the interface methods in [`UpdateTokenType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/token/UpdateTokenType.java) inside a custom script you can
 
  1. Add a custom claim to an Access Token, Refresh Token or ID token
+ <br/>Example use-case:  As per the open banking standard, the access token should contain claim `openbanking_intent_id` and the same value should also reflect in the `sub` claim. 
+    
  2. Modify values of Registered (header claims), public or private claims.
+ <br/>Example use-case: A similar expectation is required to be fulfilled by the FAPI-RW standard where the `sub` claim should have the user id. 
+
  3. Tweak the functionality of the AS to return a token only if a condition (check) is fulfilled. 
-
-Example 1:  As per the open banking standard, the access token should contain claim `openbanking_intent_id` and the same value should also reflect in the `sub` claim. 
-
-Example 2: A similar expectation is required to be fulfilled by the FAPI-RW standard where the `sub` claim should have the user id. 
-
-Example 3: Return an Access Token only if organization's account balance is greater than x.
+ <br/>Example use-case: Return an Access Token only if organization's account balance is greater than x.
 
 ## Flow 
 ```mermaid
