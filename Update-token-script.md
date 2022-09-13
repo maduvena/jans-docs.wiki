@@ -47,7 +47,7 @@ Jans AS->RP: return token reflecting relevant claims
   "inum": null,
   "name": "update_token",
   "aliases": [],
-  "description": "DUO's custom script",
+  "description": "Update token custom script",
   "script": "_file /root/script.py",
   "scriptType": "UPDATE_TOKEN",
   "programmingLanguage": "JYTHON",
