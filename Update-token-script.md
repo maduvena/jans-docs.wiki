@@ -133,3 +133,6 @@ class UpdateToken(UpdateTokenType):
 	return True
 	
 ```
+### 3.  modifyRefreshToken() :  Used to modify claims in a Refresh Token
+
+### 4.  modifyAccessToken():  Used to modify claims in a Access Token
