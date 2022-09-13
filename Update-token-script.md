@@ -155,3 +155,5 @@ Pseudo code and example - Issue Access token only if account balance is greater 
 ## Attach an Update Token script to a client
 Until this section of the document, we have going by the assumption that the UpdateToken script will apply to requests from all RPs (clients) registered with Janssen's Authentication server.
 However, in a real scenario, you may want to modify claims, or perform checks only when specific RPs (clients ) request for tokens.
+
+updateTokenScriptDns
