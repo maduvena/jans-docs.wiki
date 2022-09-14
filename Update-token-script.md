@@ -24,7 +24,7 @@ Jans AS->>RP: return token(s) (Access token, ID token or Refresh Token) reflecti
 
 ## Pre-requisites
 - A Janssen Authorization Server installation
-- [Update Token script](https://github.com/JanssenProject/jans-setup/blob/openbank/static/extension/update_token/UpdateToken.py) - this is just an example that is present in Janssen's OpenBanking distribution
+- [Update Token script](https://github.com/JanssenProject/jans/blob/main/jans-linux-setup/jans_setup/openbanking/static/extension/update_token/UpdateToken.py) - this is just an example that is present in Janssen's OpenBanking distribution
 
 
 ## Adding the custom script to Jans server
