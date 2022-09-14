@@ -1,9 +1,9 @@
 ## Overview  
 By overriding the interface methods in [`UpdateTokenType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/token/UpdateTokenType.java) inside a custom script you can
 
-1. Enable transformation of claims and values in ID token (examples - Add custom claim to id_token, change token expiration, change value of `sub`, remove `nonce`) 
+1. Enable transformation of claims and values in id_token (examples - Add custom claim to id_token, change token expiration, change value of `sub`, remove `nonce`) 
    <br/>Example use-case:  
-      * As per the open banking standard, the ID token should contain claim `openbanking_intent_id` and the same value should also reflect in the `sub` claim. 
+      * As per the open banking standard, the id_token should contain claim `openbanking_intent_id` and the same value should also reflect in the `sub` claim. 
       * An expectation required to be fulfilled by the FAPI-RW standard where the `sub` claim should have the user id. 
 2. Set a specific token lifetime based on the context
 3. Perform extra business logic like adding or removing scopes to the new access token.
