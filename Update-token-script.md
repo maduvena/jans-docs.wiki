@@ -169,5 +169,11 @@ Pseudo code and example - Issue Access token only if account balance is greater 
            return False # in this case an AT will not be issued
 	
 ```
+### Setting new scope in Access Token
+```
+    def modifyAccessToken(self, jsonWebResponse, context):
+              accessToken = ....
+              context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("openid", "mynewscope"))
+```
 
 ## Testing
