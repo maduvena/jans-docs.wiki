@@ -87,6 +87,26 @@ Jans AS->RP: return token reflecting relevant claims
 ```
 /opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/cs.json
 ```
+## Associate an Update Token script to a client
+Until this section of the document, we have going by the assumption that the UpdateToken script will apply to requests from all RPs (clients) registered with Janssen's Authentication server.
+However, in a real scenario, you may want to modify claims, or perform checks only when specific RPs (clients ) request for tokens.
+
+
+To associate the script with a client execute the command below with appropriate values for
+1. inum of the client 
+2. inum of the update_token script
+
+ ```
+ /opt/jans/jans-cli/config-cli.py --operation-id patch-oauth-openid-clients-by-inum --url-suffix inum:inum_of_client
+  --data '[
+     {
+	"op": "add",
+	"path": "updateTokenScriptDns",
+	"value":  ["inum={SCRIPT_ID},ou=scripts,o=jans"]
+     }
+     ]' 
+```
+
 
 ## How to write the custom script
 
@@ -152,22 +172,3 @@ Pseudo code and example - Issue Access token only if account balance is greater 
 	
 ```
 
-## Associate an Update Token script to a client
-Until this section of the document, we have going by the assumption that the UpdateToken script will apply to requests from all RPs (clients) registered with Janssen's Authentication server.
-However, in a real scenario, you may want to modify claims, or perform checks only when specific RPs (clients ) request for tokens.
-
-
-To associate the script with a client execute the command below with appropriate values for
-1. inum of the client 
-2. inum of the update_token script
-
- ```
- /opt/jans/jans-cli/config-cli.py --operation-id patch-oauth-openid-clients-by-inum --url-suffix inum:inum_of_client
-  --data '[
-     {
-	"op": "add",
-	"path": "updateTokenScriptDns",
-	"value":  ["inum={SCRIPT_ID},ou=scripts,o=jans"]
-     }
-     ]' 
-```
