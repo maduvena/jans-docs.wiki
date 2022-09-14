@@ -18,7 +18,7 @@ title UpdateToken script
 autonumber 1
 RP->Jans AS:Request token (Access Token, Refresh Token or ID token)
 Jans AS->Jans AS:Is UpdateToken script is associated with client?
-Jans AS->Jans AS: 1. Enable transformation of claims and values in ID token \n OR 2. set a specific token lifetime \n or 3. add / remove scopes to the new access token. \n or 4. perform audit, monitoring 
+Jans AS->Jans AS: 1. Enable transformation of claims and values in ID token <br/> OR 2. set a specific token lifetime <br/> or 3. add / remove scopes to the new access token. <br/> or 4. perform audit, monitoring 
 Jans AS->RP: return token reflecting relevant claims / perform audit, logging before returning claims
 ```
 
