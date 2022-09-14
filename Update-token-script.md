@@ -106,7 +106,7 @@ To do so, execute the command below with appropriate values for:
 ```
 
 
-## How to write the custom script
+## Writing an Update token script
 
 ### 1. Mandatory methods:
 ```
