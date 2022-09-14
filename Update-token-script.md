@@ -104,7 +104,7 @@ To do so, execute the command below with appropriate values for:
 ```
 
 
-## Writing an Update token script
+## Writing an Update token script (Pseudo code for potential usecases)
 
 ### 1. Mandatory methods:
 ```
