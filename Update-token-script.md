@@ -143,6 +143,8 @@ Pseudocode and example :
 	return True
 	
 ```
+[Inspecting a modified ID token](https://github.com/JanssenProject/jans/raw/main/docs/assets/update-id-token.png)
+
 ### 3. Setting new scope in Access Token
 ```
     def modifyAccessToken(self, jsonWebResponse, context):
@@ -170,6 +172,11 @@ Pseudo code and example - Issue Access token only if account balance is greater 
         else:
            return False # in this case an AT will not be issued
 ```
-### 3.  modifyRefreshToken() :  Used to modify claims in a Refresh Token
+
+### 5. Modify a specific token lifetime based on the context:
+
+
+
+### 6. modifyRefreshToken() :  Used to modify claims in a Refresh Token
 
 ## Testing
