@@ -7,7 +7,7 @@ By overriding the interface methods in [`UpdateTokenType`](https://github.com/Ja
       * As specified in the [FAPI Baseline Specification](https://openid.net/specs/openid-financial-api-part-1-1_0.html) the `sub` claim should have the user id. 
 2. Set a specific token lifetime 
 3. Perform extra business logic like adding or removing scopes.
-4. Give admins the extra flexibility to audit, monitor when obtaining an access token.
+4. Add an extra audit log for each token response.
 
 ## Flow 
 ```mermaid
