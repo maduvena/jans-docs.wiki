@@ -20,11 +20,6 @@ Jans AS->>Jans AS: 1. Enable transformation of claims and values in id_token <br
 Jans AS->>RP: return token(s) (Access token, ID token or Refresh Token) reflecting step 3
 ```
 
-## Pre-requisites
-- A Janssen Authorization Server installation
-- [Update Token script](https://github.com/JanssenProject/jans/blob/main/jans-linux-setup/jans_setup/openbanking/static/extension/update_token/UpdateToken.py) - this is just an example that is present in Janssen's OpenBanking distribution
-
-
 ## Adding the custom script to Jans server
 
 1. Create cs.json with the contents of a CUSTOM script. To do that, run the following command.
