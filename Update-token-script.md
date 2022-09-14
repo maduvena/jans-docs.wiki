@@ -149,7 +149,7 @@ Pseudocode and example :
               accessToken = ....
               context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("openid", "mynewscope"))
 ```
-### 4.  modifyAccessToken():  Used to modify claims in a Access Token
+### 4.  modifyAccessToken():  Perform business check before returning AT
 
 Pseudo code and example - Issue Access token only if account balance is greater than 0
 ```
