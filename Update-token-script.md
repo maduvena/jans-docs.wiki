@@ -171,4 +171,3 @@ To associate the script with a client execute the command below with appropriate
      }
      ]' 
 ```
-
