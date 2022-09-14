@@ -175,8 +175,21 @@ Pseudo code and example - Issue Access token only if account balance is greater 
 ```
 
 ### 5. Modify a specific token lifetime based on the context:
-
-
+1. Refresh token lifetime:
+```
+def getRefreshTokenLifetimeInSeconds(self, context):
+        return 24 * 60 * 60 # one day
+```
+2. ID token lifetime:
+```
+    def getIdTokenLifetimeInSeconds(self, context):
+        return 300
+```
+3. Access token lifetime:
+```
+    def getAccessTokenLifetimeInSeconds(self, context):
+        return 300
+```
 
 ### 6. modifyRefreshToken() :  Used to modify claims in a Refresh Token
 
