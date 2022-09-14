@@ -144,7 +144,7 @@ Pseudocode and example :
 	
 ```
 ![Inspecting a modified ID token](https://github.com/JanssenProject/jans/blob/main/docs/assets/update-id-token.png)
-[Inspecting a modified ID token](https://github.com/JanssenProject/jans/raw/main/docs/assets/update-id-token.png)
+
 
 ### 3. Setting new scope in Access Token
 ```
