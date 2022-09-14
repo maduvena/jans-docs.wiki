@@ -183,12 +183,12 @@ def getRefreshTokenLifetimeInSeconds(self, context):
 2. ID token lifetime:
 ```
     def getIdTokenLifetimeInSeconds(self, context):
-        return 300
+        return 10 * 60 * 60 # 10 hours
 ```
 3. Access token lifetime:
 ```
     def getAccessTokenLifetimeInSeconds(self, context):
-        return 300
+        return 10 * 60 * 60 # 10 hours
 ```
 
 ### 6. modifyRefreshToken() :  Used to modify claims in a Refresh Token
