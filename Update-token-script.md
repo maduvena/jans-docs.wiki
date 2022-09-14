@@ -15,7 +15,7 @@ sequenceDiagram
 title UpdateToken script
 autonumber 1
 RP->Jans AS:Request token (Access Token, Refresh Token or ID token)
-Jans AS->Jans AS:check if UpdateToken script is enabled
+Jans AS->Jans AS:Is UpdateToken script is associated with client?
 Jans AS->Jans AS: modifyIdToken(), modifyRefreshToken(), \n modifyAccessToken() called from the custom script
 Jans AS->RP: return token reflecting relevant claims
 ```
