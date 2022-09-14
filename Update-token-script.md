@@ -5,7 +5,7 @@ By overriding the interface methods in [`UpdateTokenType`](https://github.com/Ja
    <br/>Example use-case:  
       * As per the open banking standard, the id_token should contain claim `openbanking_intent_id` and the same value should also reflect in the `sub` claim. 
       * As specified in the [FAPI Baseline Specification](https://openid.net/specs/openid-financial-api-part-1-1_0.html) the `sub` claim should have the user id. 
-2. Set a specific token lifetime based on the context
+2. Set a specific token lifetime 
 3. Perform extra business logic like adding or removing scopes to the new access token.
 4. Give admins the extra flexibility to audit, monitor when obtaining an access token.
 
