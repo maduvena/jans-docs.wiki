@@ -87,9 +87,7 @@ Jans AS->>RP: return token(s) (Access token, ID token or Refresh Token) reflecti
 ```
 /opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/cs.json
 ```
-## Associate an Update Token script to a client
-The UpdateToken script has to be associated with those RPs (clients) registered with Janssen's Authentication server, whose tokens need to be modified to reflect business requirements.
-
+## Associate an Update Token script to a client (RP)
 To do so, execute the command below with appropriate values for:
 1. inum of the client 
 2. inum of the update_token script
