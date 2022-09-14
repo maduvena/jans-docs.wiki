@@ -143,8 +143,12 @@ Pseudocode and example :
 	return True
 	
 ```
-### 3.  modifyRefreshToken() :  Used to modify claims in a Refresh Token
-
+### 3. Setting new scope in Access Token
+```
+    def modifyAccessToken(self, jsonWebResponse, context):
+              accessToken = ....
+              context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("openid", "mynewscope"))
+```
 ### 4.  modifyAccessToken():  Used to modify claims in a Access Token
 
 Pseudo code and example - Issue Access token only if account balance is greater than 0
@@ -165,13 +169,7 @@ Pseudo code and example - Issue Access token only if account balance is greater 
            return True
         else:
            return False # in this case an AT will not be issued
-	
 ```
-### Setting new scope in Access Token
-```
-    def modifyAccessToken(self, jsonWebResponse, context):
-              accessToken = ....
-              context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("openid", "mynewscope"))
-```
+### 3.  modifyRefreshToken() :  Used to modify claims in a Refresh Token
 
 ## Testing
