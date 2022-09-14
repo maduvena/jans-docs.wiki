@@ -170,3 +170,4 @@ Pseudo code and example - Issue Access token only if account balance is greater 
 	
 ```
 
+## Testing
