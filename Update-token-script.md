@@ -35,7 +35,7 @@ Jans AS->>RP: return token(s) (Access token, ID token or Refresh Token) reflecti
  *  Configure any parameters that the script may use.
  *  `name` field should reflect the use case
  *  `script_type` should be `UPDATE_TOKEN`
- *  `script.py` can have contents similar to [Sample Script](https://github.com/JanssenProject/jans/blob/main/jans-linux-setup/jans_setup/openbanking/static/extension/update_token/UpdateToken.py)
+ *  `script.py` can have contents similar to [Sample Script](https://github.com/JanssenProject/jans/blob/main/jans-linux-setup/jans_setup/openbanking/static/extension/update_token/UpdateToken.py) and is present in jans-cli's host machine.
 
 ```
 
