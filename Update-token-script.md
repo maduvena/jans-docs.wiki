@@ -88,8 +88,8 @@ Jans AS->>RP: return token(s) (Access token, ID token or Refresh Token) reflecti
 ## Associate an Update Token script to a client (RP) [optional step]
 📝 Note: If the Update token script is not associated with a client, then it will be applicable to all clients registered in the Jans Server. Which implies that all tokens obtained using the Jans server will reflect modifications as per the script.
 <p>To Associate an Update Token script to a client (RP), execute the command below with appropriate values for:
-1. inum of the client 
-2. inum of the update_token script
+ * inum of the client 
+ * inum of the update_token script
 
  ```
  /opt/jans/jans-cli/config-cli.py --operation-id patch-oauth-openid-clients-by-inum --url-suffix inum:inum_of_client
