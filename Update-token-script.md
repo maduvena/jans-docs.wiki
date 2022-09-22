@@ -5,7 +5,7 @@
 ## Overview  
 By overriding the interface methods in [`UpdateTokenType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/token/UpdateTokenType.java) inside a custom script you can
 
-1. Enable transformation of claims and values in id_token e.g. add a custom claim to an `id_token`, change a token expiry, change the `sub` value, or remove the `nonce`.
+1. Enable transformation of claims and values in id_token and Access token e.g. add a custom claim to an `id_token`, change a token expiry, change the `sub` value, or remove the `nonce`.
    <br/>Example use-case:  
       * As per the open banking standard, the id_token should contain claim `openbanking_intent_id` and the same value should also reflect in the `sub` claim. 
       * As specified in the [FAPI Baseline Specification](https://openid.net/specs/openid-financial-api-part-1-1_0.html) the `sub` claim should have the user id. 
@@ -215,7 +215,7 @@ Used to modify claims in a Refresh Token
 | `accessTokenAsJwt` configuration parameter of the jans-auth server |`accessTokenAsJwt`=`true`   |`accessTokenAsJwt` can be `true` or `false`   |
 |  Token type	 |  Used to modify claims of an Access token which is a JWT		 |Used to modify id_token, refresh token and access token   |
 |Special functionality   |Introspection script cannot change scope of AT, neither can it modify AT object in persistence   | UpdateToken can change scope of AT and modify AT object in persistence  |
-|   |   |   |
+| Core Purpose	 | Used to return access token meta information like current validity, approved scopes, and information about the context in which the token was issued when a Resource Server which queries the [Introspection endpoint](https://datatracker.ietf.org/doc/html/rfc7662)     | Enable transformation of claims and values in id_token and Access token, set a specific token lifetime, change granularity of access control, audit logging for each token response. |
 |   |   |   |
 
 
