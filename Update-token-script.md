@@ -1,7 +1,3 @@
-
-
-
-
 ## Overview  
 By overriding the interface methods in [`UpdateTokenType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/token/UpdateTokenType.java) inside a custom script you can
 
@@ -213,10 +209,11 @@ Used to modify claims in a Refresh Token
 |   | [`IntrospectionType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/introspection/IntrospectionType.java)| [`UpdateTokenType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/token/UpdateTokenType.java) |
 |---|---|---|
 | `accessTokenAsJwt` configuration parameter of the jans-auth server |`accessTokenAsJwt`=`true`   |`accessTokenAsJwt` can be `true` or `false`   |
-|  Token type	 |  Used to modify claims of an Access token which is a JWT		 |Used to modify id_token, refresh token and access token   |
-|Special functionality   |Introspection script cannot change scope of AT, neither can it modify AT object in persistence   | UpdateToken can change scope of AT and modify AT object in persistence  |
 | Core Purpose	 | Used to return access token meta information like current validity, approved scopes, and information about the context in which the token was issued when a Resource Server which queries the [Introspection endpoint](https://datatracker.ietf.org/doc/html/rfc7662)     | Enable transformation of claims and values in id_token and Access token, set a specific token lifetime, change granularity of access control, audit logging for each token response. |
-|   |   |   |
+| Functionality	 | 1. Should not be used to modify claims of an Access token 	 |1. Used to modify id_token, refresh token and access token   |
+|  |2. Introspection script cannot change scope of AT, neither can it modify AT object in persistence   | 2. UpdateToken can change scope of AT and modify AT object in persistence  |
+
+
 
 
 ## Testing
