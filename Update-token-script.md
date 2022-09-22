@@ -236,7 +236,7 @@ Used to modify claims in a Refresh Token
 
 ## Testing
 
-1. Configure the Redirect URL in the RP which will print the Access Token, id_token and Refresh token
+1. Register a client, Configure the Redirect URL, response_types 
 
 2. To test, enter the complete URL for authorization in a browser or create a simple web page with a link that simulates the user sign-in attempt. If the server is configured properly, the first page for the selected authentication method will be displayed to the user.
 An example of the URL is:
@@ -249,3 +249,5 @@ https://<your.jans.server>/jans-auth/authorize.htm? \
 ```
 
 3. Inspect the tokens. Use [jwt.io](jwt.io) to inspect the contents of a JWT. 
+
+[Reference for testing](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/client/src/test/java/io/jans/as/client/ws/rs/AuthorizationCodeFlowHttpTest.java)
