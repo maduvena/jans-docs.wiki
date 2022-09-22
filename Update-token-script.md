@@ -1,5 +1,6 @@
 
 
+
 ## Overview  
 By overriding the interface methods in [`UpdateTokenType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/token/UpdateTokenType.java) inside a custom script you can
 
@@ -147,13 +148,17 @@ Pseudocode and example :
 ```
 ![Inspecting a modified ID token](https://github.com/JanssenProject/jans/blob/main/docs/assets/update-id-token.png)
 
+### 3.  modifyAccessToken():  
+#### a. Setting new scope in Access Token:
+An UpdateTokenType script is great for adding scopes or removing scopes to/from the Access token. By doing so you can tailor the level of granularity that suits the business.
 
-### 3. Setting new scope in Access Token
+[`context.overwriteAccessTokenScopes`](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/java/io/jans/as/server/service/external/context/ExternalUpdateTokenContext.java) is ready to use method of the `context` variable
+
 ```
     def modifyAccessToken(self, accessToken, context):
               context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("openid", "mynewscope"))
 ```
-### 4.  modifyAccessToken():  Perform business check before returning AT
+#### b.  Perform business check before returning AT
 
 Pseudo code and example - Issue Access token only if account balance is greater than 0
 ```
@@ -192,7 +197,8 @@ Pseudo code and example - Issue Access token only if account balance is greater 
         return 10 * 60 * 60 # 10 hours
 ```
 
-### 6. modifyRefreshToken() :  Used to modify claims in a Refresh Token
+### 6. modifyRefreshToken() :  
+Used to modify claims in a Refresh Token
 ```
     # Returns boolean, true - indicates that script applied changes. If false is returned token will not be created.
     # refreshToken is reference of io.jans.as.server.model.common.RefreshToken (note authorization grant can be taken as context.getGrant())
