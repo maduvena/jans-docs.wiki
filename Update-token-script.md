@@ -234,6 +234,15 @@ Used to modify claims in a Refresh Token
 |  |2. Introspection script cannot change scope of AT, neither can it modify AT object in persistence   | 2. UpdateToken can change scope of AT and modify AT object in persistence  |
 
 
-
-
 ## Testing
+
+To test, enter the complete URL for authorization in a browser or create a simple web page with a link that simulates the user sign-in attempt. If the server is configured properly, the first page for the selected authentication method will be displayed to the user.
+An example of the URL is:
+
+```
+https://<your.jans.server>/jans-auth/authorize.htm? \
+	response_type=code&redirect_uri=https://<your.jans.server>/admin \
+	&client_id=17b8b82e-b3ec-42a2-bd90-097028a37f3 \
+	&scope=openid+profile+email+user_name \
+	&state=faad2cdjfdddjfkdf&nonce=dajdffdfsdcfff
+```
