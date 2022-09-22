@@ -212,9 +212,9 @@ Used to modify claims in a Refresh Token
 
 |   | [`IntrospectionType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/introspection/IntrospectionType.java)| [`UpdateTokenType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/token/UpdateTokenType.java) |
 |---|---|---|
-|   |   |   |
-|   |   |   |
-|   |   |   |
+| `accessTokenAsJwt` configuration parameter of the jans-auth server |`accessTokenAsJwt`=`true`   |`accessTokenAsJwt` can be `true` or `false`   |
+|  Token type	 |  Used to modify claims of an Access token which is a JWT		 |Used to modify id_token, refresh token and access token   |
+|Special functionality   |Introspection script cannot change scope of AT, neither can it modify AT object in persistence   | UpdateToken can change scope of AT and modify AT object in persistence  |
 |   |   |   |
 |   |   |   |
 
