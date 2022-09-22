@@ -150,7 +150,7 @@ Pseudocode and example :
 
 ### 3.  modifyAccessToken():  
 #### a. Setting new scope in Access Token:
-An UpdateTokenType script is great for adding scopes or removing scopes to/from the Access token. By doing so you can tailor the level of granularity that suits the business.
+An UpdateTokenType script is great for adding scopes or removing scopes to/from the Access token. By doing so you can tailor build the granularity of access control according to business need.
 
 [`context.overwriteAccessTokenScopes`](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/java/io/jans/as/server/service/external/context/ExternalUpdateTokenContext.java) is ready to use method of the `context` variable
 
