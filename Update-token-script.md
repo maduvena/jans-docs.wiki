@@ -185,15 +185,15 @@ Pseudo code and example - Issue Access token only if account balance is greater 
     def modifyAccessToken(self, accessToken, context):
               
 	    # header claims
-		accessToken.getHeader().setClaim("header_name", "header_value")
+	    accessToken.getHeader().setClaim("header_name", "header_value")
 			
-		#custom claims
-		accessToken.getClaims().setClaim("claim_name", "claimValue")
+	    #custom claims
+	    accessToken.getClaims().setClaim("claim_name", "claimValue")
 			
-		#regular claims        
-		accessToken.getClaims().setClaim("sub", claimValue)
+	    #regular claims        
+	    accessToken.getClaims().setClaim("sub", claimValue)
 
-		return True
+	    return True
 	
 ```
 
