@@ -11,13 +11,16 @@ By overriding the interface methods in [`UpdateTokenType`](https://github.com/Ja
 
 ## Flow 
 ```mermaid
+
 sequenceDiagram
 title UpdateToken script
 autonumber 1
 RP->>Jans AS: Request token 
-Jans AS->>Jans AS: Is UpdateToken script is associated with client?
-Jans AS->>Jans AS: 1. Enable transformation of claims and values in id_token <br/> OR 2. set token expiry <br/> or 3. add / remove scopes. <br/> or 4. perform audit logs 
+Jans AS->>Jans AS: Is UpdateToken script is associated with client? <br/>(or is there a script that applies to all clients? )
+Jans AS->>Jans AS: do stuff 
+note  right of Jans AS: do stuff<br/>1. Enable transformation of claims and values in id_token <br/> OR 2. set token expiry <br/> or 3. add / remove scopes. <br/> or 4. perform audit logs 
 Jans AS->>RP: return token(s) (Access token, ID token or Refresh Token) reflecting step 3
+
 ```
 
 ## Adding the custom script to Jans server
