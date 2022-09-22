@@ -1,3 +1,4 @@
+
 ## Overview  
 By overriding the interface methods in [`UpdateTokenType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/token/UpdateTokenType.java) inside a custom script you can
 
@@ -35,7 +36,7 @@ Jans AS->>RP: return token(s) (Access token, ID token or Refresh Token) reflecti
  *  Configure any parameters that the script may use.
  *  `name` field should reflect the use case
  *  `script_type` should be `UPDATE_TOKEN`
- *  `script.py` can have contents similar to [Sample Script](https://github.com/JanssenProject/jans/blob/main/jans-linux-setup/jans_setup/openbanking/static/extension/update_token/UpdateToken.py) and is present in jans-cli's host machine.
+ *  `script.py` can have contents similar to [Sample Script](https://github.com/JanssenProject/jans/blob/main/docs/script-catalog/update_token/sample-script/sample_script.py)) and is present in jans-cli's host machine.
 
 ```
 
@@ -147,8 +148,7 @@ Pseudocode and example :
 
 ### 3. Setting new scope in Access Token
 ```
-    def modifyAccessToken(self, jsonWebResponse, context):
-              accessToken = ....
+    def modifyAccessToken(self, accessToken, context):
               context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("openid", "mynewscope"))
 ```
 ### 4.  modifyAccessToken():  Perform business check before returning AT
@@ -156,9 +156,9 @@ Pseudocode and example :
 Pseudo code and example - Issue Access token only if account balance is greater than 0
 ```
     # Returns boolean, true - indicates that script applied changes 
-    # jsonWebResponse - is JwtHeader, you can use any method to manipulate JWT
+    # accessToken - is JwtHeader, you can use any method to manipulate JWT
     # context is reference of io.jans.oxauth.service.external.context.ExternalUpdateTokenContext 
-    def modifyAccessToken(self, jsonWebResponse, context):
+    def modifyAccessToken(self, accessToken, context):
               
          #read from session 
 	sessionIdService = CdiUtil.bean(SessionIdService)
