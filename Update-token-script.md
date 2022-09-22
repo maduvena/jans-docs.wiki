@@ -1,3 +1,4 @@
+
 ## Overview  
 By overriding the interface methods in [`UpdateTokenType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/token/UpdateTokenType.java) inside a custom script you can
 
@@ -175,6 +176,25 @@ Pseudo code and example - Issue Access token only if account balance is greater 
            return True
         else:
            return False # in this case an AT will not be issued
+```
+#### c. Modify claims in an access token:
+```
+    # Returns boolean, true - indicates that script applied changes. If false is returned token will not be created.
+    # accessToken is reference of io.jans.as.server.model.common.AccessToken (note authorization grant can be taken as context.getGrant())
+    # context is reference of io.jans.oxauth.service.external.context.ExternalUpdateTokenContext 
+    def modifyAccessToken(self, accessToken, context):
+              
+	    # header claims
+		accessToken.getHeader().setClaim("header_name", "header_value")
+			
+		#custom claims
+		accessToken.getClaims().setClaim("claim_name", "claimValue")
+			
+		#regular claims        
+		accessToken.getClaims().setClaim("sub", claimValue)
+
+		return True
+	
 ```
 
 ### 5. Modify a specific token lifetime based on the context:
