@@ -86,8 +86,8 @@ Jans AS->>RP: return token(s) (Access token, ID token or Refresh Token) reflecti
 /opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/cs.json
 ```
 ## Associate an Update Token script to a client (RP) [optional step]
-!!! If the Update token script is not associated with a client, then it will be applicable to all clients registered in the Jans Server. Which implies that all tokens obtained using the Jans server will reflect modifications as per the script.
-To do so, execute the command below with appropriate values for:
+📝 Note: If the Update token script is not associated with a client, then it will be applicable to all clients registered in the Jans Server. Which implies that all tokens obtained using the Jans server will reflect modifications as per the script.
+<p>To Associate an Update Token script to a client (RP), execute the command below with appropriate values for:
 1. inum of the client 
 2. inum of the update_token script
 
