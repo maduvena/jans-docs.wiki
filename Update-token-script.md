@@ -236,9 +236,10 @@ Used to modify claims in a Refresh Token
 
 ## Testing
 
-To test, enter the complete URL for authorization in a browser or create a simple web page with a link that simulates the user sign-in attempt. If the server is configured properly, the first page for the selected authentication method will be displayed to the user.
-An example of the URL is:
+1. Configure the Redirect URL in the RP which will print the Access Token, id_token and Refresh token
 
+2. To test, enter the complete URL for authorization in a browser or create a simple web page with a link that simulates the user sign-in attempt. If the server is configured properly, the first page for the selected authentication method will be displayed to the user.
+An example of the URL is:
 ```
 https://<your.jans.server>/jans-auth/authorize.htm? \
 	response_type=code&redirect_uri=https://<your.jans.server>/admin \
@@ -246,3 +247,5 @@ https://<your.jans.server>/jans-auth/authorize.htm? \
 	&scope=openid+profile+email+user_name \
 	&state=faad2cdjfdddjfkdf&nonce=dajdffdfsdcfff
 ```
+
+3. Inspect the tokens. Use [jwt.io](jwt.io) to inspect the contents of a JWT. 
