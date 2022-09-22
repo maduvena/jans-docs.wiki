@@ -250,4 +250,4 @@ https://<your.jans.server>/jans-auth/authorize.htm? \
 
 3. Inspect the tokens. Use [jwt.io](jwt.io) to inspect the contents of a JWT. 
 
-[Reference for testing](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/client/src/test/java/io/jans/as/client/ws/rs/AuthorizationCodeFlowHttpTest.java)
+Use this: [Reference for testing](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/client/src/test/java/io/jans/as/client/ws/rs/AuthorizationCodeFlowHttpTest.java)
