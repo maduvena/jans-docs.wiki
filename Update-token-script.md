@@ -191,5 +191,12 @@ def getRefreshTokenLifetimeInSeconds(self, context):
 ```
 
 ### 6. modifyRefreshToken() :  Used to modify claims in a Refresh Token
+```
+    # Returns boolean, true - indicates that script applied changes. If false is returned token will not be created.
+    # refreshToken is reference of io.jans.as.server.model.common.RefreshToken (note authorization grant can be taken as context.getGrant())
+    # context is reference of io.jans.as.server.service.external.context.ExternalUpdateTokenContext (in https://github.com/JanssenProject/jans-auth-server project, )
+    def modifyRefreshToken(self, refreshToken, context):
+        return True
 
+```
 ## Testing
