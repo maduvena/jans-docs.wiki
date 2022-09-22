@@ -1,4 +1,5 @@
 
+
 ## Overview  
 By overriding the interface methods in [`UpdateTokenType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/token/UpdateTokenType.java) inside a custom script you can
 
@@ -82,15 +83,16 @@ Jans AS->>RP: return token(s) (Access token, ID token or Refresh Token) reflecti
   "internal": false
 }
 ```
-3. Add the custom script. Save the response, it will contain the inum of the newly added script.
+ - Add the custom script. Save the response, it will contain the inum of the newly added script.
 ```
 /opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/cs.json
 ```
 ## Associate an Update Token script to a client (RP) [optional step]
 📝 Note: If the Update token script is not associated with a client, then it will be applicable to all clients registered in the Jans Server. Which implies that all tokens obtained using the Jans server will reflect modifications as per the script.
-<p>To Associate an Update Token script to a client (RP), execute the command below with appropriate values for:
-1.  inum of the client 
-1.  inum of the update_token script
+<br/>
+To Associate an Update Token script to a client (RP), execute the command below with appropriate values for:
+ - inum of the client 
+ - inum of the update_token script
 
  ```
  /opt/jans/jans-cli/config-cli.py --operation-id patch-oauth-openid-clients-by-inum --url-suffix inum:inum_of_client
@@ -176,7 +178,7 @@ Pseudo code and example - Issue Access token only if account balance is greater 
 ### 5. Modify a specific token lifetime based on the context:
 1. Refresh token lifetime:
 ```
-def getRefreshTokenLifetimeInSeconds(self, context):
+    def getRefreshTokenLifetimeInSeconds(self, context):
         return 24 * 60 * 60 # one day
 ```
 2. ID token lifetime:
