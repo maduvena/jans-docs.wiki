@@ -131,7 +131,13 @@ Jans-auth server is configured using [Jans Config Api](https://github.com/Jansse
 	      ]'
        ```
 ### Client metadata
-```json
+
+Command:
+```
+/opt/jans/jans-cli/config-cli.py --schema /components/schemas/Client
+```
+Output:
+```
 {
   "dn": "string",
   "inum": "string",
