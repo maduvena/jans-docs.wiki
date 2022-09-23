@@ -291,7 +291,8 @@ Output:
   "description": "string"
 }
 ```
-
+### Dynamic registration custom attributes
+Jans-auth server configurations `dynamicRegistrationCustomAttributes`: Each parameter is added as an item under `dynamicRegistrationCustomAttributes`. Each item must contain the name of the LDAP attribute storing the corresponding property's value (which is usually different from the displayed name of the property). By default, it allows setting only the "jansAuthTrustedClient" attribute which corresponds to the "Pre-Authorization" property.
 
 ### CRUD Operations 
 
