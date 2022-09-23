@@ -1,5 +1,5 @@
 
-```
+```mermaid
 erDiagram
     jansConfiguration {
         string doc_id PK ""
