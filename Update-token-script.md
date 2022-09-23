@@ -1,5 +1,3 @@
-
-
 ## Overview  
 By overriding the interface methods in [`UpdateTokenType`](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/token/UpdateTokenType.java) inside a custom script you can
 
@@ -231,7 +229,7 @@ Used to modify claims in a Refresh Token
 |---|---|---|
 | Client configuration parameter  |Introspection script is invoked only when `accessTokenAsJwt`=`true`   | Update token script is invoked irrespective of whether `accessTokenAsJwt` is `true` or `false`   |
 | Core Purpose	 | Used to return access token meta information like current validity, approved scopes, and information about the context in which the token was issued when a Resource Server which queries the [Introspection endpoint](https://datatracker.ietf.org/doc/html/rfc7662)     | used to enable transformation of claims and values in id_token and Access token, set a specific token lifetime, change granularity of access control (up-scoping, down-scoping), audit logging for each token response, forbid the creation of AT based on a criteria. |
-| Functionality	 | 1. Should not be used to modify claims of an Access token 	 |1. Used to modify id_token, refresh token and access token   |
+| Functionality	 | 1. Can be used to modify claims of an Access token, however this it is recommended to use UpdateToken script instead.	 |1. Used to modify id_token, refresh token and access token   |
 |  |2. Introspection script cannot change scope of AT, neither can it modify AT object in persistence   | 2. UpdateToken can change scope of AT and modify AT object in persistence  |
 | Script Invocation sequence |2. **After** an Access token is generated   | 2. **Before** the creation of AT, id_token and refresh_token  |
 
