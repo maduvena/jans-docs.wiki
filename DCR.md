@@ -132,7 +132,7 @@ Jans-auth server is configured using [Jans Config Api](https://github.com/Jansse
        ```
 ### Client metadata
 
-Command:
+Command to obtain metadata schema:
 ```
 /opt/jans/jans-cli/config-cli.py --schema /components/schemas/Client
 ```
