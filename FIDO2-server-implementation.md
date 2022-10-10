@@ -14,3 +14,7 @@ WebAuthn API: enables clients to make requests to authenticators. The client req
 TODO features:
 1. manage a PIN (using Web Authn)
 2. Insert a device, report capabilities
+
+An assertion is signed using the key pair for a service, which was generated during registration. 
+
+An attestation is signed using the attestation private key and attestation certificate that were burned into all models of the same device
