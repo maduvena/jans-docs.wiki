@@ -4,8 +4,13 @@
 
 ### Advantages of using FIDO2 + WebAuthn 
 1. Good user experience (passwordless login)
-2. better security - usage of securitiy keys (as compared to other mechanisms - compromised password creds, phishing attacks when using SMS OTP etc)
+2. better security - usage of securitiy keys as strong, un-phishable credentials 
 
 ### Terminology:
 
 WebAuthn API: enables clients to make requests to authenticators. The client requests the authenticator to create a key, provide an assertion about a key, report capabilities and manage a PIN.
+
+
+TODO features:
+1. manage a PIN (using Web Authn)
+2. Insert a device, report capabilities
