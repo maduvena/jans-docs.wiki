@@ -24,6 +24,26 @@ An assertion is signed using the key pair for a service, which was generated dur
 
 An attestation is signed using the attestation private key and attestation certificate that were burned into all models of the same device
 
+## Features
+### Supported attestation types
+Basic
+Self
+Attestation CA (a.k.a Privacy CA)
+None
+Anonymization CA
+### Supported attestation formats
+Packed (FIDO2)
+Tpm (Windows10 devices)
+Android key attestation
+Android SafetyNet (Any Android devices running 7+)
+FIDO U2F (Legacy U2F authenticators)
+Apple Anonymous
+None
+### Metadata service integration
+FIDO MDSv3
+
+
+
 ```mermaid
 sequenceDiagram
 title Registering a FIDO2 authenticator
