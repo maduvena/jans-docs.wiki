@@ -137,6 +137,8 @@ Request
     ]
 }
 
+```
+
 Response
 
 ```
@@ -253,5 +255,5 @@ Response
     "baseDn": "inum=7681027b-6ae9-4481-8819-e9cd8bf57715,ou=clients,o=jans",
     "inum": "7681027b-6ae9-4481-8819-e9cd8bf57715"
 }
-```
+
 ```
