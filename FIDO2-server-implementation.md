@@ -23,3 +23,33 @@ TODO features:
 An assertion is signed using the key pair for a service, which was generated during registration. 
 
 An attestation is signed using the attestation private key and attestation certificate that were burned into all models of the same device
+
+```mermaid
+sequenceDiagram
+title Registering a FIDO2 authenticator
+
+participant User
+participant Browser
+participant WebAuthn API (Browser)
+
+
+participant Security key
+
+participant Jans AS
+
+
+
+
+
+User->Browser:Initiate sign-in
+Jans AS ->Browser: Prompt message \n**"Register security key"**
+User->Browser:User agrees
+
+
+autonumber 1
+WebAuthn API (Browser) <-Jans AS: send challenge
+WebAuthn API (Browser) ->Security key: username, challenge, web-app domain name
+Security key->WebAuthn API (Browser): sign (challenge, web-app domain name)
+WebAuthn API (Browser)->Jans AS:signed (challenge, web-app domain name)
+WebAuthn API (Browser)->server
+```
