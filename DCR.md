@@ -301,6 +301,7 @@ here are steps to create custom attribute
 2) Append newly created attribute in MAY section of jansClntCustomAttributes
 3) restarted opendj
 4) Append newly created attribute in auth-config, jansClntCustomAttributes
+5. value of `dynamicRegistrationCustomAttributes` (attrib of client) is jansClntCustomAttributes
 
 ### CRUD Operations 
 
