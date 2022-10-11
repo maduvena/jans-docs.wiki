@@ -294,6 +294,14 @@ Output:
 ### Dynamic registration custom attributes
 Jans-auth server configurations `dynamicRegistrationCustomAttributes`: Each parameter is added as an item under `dynamicRegistrationCustomAttributes`. Each item must contain the name of the LDAP attribute storing the corresponding property's value (which is usually different from the displayed name of the property). By default, it allows setting only the "jansAuthTrustedClient" attribute which corresponds to the "Pre-Authorization" property.
 
+Notes from Puja:
+here are steps to create custom attribute
+
+1) Create new custom attribute in /opt/opendj/config/schema/77-customAttributes.ldif
+2) Append newly created attribute in MAY section of jansClntCustomAttributes
+3) restarted opendj
+4) Append newly created attribute in auth-config, jansClntCustomAttributes
+
 ### CRUD Operations 
 
 ### Internationalization for Client metadata
