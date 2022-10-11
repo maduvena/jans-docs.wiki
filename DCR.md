@@ -303,6 +303,8 @@ here are steps to create custom attribute
 4) Append newly created attribute in auth-config, jansClntCustomAttributes
 5. value of `dynamicRegistrationCustomAttributes` (attrib of client) is jansClntCustomAttributes
 
+Ref - https://github.com/JanssenProject/jans/issues/2483
+
 ### CRUD Operations 
 
 ### Internationalization for Client metadata
