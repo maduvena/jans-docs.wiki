@@ -1,3 +1,12 @@
+## Janssen's FIDO server
+
+Janssen's FIDO server is a standalone server communicates with the RP using an API. The API consists of 2 main functions
+1. Registration
+2. Authentication
+
+
+FIDO2 as an open standard for authentication is based on public key cryptography. FIDO2 authenticators implement the Client-to-Authenticator Protocol (CTAP). Browsers implement the W3C WebAuthn sepcifications.
+
 ## WebAuthn
 
 **WebAuthn** - a gobal web standard for password-less authentication, can be used by any web application running in browsers (that support WebAuthn API) like Google Chrome, Mozilla Firefox, Microsoft Edge, Apple Safari, Opera, Microsoft edge. This authentication binds users to security keys or hardware devices like phones and laptops and uses of public key cryptography thus protecting users from phishing attacks. 
