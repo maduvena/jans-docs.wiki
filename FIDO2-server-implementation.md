@@ -72,33 +72,26 @@ An attestation is signed using the attestation private key and attestation certi
 FIDO MDSv3
 
 ```mermaid
+
 sequenceDiagram
-
-title Registering a Security Key
-
+title Registeration flow
 autonumber 1
+Browser(Web Authn API)->>RP :Register user name
+RP ->>Browser(Web Authn API): Challenge, RP info, username
+Browser(Web Authn API)->>Security Key: Prompt Authenticator, pass username + challenge + RP info
+Security Key->>User:Prompt for verification
+User->>Security Key:Performs action (Test for User Presence (TUP))
+Security Key->>Security Key:Create new key pair
+Security Key->>Browser(Web Authn API):Response = Sign challenge, credential id + Public key
+Browser(Web Authn API)->>RP:Forward response
 
-Browser->>RP (e.g. Casa):Register
-
-RP (e.g. Casa)->>Browser: Challenge, RP, user
-
-Browser->>Security  Key: Prompt Authenticator for creating credentials (key pair)
-
-Security  Key->>User:Prompt for verification
-
-User->>Security  Key:Performs action (Test for User Presence (TUP))
-
-Security  Key->>Browser:Credentials response
-
-Browser->>RP (e.g. Casa):Forward credentials response
-
-RP (e.g. Casa)->>RP (e.g. Casa):Parse and validate credentials response
-
-RP (e.g. Casa)->>Browser: Validated credentials
-
-RP (e.g. Casa)->>FIDO2  server: Signed credentials , user and Public key
-
-FIDO2  server->>  RP (e.g. Casa):registration success
+RP ->>Browser(Web Authn API): Validated response
+RP ->>FIDO2 server: Signed response , user and Public key
+FIDO2 Server->>FIDO2 Server: extract challenge and compare
+FIDO2 Server->>FIDO2 Server: attestation and verification of registered device with MDS<br/> or local metadata store
+FIDO2 Server->>FIDO2 Server:stores the public key
+FIDO2 Server->>FIDO2 Server:persists registration info for the user
+FIDO2 server->> RP :registration success
 
 ```
 
