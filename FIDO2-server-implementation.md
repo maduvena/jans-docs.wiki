@@ -1,4 +1,24 @@
-## Janssen's FIDO server
+
+## Janssen's FIDO2 server
+
+Janssen's FIDO2 server - a component inside the Janssen project that enables users of RPs to register their Security key and subsequently authenticate themselves using that security key. 
+1. The FIDO2 server uses REST endpoints to communicate with an RP via an https connection.
+2. The FIDO2 server implements the [FIDO Metadata Service (MDS3)]((https://fidoalliance.org/metadata/metadata-service-overview/)) defined by FIDO Alliance.
+3. The FIDO2 server stores user data into the same persistence store as the Jans-Auth server. (LDAP, MYSQL, Couchbase etc.)
+
+### Components of the FIDO2 ecosystem
+
+ 1. User
+ 2. WebAuthn API
+ 3. Protocol
+ 4. CTAP2 : Simple and lightweight hardware protocol. It has 2 operational commands:
+	 a. - authenticatorMakeCredential
+	 b. - authenticatorGetAssertion
+Two meta commands
+	a. -  authenticatorGetInfo
+	b. -  authenticatorCancel
+ 5.  6. 
+### Terminology
 
 Janssen's FIDO server is a standalone server communicates with the RP using an API. The API consists of 2 main functions
 1. Registration
@@ -51,7 +71,36 @@ An attestation is signed using the attestation private key and attestation certi
 ### Metadata service integration
 FIDO MDSv3
 
+```mermaid
+sequenceDiagram
 
+title Registering a Security Key
+
+autonumber 1
+
+Browser->RP (e.g. Casa):Register
+
+RP (e.g. Casa)->Browser: Challenge, RP, user
+
+Browser->Security  Key: Prompt Authenticator for creating credentials (key pair)
+
+Security  Key->User:Prompt for verification
+
+User->Security  Key:Performs action (Test for User Presence (TUP))
+
+Security  Key->Browser:Credentials response
+
+Browser->RP (e.g. Casa):Forward credentials response
+
+RP (e.g. Casa)->RP (e.g. Casa):Parse and validate credentials response
+
+RP (e.g. Casa)->Browser: Validated credentials
+
+RP (e.g. Casa)->FIDO2  server: Signed credentials , user and Public key
+
+FIDO2  server->  RP (e.g. Casa):registration success
+
+```
 
 ```mermaid
 sequenceDiagram
