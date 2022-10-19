@@ -78,27 +78,27 @@ title Registering a Security Key
 
 autonumber 1
 
-Browser->RP (e.g. Casa):Register
+Browser->>RP (e.g. Casa):Register
 
-RP (e.g. Casa)->Browser: Challenge, RP, user
+RP (e.g. Casa)->>Browser: Challenge, RP, user
 
-Browser->Security  Key: Prompt Authenticator for creating credentials (key pair)
+Browser->>Security  Key: Prompt Authenticator for creating credentials (key pair)
 
-Security  Key->User:Prompt for verification
+Security  Key->>User:Prompt for verification
 
-User->Security  Key:Performs action (Test for User Presence (TUP))
+User->>Security  Key:Performs action (Test for User Presence (TUP))
 
-Security  Key->Browser:Credentials response
+Security  Key->>Browser:Credentials response
 
-Browser->RP (e.g. Casa):Forward credentials response
+Browser->>RP (e.g. Casa):Forward credentials response
 
-RP (e.g. Casa)->RP (e.g. Casa):Parse and validate credentials response
+RP (e.g. Casa)->>RP (e.g. Casa):Parse and validate credentials response
 
-RP (e.g. Casa)->Browser: Validated credentials
+RP (e.g. Casa)->>Browser: Validated credentials
 
-RP (e.g. Casa)->FIDO2  server: Signed credentials , user and Public key
+RP (e.g. Casa)->>FIDO2  server: Signed credentials , user and Public key
 
-FIDO2  server->  RP (e.g. Casa):registration success
+FIDO2  server->>  RP (e.g. Casa):registration success
 
 ```
 
