@@ -73,6 +73,7 @@ FIDO MDSv3
 
 ```mermaid
 
+
 sequenceDiagram
 title Registeration flow
 autonumber 1
@@ -84,14 +85,13 @@ User->>Security Key:Performs action (Test for User Presence (TUP))
 Security Key->>Security Key:Create new key pair
 Security Key->>Browser(Web Authn API):Response = Sign challenge, credential id + Public key
 Browser(Web Authn API)->>RP:Forward response
-
 RP ->>Browser(Web Authn API): Validated response
-RP ->>FIDO2 server: Signed response , user and Public key
+RP ->>FIDO2 Server: Signed response , user and Public key
 FIDO2 Server->>FIDO2 Server: extract challenge and compare
 FIDO2 Server->>FIDO2 Server: attestation and verification of registered device with MDS<br/> or local metadata store
 FIDO2 Server->>FIDO2 Server:stores the public key
 FIDO2 Server->>FIDO2 Server:persists registration info for the user
-FIDO2 server->> RP :registration success
+FIDO2 Server->> RP :registration success
 
 ```
 
