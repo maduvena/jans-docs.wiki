@@ -16,7 +16,7 @@ Janssen's FIDO2 server - a component inside the Janssen project enables users of
     * WebAuthn offers a very good user experience, there is no need for any additional browser plugin to be installed.
 3. **Authenticator**: A device which holds the private key. It prompts the user to perform a certain gesture. It can be a roaming authenticator (USB, NFC, BT) or in-built platform authenticator like Touch ID on an Apple device.
 
-4. **Relying Party**: The RP must implement a Javascript Client. This makes an authentication request to the WebAuthn API. 
+4. **Relying Party**: The RP (`jans-auth` or `casa`) implements a Javascript Client which makes a registration and authentication request to the WebAuthn API. The Relying Party ID is the DNS domain where the FIDO2 device will be registered and used. 
 
  3. **CTAP2 **: Simple and lightweight hardware protocol. It has 2 operational commands:
 	 a. - authenticatorMakeCredential
