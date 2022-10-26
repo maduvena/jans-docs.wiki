@@ -11,9 +11,9 @@ Janssen's FIDO2 server - a component inside the Janssen project enables users of
  1. **User**: User of an application, the one who possesses the Authenticator and who's role is to pass the Test of User Presence (TUP) (touch device, look, speak etc.).
 
  2. **WebAuthn API**: 
-* A global web standard for password-less FIDO2 authentication, implemented by most browsers (Google Chrome, Mozilla Firefox, Microsoft Edge, Apple Safari, Opera, Microsoft edge).
-* It provides clients access to the underlying capabilities of the Authenticator.
-* WebAuthn offers a very good user experience, there is no need for any additional browser plugin to be installed.
+    * A global web standard for password-less FIDO2 authentication, implemented by most browsers (Google Chrome, Mozilla Firefox, Microsoft Edge, Apple Safari, Opera, Microsoft edge).
+    * It provides clients access to the underlying capabilities of the Authenticator.
+    * WebAuthn offers a very good user experience, there is no need for any additional browser plugin to be installed.
 3. **Authenticator**: A device which holds the private key. It prompts the user to perform a certain gesture. It can be a roaming authenticator (USB, NFC, BT) or in-built platform authenticator like Touch ID on an Apple device.
 
  3. **CTAP2 **: Simple and lightweight hardware protocol. It has 2 operational commands:
