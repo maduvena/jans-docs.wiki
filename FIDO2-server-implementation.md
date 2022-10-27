@@ -78,6 +78,8 @@ An attestation is signed using the attestation private key and attestation certi
 ### Metadata service integration
 FIDO MDSv3
 
+https://fidoalliance.org/certification/fido-certified-products/
+
 ```mermaid
 
 
