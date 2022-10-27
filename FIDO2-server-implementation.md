@@ -15,8 +15,8 @@ Janssen's FIDO2 server - a component inside the Janssen project enables users of
     * It provides clients access to the underlying capabilities of the Authenticator.
     * WebAuthn offers a very good user experience, there is no need for any additional browser plugin to be installed.
 
-3. **Authenticator**: A device which holds the private key. It prompts the user to perform a certain gesture. It can be a platform authenticator that is built into the client device or a roaming authenticator that is connected to the client device through USB, BLE, or NFC
-[List of FIDO certified Authenticators] (https://fidoalliance.org/certification/fido-certified-products/)
+3. **Authenticator**: A device which holds the private key. It prompts the user to perform a certain gesture. It can be a platform authenticator that is built into the client device or a roaming authenticator that is connected to the client device through USB, BLE, or NFC.
+[List of FIDO certified Authenticators](https://fidoalliance.org/certification/fido-certified-products/)
 
 4. **Relying Party**: The RP (`jans-auth` or `casa`) implements a Javascript Client which makes a registration and authentication request to the WebAuthn API. The Relying Party ID is the DNS domain where the FIDO2 device will be registered and used. 
 
