@@ -17,10 +17,10 @@ Janssen's FIDO2 server - a component inside the Janssen project enables users of
     * It provides clients access to the underlying capabilities of the Authenticator.
     * WebAuthn offers a very good user experience, there is no need for any additional browser plugin to be installed.
     * WebAuthn API: enables clients to make requests to authenticators with regards to :
-     - creation of a new key-pair
-     - provide an assertion about a key
-     - report capabilities (capability exists but not offered in Janssen's FIDO2 server)
-     - manage a PIN. (capability exists but not offered in Janssen's FIDO2 server)
+       - creation of a new key-pair
+       - provide an assertion about a key
+       - report capabilities (capability exists but not offered in Janssen's FIDO2 server)
+       - manage a PIN. (capability exists but not offered in Janssen's FIDO2 server)
 
 3. **Authenticator**: A device which holds the private key. It prompts the user to perform a certain gesture. It can be a platform authenticator that is built into the client device or a roaming authenticator that is connected to the client device through USB, BLE, or NFC.
 [List of FIDO certified Authenticators](https://fidoalliance.org/certification/fido-certified-products/)
