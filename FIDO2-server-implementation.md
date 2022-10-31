@@ -1,9 +1,11 @@
 
 ## Janssen's FIDO2 server
 
-Janssen's FIDO2 server - a component inside the Janssen project enables users of RPs to enroll and authenticate themselves using a U2F, FIDO2 or inbuilt platform authenticator. 
+FIDO2 as an open standard for authentication is based on public key cryptography. 
+
+Janssen's FIDO2 server - a component inside the Janssen project enables users of RPs to enroll and authenticate themselves using a U2F keys, FIDO2 keys or inbuilt platform authenticator. 
 1. The FIDO2 server uses REST endpoints to communicate with an RP via an https connection.
-2. The FIDO2 server implements the [FIDO Metadata Service (MDS3)]((https://fidoalliance.org/metadata/metadata-service-overview/)) defined by FIDO Alliance.
+2. The FIDO2 server implements the [FIDO Metadata Service (MDS3)](https://fidoalliance.org/metadata/metadata-service-overview/) defined by FIDO Alliance.
 3. The FIDO2 server stores user data into the same persistence store as the Jans-Auth server. (LDAP, MYSQL, Couchbase etc.)
 
 ### Components of the FIDO2 ecosystem
@@ -20,21 +22,51 @@ Janssen's FIDO2 server - a component inside the Janssen project enables users of
 
 4. **Relying Party**: The RP (`jans-auth` or `casa`) implements a Javascript Client which makes a registration and authentication request to the WebAuthn API. The Relying Party ID is the DNS domain where the FIDO2 device will be registered and used. 
 
- 3. **CTAP2 **: Simple and lightweight hardware protocol that enables Authenticators to talk with Supported browsers. 
+5. **CTAP2**: Simple and lightweight hardware protocol that enables Authenticators to talk with Supported browsers. 
 
- 5.  6. 
-### Terminology
+ TODO: Diagram here 
 
+### Configuring the FIDO2 server in Janssen
+
+#### 1. Config API 
+#### 2. Persistence
+#### 3. Logging
+
+### Endpoints by the FIDO2 Server
 Janssen's FIDO server is a standalone server communicates with the RP using an API. The API consists of 2 main functions
 1. Registration
 2. Authentication
 
+ An assertion is signed using the key pair for a service, which was generated during registration. 
+ 
+ An attestation is signed using the attestation private key and attestation certificate that were burned into all models of the same device
 
-FIDO2 as an open standard for authentication is based on public key cryptography. FIDO2 authenticators implement the Client-to-Authenticator Protocol (CTAP). Browsers implement the W3C WebAuthn sepcifications.
+ 
+ mention the .well-known/fido2-configuration 
+
+### Metadata Service: 
+#### 1. Local metadata service:
+#### 2. Metadata for authenticators approved by FIDO Alliance (MDS3)
+https://fidoalliance.org/certification/fido-certified-products/
+ 
+#### 3. Skip metadata validation 
+
+### Support for U2F devices
+
+### Apple anonymous Attestation
+
+ 
+ 
+
 
 ## WebAuthn
 
-**WebAuthn** - a gobal web standard for password-less authentication, can be used by any web application running in browsers (that support WebAuthn API) like Google Chrome, Mozilla Firefox, Microsoft Edge, Apple Safari, Opera, Microsoft edge. This authentication binds users to security keys or hardware devices like phones and laptops and uses of public key cryptography thus protecting users from phishing attacks. 
+**WebAuthn** - a gobal web standard for password-less authentication, can be used by any web application running in browsers (that support WebAuthn API) like Google Chrome, Mozilla Firefox, Microsoft Edge, Apple Safari, Opera, Microsoft edge. This authentication binds users to security keys or hardware devices like phones and laptops and uses of public key cryptography thus protecting users from phishing attacks. WebAuthn API: enables clients to make requests to authenticators with regards to :
+ - create a key
+ - provide an assertion about a key
+ - report capabilities (capability not used in Janssen's FIDO2 server)
+ - manage a PIN. (capability not used in Janssen's FIDO2 server)
+
 
 ## Based on Public key cryptography
 a. User device mints new key pair and the public key is given to the server.
@@ -45,27 +77,14 @@ b. The server asks the user's device to sign data to verify the user.
 2. better security - usage of securitiy keys as strong, un-phishable credentials (The key tells the server which URL the user is pointed to)
 
 
-### Terminology:
-
-WebAuthn API: enables clients to make requests to authenticators. The client requests the authenticator to create a key, provide an assertion about a key, report capabilities and manage a PIN.
-
-
-TODO features:
-1. manage a PIN (using Web Authn)
-2. Insert a device, report capabilities
-
-An assertion is signed using the key pair for a service, which was generated during registration. 
-
-An attestation is signed using the attestation private key and attestation certificate that were burned into all models of the same device
-
-## Features
-### Supported attestation types
+### Features of Janssen's FIDO2 server
+#### Supported attestation types
 * Basic
 * Self
 * Attestation CA (a.k.a Privacy CA)
 * None
 * Anonymization CA
-### Supported attestation formats
+#### Supported attestation formats
 * Packed (FIDO2)
 * Tpm (Windows10 devices)
 * Android key attestation
@@ -73,10 +92,9 @@ An attestation is signed using the attestation private key and attestation certi
 * FIDO U2F (Legacy U2F authenticators)
 * Apple Anonymous
 * None
-### Metadata service integration
-FIDO MDSv3
 
-https://fidoalliance.org/certification/fido-certified-products/
+
+
 
 ```mermaid
 
@@ -101,6 +119,8 @@ FIDO2 Server->>FIDO2 Server:persists registration info for the user
 FIDO2 Server->> RP :registration success
 
 ```
+
+
 
 ### References
 1. https://www.w3.org/TR/webauthn-2/
