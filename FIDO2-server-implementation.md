@@ -93,13 +93,13 @@ b. The server asks the user's device to sign data to verify the user.
 * None
 * Anonymization CA
 #### Supported attestation formats
-* Packed (FIDO2)
-* Tpm (Windows10 devices)
-* Android key attestation
-* Android SafetyNet (Any Android devices running 7+)
-* FIDO U2F (Legacy U2F authenticators)
-* Apple Anonymous
-* None
+* [Packed (FIDO2)](https://github.com/JanssenProject/jans/blob/main/jans-fido2/server/src/main/java/io/jans/fido2/service/processor/attestation/PackedAttestationProcessor.java): The most used attestation format
+* [Tpm](https://github.com/JanssenProject/jans/blob/main/jans-fido2/server/src/main/java/io/jans/fido2/service/processor/attestation/TPMProcessor.java) : Attestation for Windows10 devices
+* [Android key attestation](https://github.com/JanssenProject/jans/blob/main/jans-fido2/server/src/main/java/io/jans/fido2/service/processor/attestation/AndroidKeyAttestationProcessor.java) : Attestation for android devices.
+* [Android SafetyNet ](https://github.com/JanssenProject/jans/blob/main/jans-fido2/server/src/main/java/io/jans/fido2/service/processor/attestation/AndroidSafetyNetAttestationProcessor.java): Any Android devices running 7+
+* [FIDO U2F](https://github.com/JanssenProject/jans/blob/main/jans-fido2/server/src/main/java/io/jans/fido2/service/processor/attestation/U2FAttestationProcessor.java): Legacy U2F authenticators
+* [Apple Anonymous](https://github.com/JanssenProject/jans/blob/main/jans-fido2/server/src/main/java/io/jans/fido2/service/processor/attestation/AppleAttestationProcessor.java): Apple devices do attestations differently. 
+* [None](https://github.com/JanssenProject/jans/blob/main/jans-fido2/server/src/main/java/io/jans/fido2/service/processor/attestation/NoneAttestationProcessor.java)
 
 
 
@@ -127,6 +127,10 @@ FIDO2 Server->>FIDO2 Server:persists registration info for the user
 FIDO2 Server->> RP :registration success
 
 ```
+
+### Janssen's interception scripts for enrollment and authentication:
+1. 2 step login - username and password followed by use of authenticator/
+2. Passwordless login
 
 ### Good to have features in the future:
 1. Use webauthn to
