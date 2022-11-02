@@ -21,7 +21,7 @@ tags:
   |metricReporterKeepDataDays|15|The number of days to retain metric reported data in the system|
   |metricReporterEnabled| true |Boolean value specifying whether to enable Metric Reporter|
   | personCustomObjectClassList | ["jansCustomPerson", "jansPerson"  ] |LDAP custom object class list for dynamic person enrollment.|
-  |fido2Configuration|{"authenticatorCertsFolder":"/etc/jans/conf/fido2/authenticator_cert","mdsCertsFolder":"/etc/jans/conf/fido2/mds/cert","mdsTocsFolder":"/etc/jans/conf/fido2/mds/toc","serverMetadataFolder":"/etc/jans/conf/fido2/server_metadata","requestedCredentialTypes":["RS256","ES256"],"requestedParties":[{"name":"https://my-jans-server.jans.io","domains":["my-jans-server.jans.io"]}],"userAutoEnrollment":false,"unfinishedRequestExpiration":180,"authenticationHistoryExpiration":1296000} | FIDO2 Configuration |
+  |fido2Configuration|See JSON contents in the below example | FIDO2 Configuration |
 | authenticatorCertsFolder | /etc/jans/conf/fido2/authenticator_cert |Authenticators certificates fodler. |
 | mdsCertsFolder | /etc/jans/conf/fido2/mds/cert |MDS TOC root certificates folder. |
 | mdsTocsFolder | /etc/jans/conf/fido2/mds/toc |MDS TOC files folder. |
