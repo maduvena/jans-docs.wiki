@@ -222,9 +222,9 @@ Draw.io reference for image:
 
 Janssen's FIDO2 server -
 
-1.  a. Downloads, verifies and caches metadata BLOBs from the FIDO Metadata Service.
-1.  b. Re-downloads the metadata BLOB when it expires.
-1.  c. Provides trust root certificates for verifying attestation statements during credential registrations.
+1.  Downloads, verifies and caches metadata BLOBs from the FIDO Metadata Service.
+1.  Re-downloads the metadata BLOB when it expires.
+1.  Provides trust root certificates for verifying attestation statements during credential registrations.
 
 
 
