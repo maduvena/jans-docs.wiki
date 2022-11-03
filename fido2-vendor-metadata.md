@@ -222,13 +222,13 @@ Draw.io reference for image:
 
 Janssen's FIDO2 server -
 
- a. Downloads, verifies and caches metadata BLOBs from the FIDO Metadata Service.
- b. Re-downloads the metadata BLOB when it expires.
- c. Provides trust root certificates for verifying attestation statements during credential registrations.
+1.  a. Downloads, verifies and caches metadata BLOBs from the FIDO Metadata Service.
+1.  b. Re-downloads the metadata BLOB when it expires.
+1.  c. Provides trust root certificates for verifying attestation statements during credential registrations.
 
 
 
-3. Skip metadata validation
+### 3. Skip metadata validation
 Metadata validation is recommended but not mandatory as per FIDO2 specifications. As per the current implementation, there is no provision in the jans-fido2 server to turn this feature off. However, the intention is to implement it in the future.
 
 
