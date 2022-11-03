@@ -13,8 +13,7 @@ The metadata service is a centralized, trusted database of FIDO authenticators. 
 ### 1. Local metadata service:
 Janssen's FIDO server has a [configuration parameter](./config.md) called `serverMetadataFolder` which by default points to a directory location `/etc/jans/conf/fido2/server_metadata` where the administrator can (obtain from a vendor and ) place authenticator metadata in json format.
 
-Example:
-
+Example of authenticator metadata:
 ```
 {
 			"aaguid": "83c44309-aabb-4448-8470-8be444b573cb",
@@ -209,7 +208,7 @@ Example:
 ```
 
 
-2. Metadata service for authenticators approved by [FIDO Alliance (MDS3)](https://fidoalliance.org/metadata/)
+### 2. Metadata service for authenticators approved by [FIDO Alliance (MDS3)](https://fidoalliance.org/metadata/)
 
 Trusted metadata entries for authenticators can be found on - https://fidoalliance.org/certification/fido-certified-products/
 
