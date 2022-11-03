@@ -139,7 +139,7 @@ FIDO2 Server->> RP :registration success
 
 2. A similar TOC browser - parse and display - https://fidoalliance.org/certification/fido-certified-products/
 
-3.
+3. skip attestation
 
 ### References
 1. https://www.w3.org/TR/webauthn-2/
