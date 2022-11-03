@@ -210,7 +210,7 @@ Example of authenticator metadata:
 
 ### 2. Metadata service for authenticators approved by [FIDO Alliance (MDS3)](https://fidoalliance.org/metadata/)
 
-Trusted metadata entries for authenticators can be found on - https://fidoalliance.org/certification/fido-certified-products/
+Metadata entries for trusted authenticators registered with FIDO Alliance can be found on - https://fidoalliance.org/certification/fido-certified-products/
 
 ![Metadata](../../assets/fido2_metadata.png)
 
