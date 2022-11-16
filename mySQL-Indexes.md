@@ -31,10 +31,21 @@
 ### jansAttr      
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansAttr |          0 | PRIMARY                 |            1 | doc_id         | A         |          71 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansAttr |          0 | doc_id                  |            1 | doc_id         | A         |          71 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansAttr |          1 | jansAttr_description    |            1 | description    | A         |          70 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansAttr |          1 | jansAttr_displayName    |            1 | displayName    | A         |          71 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansAttr |          1 | jansAttr_jansAttrName   |            1 | jansAttrName   | A         |          71 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansAttr |          1 | jansAttr_jansAttrOrigin |            1 | jansAttrOrigin | A         |           3 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansAttr |          1 | jansAttr_inum           |            1 | inum           | A         |          71 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
              
 ### jansCache                  
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansCache |          0 | PRIMARY              |            1 | doc_id      | A         |           1 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansCache |          0 | doc_id               |            1 | doc_id      | A         |           1 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansCache |          1 | jansCache_CustomIdx1 |            1 | del         | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansCache |          1 | jansCache_CustomIdx1 |            2 | exp         | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
 
 ### jansCibaReq                
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
