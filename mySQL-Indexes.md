@@ -123,18 +123,18 @@
 | jansPerson |          1 | jansPerson_CustomIdx2  |            1 | NULL        | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | lower(`mail`)                                                                    |
 
 
-| jansPushApp                |
-| jansPushDevice             |
-| jansRp                     |
-| jansScope                  |
-| jansScr                    |
-| jansSectorIdentifier       |
-| jansSessId                 |
-| jansSsa                    |
-| jansStatEntry              |
-| jansToken                  |
-| jansU2fReq                 |
-| jansUmaPCT                 |
-| jansUmaRPT                 |
-| jansUmaResource            |
-| jansUmaResourcePermission  |
+### jansPushApp                
+### jansPushDevice             
+### jansRp                    
+### jansScope                  
+### jansScr                    
+### jansSectorIdentifier      
+### jansSessId                 
+### jansSsa                    
+### jansStatEntry              
+### jansToken                  
+### jansU2fReq                 
+### jansUmaPCT                 
+### jansUmaRPT                 
+### jansUmaResource            
+### jansUmaResourcePermission 
