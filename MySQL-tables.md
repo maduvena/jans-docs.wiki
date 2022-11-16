@@ -172,81 +172,133 @@
 | del         | smallint     | YES  | MUL | NULL    |       |
 | dat         | text         | YES  |     | NULL    |       |
 
-## jansCibaReq             
+### jansCibaReq             
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
    
-## jansClnt                   
+### jansClnt                   
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-## jansClntAuthz              
+### jansClntAuthz              
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-## jansCustomScr              
+### jansCustomScr              
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-## jansDeviceRegistration     
+### jansDeviceRegistration     
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-## jansDocument               
+### jansDocument               
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-## jansFido2AuthnEntry        
+### jansFido2AuthnEntry        
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-## jansFido2RegistrationEntry 
+### jansFido2RegistrationEntry 
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-## jansGrant                  
+### jansGrant                  
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-## jansGrp                    
+### jansGrp                    
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-## jansInumMap                
+### jansInumMap                
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-## jansMetric                 
+### jansMetric                 
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-## jansOrganization           
+### jansOrganization           
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-## jansPairwiseIdentifier     
+### jansPairwiseIdentifier     
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-## jansPar                    
+### jansPar                    
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
 
-| jansPassResetReq           |
-| jansPerson                 |
-| jansPushApp                |
-| jansPushDevice             |
-| jansRp                     |
-| jansScope                  |
-| jansScr                    |
-| jansSectorIdentifier       |
-| jansSessId                 |
-| jansSsa                    |
-| jansStatEntry              |
-| jansToken                  |
-| jansU2fReq                 |
-| jansUmaPCT                 |
-| jansUmaRPT                 |
-| jansUmaResource            |
-| jansUmaResourcePermission  |
+### jansPassResetReq           
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansPerson                 
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+
+### jansPushApp                
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+
+### jansPushDevice             
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansRp                     
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansScope                  
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansScr                    
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansSectorIdentifier       
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansSessId                 
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansSsa                    
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansStatEntry              
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansToken                  
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansU2fReq                 
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansUmaPCT                 
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansUmaRPT                 
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansUmaResource            
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+### jansUmaResourcePermission  
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
 
