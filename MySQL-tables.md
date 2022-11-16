@@ -506,7 +506,105 @@
 ### jansPerson                 
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
-
+| doc_id                               | varchar(64)  | NO   | PRI | NULL    |       |
+| objectClass                          | varchar(48)  | YES  |     | NULL    |       |
+| dn                                   | varchar(128) | YES  |     | NULL    |       |
+| jansAssociatedClnt                   | json         | YES  |     | NULL    |       |
+| c                                    | varchar(2)   | YES  |     | NULL    |       |
+| displayName                          | varchar(128) | YES  | MUL | NULL    |       |
+| givenName                            | varchar(128) | YES  | MUL | NULL    |       |
+| jansManagedOrganizations             | varchar(64)  | YES  |     | NULL    |       |
+| jansOptOuts                          | json         | YES  |     | NULL    |       |
+| jansStatus                           | varchar(16)  | YES  |     | NULL    |       |
+| inum                                 | varchar(64)  | YES  | MUL | NULL    |       |
+| mail                                 | varchar(96)  | YES  | MUL | NULL    |       |
+| memberOf                             | json         | YES  |     | NULL    |       |
+| o                                    | varchar(64)  | YES  |     | NULL    |       |
+| jansPersistentJWT                    | varchar(64)  | YES  |     | NULL    |       |
+| jansCreationTimestamp                | datetime(3)  | YES  |     | NULL    |       |
+| jansExtUid                           | json         | YES  |     | NULL    |       |
+| jansOTPCache                         | json         | YES  |     | NULL    |       |
+| jansLastLogonTime                    | datetime(3)  | YES  |     | NULL    |       |
+| jansActive                           | smallint     | YES  |     | NULL    |       |
+| jansAddres                           | json         | YES  |     | NULL    |       |
+| jansEmail                            | json         | YES  |     | NULL    |       |
+| jansEntitlements                     | json         | YES  |     | NULL    |       |
+| jansExtId                            | varchar(128) | YES  |     | NULL    |       |
+| jansImsValue                         | json         | YES  |     | NULL    |       |
+| jansMetaCreated                      | varchar(64)  | YES  |     | NULL    |       |
+| jansMetaLastMod                      | varchar(64)  | YES  |     | NULL    |       |
+| jansMetaLocation                     | tinytext     | YES  |     | NULL    |       |
+| jansMetaVer                          | varchar(64)  | YES  |     | NULL    |       |
+| jansNameFormatted                    | tinytext     | YES  |     | NULL    |       |
+| jansPhoneValue                       | json         | YES  |     | NULL    |       |
+| jansPhotos                           | json         | YES  |     | NULL    |       |
+| jansProfileURL                       | varchar(256) | YES  |     | NULL    |       |
+| jansRole                             | json         | YES  |     | NULL    |       |
+| jansTitle                            | varchar(64)  | YES  |     | NULL    |       |
+| jansUsrTyp                           | varchar(64)  | YES  |     | NULL    |       |
+| jansHonorificPrefix                  | varchar(64)  | YES  |     | NULL    |       |
+| jansHonorificSuffix                  | varchar(64)  | YES  |     | NULL    |       |
+| jans509Certificate                   | json         | YES  |     | NULL    |       |
+| jansPassExpDate                      | datetime(3)  | YES  |     | NULL    |       |
+| persistentId                         | varchar(64)  | YES  |     | NULL    |       |
+| middleName                           | varchar(64)  | YES  |     | NULL    |       |
+| nickname                             | varchar(64)  | YES  |     | NULL    |       |
+| jansPrefUsrName                      | varchar(64)  | YES  |     | NULL    |       |
+| profile                              | varchar(64)  | YES  |     | NULL    |       |
+| picture                              | tinytext     | YES  |     | NULL    |       |
+| website                              | varchar(64)  | YES  |     | NULL    |       |
+| emailVerified                        | smallint     | YES  |     | NULL    |       |
+| gender                               | varchar(32)  | YES  |     | NULL    |       |
+| birthdate                            | datetime(3)  | YES  |     | NULL    |       |
+| zoneinfo                             | varchar(64)  | YES  |     | NULL    |       |
+| locale                               | varchar(64)  | YES  |     | NULL    |       |
+| phoneNumberVerified                  | smallint     | YES  |     | NULL    |       |
+| address                              | tinytext     | YES  |     | NULL    |       |
+| updatedAt                            | datetime(3)  | YES  |     | NULL    |       |
+| preferredLanguage                    | varchar(64)  | YES  |     | NULL    |       |
+| role                                 | json         | YES  |     | NULL    |       |
+| secretAnswer                         | tinytext     | YES  |     | NULL    |       |
+| secretQuestion                       | tinytext     | YES  |     | NULL    |       |
+| seeAlso                              | varchar(64)  | YES  |     | NULL    |       |
+| sn                                   | varchar(128) | YES  | MUL | NULL    |       |
+| cn                                   | varchar(128) | YES  |     | NULL    |       |
+| transientId                          | varchar(64)  | YES  |     | NULL    |       |
+| uid                                  | varchar(64)  | YES  | MUL | NULL    |       |
+| userPassword                         | varchar(256) | YES  |     | NULL    |       |
+| st                                   | varchar(64)  | YES  |     | NULL    |       |
+| street                               | tinytext     | YES  |     | NULL    |       |
+| l                                    | varchar(64)  | YES  |     | NULL    |       |
+| jansCountInvalidLogin                | varchar(64)  | YES  |     | NULL    |       |
+| jansEnrollmentCode                   | varchar(64)  | YES  |     | NULL    |       |
+| jansIMAPData                         | varchar(64)  | YES  |     | NULL    |       |
+| jansPPID                             | json         | YES  |     | NULL    |       |
+| jansGuid                             | varchar(64)  | YES  |     | NULL    |       |
+| jansPreferredMethod                  | varchar(64)  | YES  |     | NULL    |       |
+| userCertificate                      | blob         | YES  |     | NULL    |       |
+| jansOTPDevices                       | varchar(512) | YES  |     | NULL    |       |
+| jansMobileDevices                    | varchar(512) | YES  |     | NULL    |       |
+| jansTrustedDevices                   | text         | YES  |     | NULL    |       |
+| jansStrongAuthPolicy                 | varchar(64)  | YES  |     | NULL    |       |
+| jansUnlinkedExternalUids             | varchar(64)  | YES  |     | NULL    |       |
+| jansBackchannelDeviceRegistrationTkn | varchar(64)  | YES  |     | NULL    |       |
+| jansBackchannelUsrCode               | varchar(64)  | YES  |     | NULL    |       |
+| telephoneNumber                      | varchar(20)  | YES  |     | NULL    |       |
+| mobile                               | json         | YES  |     | NULL    |       |
+| carLicense                           | varchar(64)  | YES  |     | NULL    |       |
+| facsimileTelephoneNumber             | varchar(20)  | YES  |     | NULL    |       |
+| departmentNumber                     | varchar(64)  | YES  |     | NULL    |       |
+| employeeType                         | varchar(64)  | YES  |     | NULL    |       |
+| manager                              | tinytext     | YES  |     | NULL    |       |
+| postOfficeBox                        | varchar(64)  | YES  |     | NULL    |       |
+| employeeNumber                       | varchar(64)  | YES  |     | NULL    |       |
+| preferredDeliveryMethod              | varchar(50)  | YES  |     | NULL    |       |
+| roomNumber                           | varchar(64)  | YES  |     | NULL    |       |
+| secretary                            | tinytext     | YES  |     | NULL    |       |
+| homePostalAddress                    | tinytext     | YES  |     | NULL    |       |
+| postalCode                           | varchar(16)  | YES  |     | NULL    |       |
+| description                          | varchar(768) | YES  |     | NULL    |       |
+| title                                | varchar(64)  | YES  |     | NULL    |       |
+| jansAdminUIRole                      | json         | YES  |     | NULL    |       |
 
 ### jansPushApp                
 | Field                 | Type         | Null | Key | Default | Extra |
