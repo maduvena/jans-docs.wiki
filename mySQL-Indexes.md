@@ -222,60 +222,129 @@
 ### jansPushApp
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansPushApp |          0 | PRIMARY  |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansPushApp |          0 | doc_id   |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
                 
 ### jansPushDevice 
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansPushDevice |          0 | PRIMARY  |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansPushDevice |          0 | doc_id   |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+
             
 ### jansRp        
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansRp |          0 | PRIMARY  |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansRp |          0 | doc_id   |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
                          
 ### jansScope     
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansScope |          0 | PRIMARY               |            1 | doc_id      | A         |          65 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansScope |          0 | doc_id                |            1 | doc_id      | A         |          65 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansScope |          1 | jansScope_description |            1 | description | A         |          65 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansScope |          1 | jansScope_displayName |            1 | displayName | A         |          65 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansScope |          1 | jansScope_jansId      |            1 | jansId      | A         |          65 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansScope |          1 | jansScope_CustomIdx1  |            1 | del         | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansScope |          1 | jansScope_CustomIdx1  |            2 | exp         | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
                           
 ### jansScr     
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansScr |          0 | PRIMARY  |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansScr |          0 | doc_id   |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
                             
 ### jansSectorIdentifier    
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansSectorIdentifier |          0 | PRIMARY  |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansSectorIdentifier |          0 | doc_id   |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
                
 ### jansSessId         
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansSessId |          0 | PRIMARY                 |            1 | doc_id       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansSessId |          0 | doc_id                  |            1 | doc_id       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansSessId |          1 | jansSessId_sid          |            1 | sid          | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansSessId |          1 | jansSessId_jansUsrDN    |            1 | jansUsrDN    | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansSessId |          1 | jansSessId_deviceSecret |            1 | deviceSecret | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansSessId |          1 | jansSessId_CustomIdx1   |            1 | del          | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansSessId |          1 | jansSessId_CustomIdx1   |            2 | exp          | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+
                      
 ### jansSsa         
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansSsa |          0 | PRIMARY  |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansSsa |          0 | doc_id   |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
                         
 ### jansStatEntry         
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansStatEntry |          0 | PRIMARY              |            1 | doc_id      | A         |           1 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansStatEntry |          0 | doc_id               |            1 | doc_id      | A         |           1 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansStatEntry |          1 | jansStatEntry_jansId |            1 | jansId      | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
                   
 ### jansToken         
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansToken |          0 | PRIMARY              |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL                                                                        |
+| jansToken |          0 | doc_id               |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL                                                                        |
+| jansToken |          1 | jansToken_CustomIdx1 |            1 | del         | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL                                                                        |
+| jansToken |          1 | jansToken_CustomIdx1 |            2 | exp         | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL                                                                        |
+| jansToken |          1 | clnId_json_1         |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v\') as char(128) array)              |
+| jansToken |          1 | clnId_json_2         |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v[0]\') as char(128) charset utf8mb4) |
+| jansToken |          1 | clnId_json_3         |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v[1]\') as char(128) charset utf8mb4) |
+| jansToken |          1 | clnId_json_4         |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v[2]\') as char(128) charset utf8mb4) |
                       
 ### jansU2fReq        
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansU2fReq |          0 | PRIMARY                 |            1 | doc_id       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansU2fReq |          0 | doc_id                  |            1 | doc_id       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansU2fReq |          1 | jansU2fReq_creationDate |            1 | creationDate | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansU2fReq |          1 | jansU2fReq_CustomIdx1   |            1 | del          | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansU2fReq |          1 | jansU2fReq_CustomIdx1   |            2 | exp          | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
                       
 ### jansUmaPCT         
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansUmaPCT |          0 | PRIMARY               |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL                                                                        |
+| jansUmaPCT |          0 | doc_id                |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL                                                                        |
+| jansUmaPCT |          1 | jansUmaPCT_tknCde     |            1 | tknCde      | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL                                                                        |
+| jansUmaPCT |          1 | jansUmaPCT_CustomIdx1 |            1 | del         | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL                                                                        |
+| jansUmaPCT |          1 | jansUmaPCT_CustomIdx1 |            2 | exp         | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL                                                                        |
+| jansUmaPCT |          1 | clnId_json_1          |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v\') as char(128) array)              |
+| jansUmaPCT |          1 | clnId_json_2          |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v[0]\') as char(128) charset utf8mb4) |
+| jansUmaPCT |          1 | clnId_json_3          |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v[1]\') as char(128) charset utf8mb4) |
+| jansUmaPCT |          1 | clnId_json_4          |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v[2]\') as char(128) charset utf8mb4) |
                      
 ### jansUmaRPT           
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansUmaRPT |          0 | PRIMARY      |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL                                                                        |
+| jansUmaRPT |          0 | doc_id       |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL                                                                        |
+| jansUmaRPT |          1 | clnId_json_1 |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v\') as char(128) array)              |
+| jansUmaRPT |          1 | clnId_json_2 |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v[0]\') as char(128) charset utf8mb4) |
+| jansUmaRPT |          1 | clnId_json_3 |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v[1]\') as char(128) charset utf8mb4) |
+| jansUmaRPT |          1 | clnId_json_4 |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v[2]\') as char(128) charset utf8mb4) |
                    
 ### jansUmaResource             
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansUmaResource |          0 | PRIMARY                      |            1 | doc_id       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansUmaResource |          0 | doc_id                       |            1 | doc_id       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansUmaResource |          1 | jansUmaResource_displayName  |            1 | displayName  | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansUmaResource |          1 | jansUmaResource_jansUmaScope |            1 | jansUmaScope | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansUmaResource |          1 | jansUmaResource_jansId       |            1 | jansId       | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansUmaResource |          1 | jansUmaResource_CustomIdx1   |            1 | del          | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansUmaResource |          1 | jansUmaResource_CustomIdx1   |            2 | exp          | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
             
 ### jansUmaResourcePermission  
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansUmaResourcePermission |          0 | PRIMARY                              |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansUmaResourcePermission |          0 | doc_id                               |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansUmaResourcePermission |          1 | jansUmaResourcePermission_jansTicket |            1 | jansTicket  | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
             
