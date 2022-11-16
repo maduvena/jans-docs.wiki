@@ -159,22 +159,79 @@
 | jansValidation        | tinytext     | YES  |     | NULL    |       |
 
             
-| jansCache                  |
-| jansCibaReq                |
-| jansClnt                   |
-| jansClntAuthz              |
-| jansCustomScr              |
-| jansDeviceRegistration     |
-| jansDocument               |
-| jansFido2AuthnEntry        |
-| jansFido2RegistrationEntry |
-| jansGrant                  |
-| jansGrp                    |
-| jansInumMap                |
-| jansMetric                 |
-| jansOrganization           |
-| jansPairwiseIdentifier     |
-| jansPar                    |
+### jansCache                  
+
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+| doc_id      | varchar(64)  | NO   | PRI | NULL    |       |
+| objectClass | varchar(48)  | YES  |     | NULL    |       |
+| dn          | varchar(128) | YES  |     | NULL    |       |
+| uuid        | varchar(64)  | YES  |     | NULL    |       |
+| iat         | datetime(3)  | YES  |     | NULL    |       |
+| exp         | datetime(3)  | YES  |     | NULL    |       |
+| del         | smallint     | YES  | MUL | NULL    |       |
+| dat         | text         | YES  |     | NULL    |       |
+
+## jansCibaReq             
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+   
+## jansClnt                   
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+## jansClntAuthz              
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+## jansCustomScr              
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+## jansDeviceRegistration     
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+## jansDocument               
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+## jansFido2AuthnEntry        
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+## jansFido2RegistrationEntry 
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+## jansGrant                  
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+## jansGrp                    
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+## jansInumMap                
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+## jansMetric                 
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+## jansOrganization           
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+## jansPairwiseIdentifier     
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
+## jansPar                    
+| Field                 | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+
 | jansPassResetReq           |
 | jansPerson                 |
 | jansPushApp                |
