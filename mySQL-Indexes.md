@@ -18,3 +18,55 @@
 | jansPerson |          1 | jansExtUid_json_4      |            1 | NULL        | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`jansExtUid`,_utf8mb4\'$.v[2]\') as char(128) charset utf8mb4) |
 | jansPerson |          1 | jansPerson_CustomIdx1  |            1 | NULL        | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | lower(`uid`)                                                                     |
 | jansPerson |          1 | jansPerson_CustomIdx2  |            1 | NULL        | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | lower(`mail`)                                                                    |
+
+
+### agmFlow                    
+
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| agmFlow |          0 | PRIMARY  |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| agmFlow |          0 | doc_id   |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+
+
+### agmFlowRun                 
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| agmFlowRun |          0 | PRIMARY  |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| agmFlowRun |          0 | doc_id   |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+
+| jansAdminConfDyn           |
+| jansAppConf                |
+| jansAttr                   |
+| jansCache                  |
+| jansCibaReq                |
+| jansClnt                   |
+| jansClntAuthz              |
+| jansCustomScr              |
+| jansDeviceRegistration     |
+| jansDocument               |
+| jansFido2AuthnEntry        |
+| jansFido2RegistrationEntry |
+| jansGrant                  |
+| jansGrp                    |
+| jansInumMap                |
+| jansMetric                 |
+| jansOrganization           |
+| jansPairwiseIdentifier     |
+| jansPar                    |
+| jansPassResetReq           |
+| jansPerson                 |
+| jansPushApp                |
+| jansPushDevice             |
+| jansRp                     |
+| jansScope                  |
+| jansScr                    |
+| jansSectorIdentifier       |
+| jansSessId                 |
+| jansSsa                    |
+| jansStatEntry              |
+| jansToken                  |
+| jansU2fReq                 |
+| jansUmaPCT                 |
+| jansUmaRPT                 |
+| jansUmaResource            |
+| jansUmaResourcePermission  |
