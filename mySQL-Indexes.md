@@ -1,12 +1,8 @@
 ### jansPerson
 
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
-
-
-| -| -| -|-|-|-|-|-|-|-|-|-|-|-|-|
-
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
 | jansPerson |          0 | PRIMARY                |            1 | doc_id      | A         |           1 |     NULL |   NULL |      | BTREE      |   |               | YES     | NULL|
-
 | jansPerson |          0 | doc_id                 |            1 | doc_id      | A         |           1 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL                                                                             |
 | jansPerson |          1 | jansPerson_displayName |            1 | displayName | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL                                                                             |
 | jansPerson |          1 | jansPerson_givenName   |            1 | givenName   | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL                                                                             |
