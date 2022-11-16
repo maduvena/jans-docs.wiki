@@ -50,14 +50,40 @@
 ### jansCibaReq                
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansCibaReq |          0 | PRIMARY                |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL                                                                        |
+| jansCibaReq |          0 | doc_id                 |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL                                                                        |
+| jansCibaReq |          1 | jansCibaReq_CustomIdx1 |            1 | jansStatus  | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL                                                                        |
+| jansCibaReq |          1 | jansCibaReq_CustomIdx1 |            2 | exp         | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL                                                                        |
+| jansCibaReq |          1 | clnId_json_1           |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v\') as char(128) array)              |
+| jansCibaReq |          1 | clnId_json_2           |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v[0]\') as char(128) charset utf8mb4) |
+| jansCibaReq |          1 | clnId_json_3           |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v[1]\') as char(128) charset utf8mb4) |
+| jansCibaReq |          1 | clnId_json_4           |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`clnId`,_utf8mb4\'$.v[2]\') as char(128) charset utf8mb4) |
 
 ### jansClnt 
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansClnt |          0 | PRIMARY                            |            1 | doc_id                    | A         |           3 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansClnt |          0 | doc_id                             |            1 | doc_id                    | A         |           3 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansClnt |          1 | jansClnt_displayName               |            1 | displayName               | A         |           3 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansClnt |          1 | jansClnt_description               |            1 | description               | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansClnt |          1 | jansClnt_inum                      |            1 | inum                      | A         |           3 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansClnt |          1 | jansClnt_jansClntSecretExpAt       |            1 | jansClntSecretExpAt       | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansClnt |          1 | jansClnt_jansRegistrationAccessTkn |            1 | jansRegistrationAccessTkn | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansClnt |          1 | jansClnt_CustomIdx1                |            1 | del                       | A         |           2 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansClnt |          1 | jansClnt_CustomIdx1                |            2 | exp                       | A         |           2 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
                   
 ### jansClntAuthz
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansClntAuthz |          0 | PRIMARY                  |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL                                                                             |
+| jansClntAuthz |          0 | doc_id                   |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL                                                                             |
+| jansClntAuthz |          1 | jansClntAuthz_jansUsrId  |            1 | jansUsrId   | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL                                                                             |
+| jansClntAuthz |          1 | jansClntAuthz_CustomIdx1 |            1 | del         | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL                                                                             |
+| jansClntAuthz |          1 | jansClntAuthz_CustomIdx1 |            2 | exp         | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL                                                                             |
+| jansClntAuthz |          1 | jansClntId_json_1        |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`jansClntId`,_utf8mb4\'$.v\') as char(128) array)              |
+| jansClntAuthz |          1 | jansClntId_json_2        |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`jansClntId`,_utf8mb4\'$.v[0]\') as char(128) charset utf8mb4) |
+| jansClntAuthz |          1 | jansClntId_json_3        |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`jansClntId`,_utf8mb4\'$.v[1]\') as char(128) charset utf8mb4) |
+| jansClntAuthz |          1 | jansClntId_json_4        |            1 | NULL        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | cast(json_extract(`jansClntId`,_utf8mb4\'$.v[2]\') as char(128) charset utf8mb4) |
               
 ### jansCustomScr              
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
