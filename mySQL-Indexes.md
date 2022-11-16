@@ -88,14 +88,30 @@
 ### jansCustomScr              
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansCustomScr |          0 | PRIMARY                  |            1 | doc_id      | A         |          26 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansCustomScr |          0 | doc_id                   |            1 | doc_id      | A         |          27 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansCustomScr |          1 | jansCustomScr_inum       |            1 | inum        | A         |          27 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansCustomScr |          1 | jansCustomScr_jansScrTyp |            1 | jansScrTyp  | A         |          19 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
 
 ### jansDeviceRegistration     
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansDeviceRegistration |          0 | PRIMARY                                    |            1 | doc_id              | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansDeviceRegistration |          0 | doc_id                                     |            1 | doc_id              | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansDeviceRegistration |          1 | jansDeviceRegistration_jansDeviceKeyHandle |            1 | jansDeviceKeyHandle | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansDeviceRegistration |          1 | jansDeviceRegistration_jansDeviceHashCode  |            1 | jansDeviceHashCode  | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansDeviceRegistration |          1 | jansDeviceRegistration_jansApp             |            1 | jansApp             | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansDeviceRegistration |          1 | jansDeviceRegistration_jansStatus          |            1 | jansStatus          | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansDeviceRegistration |          1 | jansDeviceRegistration_personInum          |            1 | personInum          | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansDeviceRegistration |          1 | jansDeviceRegistration_creationDate        |            1 | creationDate        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansDeviceRegistration |          1 | jansDeviceRegistration_CustomIdx1          |            1 | del                 | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansDeviceRegistration |          1 | jansDeviceRegistration_CustomIdx1          |            2 | exp                 | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
 
 ### jansDocument               
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansDocument |          0 | PRIMARY  |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansDocument |          0 | doc_id   |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
 
 ### jansFido2AuthnEntry        
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
