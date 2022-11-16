@@ -116,18 +116,37 @@
 ### jansFido2AuthnEntry        
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansFido2AuthnEntry |          0 | PRIMARY                          |            1 | doc_id       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansFido2AuthnEntry |          0 | doc_id                           |            1 | doc_id       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansFido2AuthnEntry |          1 | jansFido2AuthnEntry_creationDate |            1 | creationDate | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansFido2AuthnEntry |          1 | jansFido2AuthnEntry_personInum   |            1 | personInum   | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansFido2AuthnEntry |          1 | jansFido2AuthnEntry_jansStatus   |            1 | jansStatus   | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
 
 ### jansFido2RegistrationEntry 
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansFido2RegistrationEntry |          0 | PRIMARY                                 |            1 | doc_id       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansFido2RegistrationEntry |          0 | doc_id                                  |            1 | doc_id       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansFido2RegistrationEntry |          1 | jansFido2RegistrationEntry_creationDate |            1 | creationDate | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansFido2RegistrationEntry |          1 | jansFido2RegistrationEntry_personInum   |            1 | personInum   | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansFido2RegistrationEntry |          1 | jansFido2RegistrationEntry_jansStatus   |            1 | jansStatus   | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+
 
 ### jansGrant                  
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansGrant |          0 | PRIMARY  |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansGrant |          0 | doc_id   |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
 
 ### jansGrp   
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansGrp |          0 | PRIMARY             |            1 | doc_id      | A         |           1 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansGrp |          0 | doc_id              |            1 | doc_id      | A         |           1 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansGrp |          1 | jansGrp_description |            1 | description | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansGrp |          1 | jansGrp_displayName |            1 | displayName | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansGrp |          1 | jansGrp_inum        |            1 | inum        | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+
                  
 ### jansInumMap       
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
