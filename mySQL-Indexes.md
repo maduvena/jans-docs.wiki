@@ -159,10 +159,21 @@
 ### jansMetric        
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansMetric |          0 | PRIMARY                  |            1 | doc_id        | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansMetric |          0 | doc_id                   |            1 | doc_id        | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansMetric |          1 | jansMetric_jansStartDate |            1 | jansStartDate | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansMetric |          1 | jansMetric_jansEndDate   |            1 | jansEndDate   | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansMetric |          1 | jansMetric_jansAppTyp    |            1 | jansAppTyp    | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansMetric |          1 | jansMetric_jansMetricTyp |            1 | jansMetricTyp | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansMetric |          1 | jansMetric_CustomIdx1    |            1 | del           | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansMetric |          1 | jansMetric_CustomIdx1    |            2 | exp           | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
          
 ### jansOrganization   
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansOrganization |          0 | PRIMARY              |            1 | doc_id      | A         |           1 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansOrganization |          0 | doc_id               |            1 | doc_id      | A         |           1 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansOrganization |          1 | jansOrganization_uid |            1 | uid         | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
         
 ### jansPairwiseIdentifier    
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
