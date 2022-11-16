@@ -178,15 +178,24 @@
 ### jansPairwiseIdentifier    
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansPairwiseIdentifier |          0 | PRIMARY  |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansPairwiseIdentifier |          0 | doc_id   |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
  
 ### jansPar            
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansPar |          0 | PRIMARY            |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansPar |          0 | doc_id             |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansPar |          1 | jansPar_jansId     |            1 | jansId      | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansPar |          1 | jansPar_CustomIdx1 |            1 | del         | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansPar |          1 | jansPar_CustomIdx1 |            2 | exp         | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
         
 ### jansPassResetReq     
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|      
-
+| jansPassResetReq |          0 | PRIMARY                       |            1 | doc_id       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansPassResetReq |          0 | doc_id                        |            1 | doc_id       | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansPassResetReq |          1 | jansPassResetReq_creationDate |            1 | creationDate | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
 
 ### jansPerson
 
@@ -210,18 +219,63 @@
 | jansPerson |          1 | jansPerson_CustomIdx2  |            1 | NULL        | A         |           1 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | lower(`mail`)                                                                    |
 
 
-### jansPushApp                
-### jansPushDevice             
-### jansRp                    
-### jansScope                  
-### jansScr                    
-### jansSectorIdentifier      
-### jansSessId                 
-### jansSsa                    
-### jansStatEntry              
-### jansToken                  
-### jansU2fReq                 
-### jansUmaPCT                 
-### jansUmaRPT                 
-### jansUmaResource            
-### jansUmaResourcePermission 
+### jansPushApp
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+                
+### jansPushDevice 
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+            
+### jansRp        
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+                         
+### jansScope     
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+                          
+### jansScr     
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+                            
+### jansSectorIdentifier    
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+               
+### jansSessId         
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+                     
+### jansSsa         
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+                        
+### jansStatEntry         
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+                  
+### jansToken         
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+                      
+### jansU2fReq        
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+                      
+### jansUmaPCT         
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+                     
+### jansUmaRPT           
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+                   
+### jansUmaResource             
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+            
+### jansUmaResourcePermission  
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+            
