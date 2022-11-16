@@ -151,6 +151,10 @@
 ### jansInumMap       
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| jansInumMap |          0 | PRIMARY                |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansInumMap |          0 | doc_id                 |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| jansInumMap |          1 | jansInumMap_jansStatus |            1 | jansStatus  | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| jansInumMap |          1 | jansInumMap_inum       |            1 | inum        | A         |           0 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
          
 ### jansMetric        
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
