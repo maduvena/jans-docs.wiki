@@ -14,7 +14,7 @@
 | agmFlowRun |          0 | PRIMARY  |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
 | agmFlowRun |          0 | doc_id   |            1 | doc_id      | A         |           0 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
 
-## jansAdminConfDyn 
+### jansAdminConfDyn 
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
 | jansAdminConfDyn |          0 | PRIMARY  |            1 | doc_id      | A         |           1 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
@@ -22,30 +22,83 @@
           
 
 
-## jansAppConf                
+### jansAppConf                
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
 | jansAppConf |          0 | PRIMARY  |            1 | doc_id      | A         |           5 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
 | jansAppConf |          0 | doc_id   |            1 | doc_id      | A         |           5 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
 
-| jansAttr                   |
-| jansCache                  |
-| jansCibaReq                |
-| jansClnt                   |
-| jansClntAuthz              |
-| jansCustomScr              |
-| jansDeviceRegistration     |
-| jansDocument               |
-| jansFido2AuthnEntry        |
-| jansFido2RegistrationEntry |
-| jansGrant                  |
-| jansGrp                    |
-| jansInumMap                |
-| jansMetric                 |
-| jansOrganization           |
-| jansPairwiseIdentifier     |
-| jansPar                    |
-| jansPassResetReq           |
+### jansAttr      
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+             
+### jansCache                  
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+
+### jansCibaReq                
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+
+### jansClnt 
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+                  
+### jansClntAuthz
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+              
+### jansCustomScr              
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+
+### jansDeviceRegistration     
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+
+### jansDocument               
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+
+### jansFido2AuthnEntry        
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+
+### jansFido2RegistrationEntry 
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+
+### jansGrant                  
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+
+### jansGrp   
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+                 
+### jansInumMap       
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+         
+### jansMetric        
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+         
+### jansOrganization   
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+        
+### jansPairwiseIdentifier    
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+ 
+### jansPar            
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+        
+### jansPassResetReq     
+|Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
+|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|      
 
 
 ### jansPerson
