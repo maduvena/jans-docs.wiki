@@ -56,3 +56,16 @@
 | jansRevision      | int          | YES  |     | NULL    |       |
 | jansCustomMessage | varchar(128) | YES  |     | NULL    |       |
 
+### agmFlowRun
+
+
+| Field             | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+| doc_id            | varchar(64)  | NO   | PRI | NULL    |       |
+| objectClass       | varchar(48)  | YES  |     | NULL    |       |
+| dn                | varchar(128) | YES  |     | NULL    |       |
+| jansId            | varchar(128) | YES  |     | NULL    |       |
+| agFlowSt          | text         | YES  |     | NULL    |       |
+| agFlowEncCont     | mediumtext   | YES  |     | NULL    |       |
+| jansCustomMessage | varchar(128) | YES  |     | NULL    |       |
+| exp               | datetime(3)  | YES  |     | NULL    |       |
