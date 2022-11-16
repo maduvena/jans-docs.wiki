@@ -40,4 +40,19 @@
 | jansUmaResource            |
 | jansUmaResourcePermission  |
 
+### agmFlow
+
+| Field             | Type         | Null | Key | Default | Extra |
+| -| -| -| -| -| -|
+| doc_id            | varchar(64)  | NO   | PRI | NULL    |       |
+| objectClass       | varchar(48)  | YES  |     | NULL    |       |
+| dn                | varchar(128) | YES  |     | NULL    |       |
+| agFlowQname       | varchar(64)  | YES  |     | NULL    |       |
+| agFlowMeta        | text         | YES  |     | NULL    |       |
+| jansScr           | text         | YES  |     | NULL    |       |
+| jansEnabled       | smallint     | YES  |     | NULL    |       |
+| jansScrError      | text         | YES  |     | NULL    |       |
+| agFlowTrans       | text         | YES  |     | NULL    |       |
+| jansRevision      | int          | YES  |     | NULL    |       |
+| jansCustomMessage | varchar(128) | YES  |     | NULL    |       |
 
