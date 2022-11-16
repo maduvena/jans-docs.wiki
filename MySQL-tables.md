@@ -268,22 +268,94 @@
 ### jansClntAuthz              
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
+| doc_id      | varchar(100) | NO   | PRI | NULL    |       |
+| objectClass | varchar(48)  | YES  |     | NULL    |       |
+| dn          | varchar(128) | YES  |     | NULL    |       |
+| jansId      | varchar(128) | YES  |     | NULL    |       |
+| jansClntId  | json         | YES  |     | NULL    |       |
+| jansUsrId   | varchar(64)  | YES  | MUL | NULL    |       |
+| exp         | datetime(3)  | YES  |     | NULL    |       |
+| del         | smallint     | YES  | MUL | NULL    |       |
+| jansScope   | json         | YES  |     | NULL    |       |
 
 ### jansCustomScr              
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
+| doc_id             | varchar(64)  | NO   | PRI | NULL    |       |
+| objectClass        | varchar(48)  | YES  |     | NULL    |       |
+| dn                 | varchar(128) | YES  |     | NULL    |       |
+| inum               | varchar(64)  | YES  | MUL | NULL    |       |
+| displayName        | varchar(128) | YES  |     | NULL    |       |
+| description        | varchar(768) | YES  |     | NULL    |       |
+| jansScr            | text         | YES  |     | NULL    |       |
+| jansScrTyp         | varchar(64)  | YES  | MUL | NULL    |       |
+| jansProgLng        | varchar(64)  | YES  |     | NULL    |       |
+| jansModuleProperty | json         | YES  |     | NULL    |       |
+| jansConfProperty   | json         | YES  |     | NULL    |       |
+| jansLevel          | int          | YES  |     | NULL    |       |
+| jansRevision       | int          | YES  |     | NULL    |       |
+| jansEnabled        | smallint     | YES  |     | NULL    |       |
+| jansScrError       | text         | YES  |     | NULL    |       |
+| jansAlias          | json         | YES  |     | NULL    |       |
 
 ### jansDeviceRegistration     
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
+| doc_id                     | varchar(64)  | NO   | PRI | NULL    |       |
+| objectClass                | varchar(48)  | YES  |     | NULL    |       |
+| dn                         | varchar(128) | YES  |     | NULL    |       |
+| jansId                     | varchar(128) | YES  |     | NULL    |       |
+| displayName                | varchar(128) | YES  |     | NULL    |       |
+| description                | varchar(768) | YES  |     | NULL    |       |
+| jansDeviceKeyHandle        | varchar(128) | YES  | MUL | NULL    |       |
+| jansDeviceHashCode         | int          | YES  | MUL | NULL    |       |
+| jansApp                    | varchar(64)  | YES  | MUL | NULL    |       |
+| jansDeviceRegistrationConf | text         | YES  |     | NULL    |       |
+| jansDeviceNotificationConf | varchar(64)  | YES  |     | NULL    |       |
+| jansNickName               | varchar(64)  | YES  |     | NULL    |       |
+| jansDeviceData             | tinytext     | YES  |     | NULL    |       |
+| jansCounter                | int          | YES  |     | NULL    |       |
+| jansStatus                 | varchar(16)  | YES  | MUL | NULL    |       |
+| del                        | smallint     | YES  | MUL | NULL    |       |
+| exp                        | datetime(3)  | YES  |     | NULL    |       |
+| personInum                 | varchar(64)  | YES  | MUL | NULL    |       |
+| creationDate               | datetime(3)  | YES  | MUL | NULL    |       |
+| jansLastAccessTime         | datetime(3)  | YES  |     | NULL    |       |
+| jansMetaLastMod            | varchar(64)  | YES  |     | NULL    |       |
+| jansMetaLocation           | tinytext     | YES  |     | NULL    |       |
+| jansMetaVer                | varchar(64)  | YES  |     | NULL    |       |
 
 ### jansDocument               
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
+| doc_id             | varchar(64)  | NO   | PRI | NULL    |       |
+| objectClass        | varchar(48)  | YES  |     | NULL    |       |
+| dn                 | varchar(128) | YES  |     | NULL    |       |
+| inum               | varchar(64)  | YES  |     | NULL    |       |
+| ou                 | varchar(64)  | YES  |     | NULL    |       |
+| displayName        | varchar(128) | YES  |     | NULL    |       |
+| description        | varchar(768) | YES  |     | NULL    |       |
+| document           | varchar(64)  | YES  |     | NULL    |       |
+| creationDate       | datetime(3)  | YES  |     | NULL    |       |
+| jansModuleProperty | json         | YES  |     | NULL    |       |
+| jansLevel          | int          | YES  |     | NULL    |       |
+| jansRevision       | int          | YES  |     | NULL    |       |
+| jansEnabled        | smallint     | YES  |     | NULL    |       |
+| jansAlias          | json         | YES  |     | NULL    |       |
 
 ### jansFido2AuthnEntry        
 | Field                 | Type         | Null | Key | Default | Extra |
 | -| -| -| -| -| -|
+| doc_id            | varchar(64)  | NO   | PRI | NULL    |       |
+| objectClass       | varchar(48)  | YES  |     | NULL    |       |
+| dn                | varchar(128) | YES  |     | NULL    |       |
+| jansId            | varchar(128) | YES  |     | NULL    |       |
+| creationDate      | datetime(3)  | YES  | MUL | NULL    |       |
+| jansSessStateId   | varchar(64)  | YES  |     | NULL    |       |
+| jansCodeChallenge | varchar(64)  | YES  |     | NULL    |       |
+| personInum        | varchar(64)  | YES  | MUL | NULL    |       |
+| jansAuthData      | text         | YES  |     | NULL    |       |
+| jansStatus        | varchar(16)  | YES  | MUL | NULL    |       |
 
 ### jansFido2RegistrationEntry 
 | Field                 | Type         | Null | Key | Default | Extra |
