@@ -1,5 +1,7 @@
 ### jansPerson
 
+`show index from jansPerson;`
+
 |Table | Non_unique | Key_name| Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
 | jansPerson |          0 | PRIMARY                |            1 | doc_id      | A         |           1 |     NULL |   NULL |      | BTREE      |   |               | YES     | NULL|
