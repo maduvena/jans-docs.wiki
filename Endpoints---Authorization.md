@@ -1,0 +1,1 @@
+  "authorization_endpoint" : "https://maduvena-bold-jennet.gluu.info/jans-auth/restv1/authorize",
