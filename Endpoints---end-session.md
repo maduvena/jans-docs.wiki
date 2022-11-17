@@ -1,0 +1,1 @@
+"end_session_endpoint" : "https://maduvena-bold-jennet.gluu.info/jans-auth/restv1/end_session",
