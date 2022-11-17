@@ -1,0 +1,1 @@
+  "jwks_uri" : "https://maduvena-bold-jennet.gluu.info/jans-auth/restv1/jwks",
