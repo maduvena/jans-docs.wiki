@@ -36,3 +36,29 @@ autonumber 1
     Device App->>Third Party App:Invoke API with Access Token
     Third Party App->>Device App: return Response
 ```
+
+Request:
+```
+POST /restv1/device_authorization HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+Host: test.jans.org
+Authorization: Basic MTIzLTEyMy0xMjM6WkE1aWxpTFFDYUR4
+
+client_id=123-123-123&scope=openid+profile+address+email+phone
+```
+Response:
+```
+HTTP/1.1 200
+Content-Length: 307
+Content-Type: application/json
+Server: Jetty(9.4.19.v20190610)
+
+{
+    "user_code": "SJFP-DTPL",
+    "device_code": "aeb28bdc90d806ac58d4b0f832f06c3ac9c4bd03292f0c09",
+    "interval": 5,
+    "verification_uri_complete": "https://test.jans.io:8443/device-code?user_code=SJFP-DTPL",
+    "verification_uri": "https://test.jans.io:8443/device-code",
+    "expires_in": 1800
+}
+```
