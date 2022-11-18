@@ -55,7 +55,7 @@ Response:
 ```
 {
     "sub": "",
-    "iss": "https://maduvena-closing-gibbon.gluu.info",
+    "iss": "https://<my.jans.server>",
     "active": true,
     "token_type": "Bearer",
     "client_id": "3000.5829c1f8-7554-41ab-a7d6-3513a5e9c4ad",
