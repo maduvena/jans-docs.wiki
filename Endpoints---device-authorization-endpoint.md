@@ -36,5 +36,3 @@ autonumber 1
     Device App->>Third Party App:Invoke API with Access Token
     Third Party App->>Device App: return Response
 ```
-
-[admin](https://github.com/JanssenProject/jans/tree/main/docs/admin)/[auth-server](https://github.com/JanssenProject/jans/tree/main/docs/admin/auth-server)/[oauth-features](https://github.com/JanssenProject/jans/tree/main/docs/admin/auth-server/oauth-features)/device-grant.md
