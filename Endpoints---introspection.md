@@ -73,11 +73,13 @@ Response:
 
 
 ### Customizing the behavior of AS 
-1. As the access token has sufficient entropy, and a short lifetime, authentication should not be required.
-Configure the Janssen AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server) to reflect `introspectionSkipAuthorization=true` (default value false)
 
-2. Configure the Janssen AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server).
-In order to be run and Introspection script should be associated with an OpenID Client (used for obtaining the token). Another way of doing this is by setting the ` introspectionScriptBackwardCompatibility` global Auth Server JSON Configuration Property to true. In this case the Auth Server will run all scripts and will do so by ignoring client configuration.
+Configure the Janssen AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
+
+1. As the access token has sufficient entropy, and a short lifetime, authentication should not be required.
+Configure the Janssen AS to reflect `introspectionSkipAuthorization=true` (default value false)
+
+2. In order to be run and Introspection script should be associated with an OpenID Client (used for obtaining the token). Another way of doing this is by setting the ` introspectionScriptBackwardCompatibility` global Auth Server JSON Configuration Property to true. In this case the Auth Server will run all scripts and will do so by ignoring client configuration.
 
 ### Introspection interception script
 By using the power of a custom script, one can modify claims of an Access token as JWT. To do this:
