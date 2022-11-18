@@ -37,7 +37,7 @@ autonumber 1
     Third Party App->>Device App: return Response
 ```
 
-Request:
+**Request:**
 ```
 POST /restv1/device_authorization HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
@@ -46,7 +46,7 @@ Authorization: Basic MTIzLTEyMy0xMjM6WkE1aWxpTFFDYUR4
 
 client_id=123-123-123&scope=openid+profile+address+email+phone
 ```
-Response:
+**Response:**
 ```
 HTTP/1.1 200
 Content-Length: 307
