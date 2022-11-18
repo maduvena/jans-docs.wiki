@@ -1,11 +1,12 @@
 
-### Device Authorization  endpoint
+### Device Authorization endpoint
 The URI to invoke the Device Authorization Endpoint in Janssen Auth Server can be found by checking the introspection_endpoint claim of the OpenID Connect configuration response, typically deployed at `https://<my.jans.server>/.well-known/openid-configuration`
 
 `"device_authorization_endpoint" : "https://<my.jans.server>/jans-auth/restv1/device_authorization"`
 
-### Device 
-The Device Authorization Grant defined by [RFC 8628](https://tools.ietf.org/html/rfc8628) 
+### Invoking the endpoint in Device Authorization Flow
+The Device Authorization Grant defined by [RFC 8628](https://tools.ietf.org/html/rfc8628) contains a call to the Device Authorization endpoint in Step 2 of the diagram below. The details of the entire flow can be found in this [article](https://github.com/JanssenProject/jans/blob/main/docs/admin/auth-server/oauth-features/device-grant.md)
+
 ```mermaid
 sequenceDiagram
 autonumber 1
