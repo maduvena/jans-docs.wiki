@@ -24,7 +24,7 @@ Response:
 ```
 {
     "sub": "",
-    "iss": "https://maduvena-bold-jennet.gluu.info",
+    "iss": "https://<my.jans.server>",
     "active": true,
     "token_type": "Bearer",
     "client_id": "1800.df1bb233-10b8-40ed-bbb9-07da50892a35",
@@ -45,7 +45,7 @@ By using the power of a custom script, the introspection_endpoint be used to mod
 Example:
 ```
 curl -X 'POST' \
-  'https://maduvena-closing-gibbon.gluu.info/jans-auth/restv1/introspection' \
+  'https://<my.jans.server>/jans-auth/restv1/introspection' \
   -H 'accept: application/json' \
   -H 'Content-Type: application/x-www-form-urlencoded' \
   -d 'token=eyJra....3ZkB-Ajwg'  
@@ -77,7 +77,7 @@ Response:
 1. Configure the Client using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
   Update the following parameters for the client
   - `accessTokenAsJwt = true`
-  - Run Introspection Script Before AccessToken As Jwt Creation And Include Claims = true
+  - `runIntrospectionScriptBeforeAccessTokenAsJwtCreationAndIncludeClaims = true`
 
 2. Configure the Janssen AS using steps explained in the [link](#curl-commands-to-configure-jans-auth-server).
 In order to be run and Introspection script should be associated with an OpenID Client (used for obtaining the token). Another way of doing this is by setting the ` introspectionScriptBackwardCompatibility` global Auth Server JSON Configuration Property to true. In this case the Auth Server will run all scripts and will do so by ignoring client configuration.
