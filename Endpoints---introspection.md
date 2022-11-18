@@ -82,7 +82,7 @@ Configure the Janssen AS to reflect `introspectionSkipAuthorization=true` (defau
 2. In order to be run and Introspection script should be associated with an OpenID Client (used for obtaining the token). Another way of doing this is by setting the ` introspectionScriptBackwardCompatibility` global Auth Server JSON Configuration Property to true. In this case the Auth Server will run all scripts and will do so by ignoring client configuration.
 
 ### Introspection interception script
-By using the power of a custom script, one can modify claims of an Access token as JWT. To do this:
+By using the power [IntrospectionType](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/type/introspection/IntrospectionType.java) custom script, one can modify claims of an Access token as JWT. To do this:
 
 1. Configure the Client using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
   Update the following parameters for the client
