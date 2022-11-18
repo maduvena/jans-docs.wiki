@@ -87,7 +87,7 @@ By using the power of a custom script, one can modify claims of an Access token 
 1. Configure the Client using steps explained in the [link](#curl-commands-to-configure-jans-auth-server)
   Update the following parameters for the client
   - `accessTokenAsJwt = true`
-  - `runIntrospectionScriptBeforeAccessTokenAsJwtCreationAndIncludeClaims = true`
+  - `runIntrospectionScriptBeforeJwtCreation = true`
 
 2. Script
   [Introspection Script Guide](../../../script-catalog/introspection/README.md)
