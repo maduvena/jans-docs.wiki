@@ -47,6 +47,35 @@ Jans AS->>Jans AS: Enrollment entry stored in Database
 Jans AS->>Browser: Enrollment completed.
 
 ```
+##### Client data 
+An example of the contents of client data are as follows:
+```
+{
+  "typ": "navigator.id.finishEnrollment",
+  "challenge": "Bkpin2iUSEQrkuSC_wDlPwzLfVwRGxLbySpVm8jwkuk",
+  "origin": "https://my.jans.server"
+}
+``` 
+
+##### Device data  
+An example of the contents of client data are as follows:
+
+```
+{
+  "uuid": "BBA72798-9A1C-4866-819F-819C011ED129",
+  "type": "iPhone",
+  "platform": "ios",
+  "name": "ABC’s iPhone",
+  "os_name": "iOS",
+  "os_version": "15.4",
+  "custom_data": null,
+  "push_token": "8fc4bd31e2ddbc5c5d83e4955cfd36f663ab37b426d0a4ec5c685c3a6335dd2c"
+}
+```
+The push_token is used by the Notification server.
+
+##### Device data
+This data contains following information: counter, status, rp-application, userInum, keyHandle, Public Key, attestation certificates
 
 ### B. One step flow
 An alternative authentication workflow, password-less authentication, can be configured by adjusting the script property `authentication_mode`. 
@@ -132,21 +161,6 @@ If you use the default Super Gluu interception script, all subsequent authentica
 
 ## Enrollment data in LDAP
 ![image](https://user-images.githubusercontent.com/12072533/207616512-d4486a9d-f4cf-4d56-9256-d558e2ab567f.png)
-
-### Contents of `jansDeviceData`
-```
-{
-  "uuid": "BBA72798-9A1C-4866-819F-819C011ED129",
-  "type": "iPhone",
-  "platform": "ios",
-  "name": "ABC’s iPhone",
-  "os_name": "iOS",
-  "os_version": "15.4",
-  "custom_data": null,
-  "push_token": "8fc4bd31e2ddbc5c5d83e4955cfd36f663ab37b426d0a4ec5c685c3a6335dd2c"
-}
-```
-The push_token is used by the Notification server.
 
 ### B. 
 ## Credential Management
