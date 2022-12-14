@@ -47,7 +47,7 @@ Jans AS->>Jans AS: Enrollment entry stored in Database
 Jans AS->>Browser: Enrollment completed.
 
 ```
-##### Client data 
+##### A. Client data 
 An example of the contents of client data are as follows:
 ```
 {
@@ -57,7 +57,7 @@ An example of the contents of client data are as follows:
 }
 ``` 
 
-##### Device data  
+##### B. Device data  
 An example of the contents of client data are as follows:
 
 ```
@@ -74,7 +74,7 @@ An example of the contents of client data are as follows:
 ```
 The push_token is used by the Notification server.
 
-##### Device data
+##### C. Device data
 This data contains following information: counter, status, rp-application, userInum, keyHandle, Public Key, attestation certificates
 
 ### B. One step flow
