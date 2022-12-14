@@ -80,18 +80,18 @@ This data contains following information: counter, status, rp-application, userI
 
 #### Authentication:
 ```mermaid
+sequenceDiagram
 title Authentication flow
-
-End user->Browser:1. Login
-Browser->Gluu Server: 2. username and pwd
-Gluu Server->Gluu Server:3. Authenticate
-Gluu Server->Notification server:4. call push API, use push token from device entry
-Notification server->Mobile App:5. Sends push to mobile device
-Gluu Server->Browser: 6. Present option of authenticating with QR code
-End user->Mobile App:7. Approve / Reject Push
-
-Mobile App->Gluu Server:8. Complete (finish) authentication process, send push_token for storing in Device entry of Gluu server
-Gluu Server->Gluu Server:9. validate response, If successful, update device entry, 
+autonumber 1
+User->>Browser: Login
+Browser->>Jans AS:  username and pwd
+Jans AS->>Jans AS: Authenticate
+Jans AS->>Notification server:call push API, use push token from device entry
+Notification server->>Mobile App: Sends push to mobile device
+Jans AS->>Browser:  Present option of authenticating with QR code
+User->>Mobile App: Approve / Reject Push
+Mobile App->>Jans AS: Complete (finish) authentication process, send push_token for storing in Device entry of Gluu server
+Jans AS->Jans AS: validate response, If successful, update device entry, 
 ```
 
 ### B. One step flow
