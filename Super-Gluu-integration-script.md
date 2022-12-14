@@ -11,19 +11,25 @@ User and Developer Guides can be found on the [Super Gluu docs site](https://glu
 ## Prerequisites 
 - An Internet accessible (non-internal or localhost) Janssen Server with DNS pointing at the public Internet address of the server 
 
-- [Super Gluu interception script](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/super_gluu/SuperGluuExternalAuthenticator.py) (included in the default Gluu Server distribution)
+- [Super Gluu interception script](https://github.com/JanssenProject/jans/blob/main/docs/script-catalog/person_authentication/super-gluu-external-authenticator/SuperGluuExternalAuthenticator.py) (included in the default Janssen Server distribution)
 
 - An Android or iOS device with Super Gluu installed 
     - [Super Gluu for iOS](https://itunes.apple.com/us/app/super-gluu/id1093479646?mt=8)     
     - [Super Gluu for Android](https://play.google.com/store/apps/details?id=gluu.org.super.gluu)   
 
-- If the Gluu Server is using a self-signed certificate, `Trust All` **must** be enabled in Super Gluu (open the app, navigate to `Menu` > `Trust all (SSL)` and enable)
+- If the Jannsen Server is using a self-signed certificate, `Trust All` **must** be enabled in Super Gluu (open the app, navigate to `Menu` > `Trust all (SSL)` and enable)
 
 !!! Note
-    The Gluu Server and Super Gluu can work in the same network, without a DNS server hostname and with a self-signed certificate. There is only one limitation: both components should belong to the same network. Instead of assigning a hostname during Gluu Server installation, an IP address can be specified. In the Super Gluu mobile app, enable `Trust all (SSL)`.    
+    The Janssen Server and Super Gluu can work in the same network, without a DNS server hostname and with a self-signed certificate. There is only one limitation: both components should belong to the same network. Instead of assigning a hostname during Janssen Server installation, an IP address can be specified. In the Super Gluu mobile app, enable `Trust all (SSL)`.    
 
 ## Authentication Workflows
-The authentication workflow for Super Gluu is defined in the Super Gluu interception script linked above in the [prerequisites](#prerequisites). By default, users are put through a two-step, two-factor authentication process with username and password first, and then push notification via Super Gluu second. Alternative authentication worklows, for instance passwordless authentication, can be configured by adjusting the script as needed. 
+The authentication workflow for Super Gluu is defined in the [Super Gluu interception script](https://github.com/JanssenProject/jans/blob/main/docs/script-catalog/person_authentication/super-gluu-external-authenticator/SuperGluuExternalAuthenticator.py) (included in the default Janssen Server distribution). 
+### Default Two step flow:
+By default, users are put through a two-step, two-factor authentication process with username and password first, and then push notification via Super Gluu second. 
+
+### One step flow
+An alternative authentication workflow, password-less authentication, can be configured by adjusting the script property `authentication_mode`. 
+
 
 
 ## Properties
