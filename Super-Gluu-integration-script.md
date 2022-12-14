@@ -2,8 +2,10 @@
 ## Overview
 [Super Gluu](supergluu.md) is a push-notification two-factor authentication (2FA) mobile app built to work with the Janssen Server. 
 
-### FIDO Security
+### Janssen Server's FIDO U2F endpoint
 Super Gluu uses public-key encryption as specified in the [FIDO U2F authentication standard](https://fidoalliance.org/specifications/overview/). Upon device enrollment, Super Gluu registers its public key against the Janssen Server's FIDO U2F endpoint. When authentication happens, there is a challenge response to ensure that the device has the corresponding private key. 
+
+The URI to invoke registeration and authentication of Super Gluu credentials in the Janssen Auth Server can be found at `https://<my.jans.server>/.well-known/fido-configuration`
 
 ### User and Developer Guides
 User and Developer Guides can be found on the [Super Gluu docs site](https://gluu.org/docs/supergluu). 
