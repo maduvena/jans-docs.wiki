@@ -100,7 +100,7 @@ An alternative authentication workflow, password-less authentication, can be con
 
 
 
-### Properties
+### Custom script Properties
 The Super Gluu authentication script has the following properties: 
 
 |	Property	|	Description		|	Example	|
