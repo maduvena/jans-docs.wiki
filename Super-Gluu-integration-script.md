@@ -175,44 +175,18 @@ To offer end-users a portal where they can manage their own account security pre
 ### Manual Device Management
 ![image](https://user-images.githubusercontent.com/12072533/207616512-d4486a9d-f4cf-4d56-9256-d558e2ab567f.png)
 
-A user's Super Gluu device(s) can be removed by a Gluu administrator either via the oxTrust UI in `Users` > `Manage People`, or in LDAP under the user entry:  
+A user's Super Gluu device(s) can be removed by a Janssen administrator by directly locating the user entry in LDAP. For example, let's say user `abc` loses their device and wants to enroll a new device to use Super Gluu. 
     
 1. Find the `DN` of the user in LDAP 
     
-1. Find the `oxID DN` associated with the user
+1. Find the `jansId DN` associated with the user
     
-1. Remove the `oxID DN` 
+1. Remove the `jansId DN` 
 
-For example, let's say user `abc` loses their device and wants to enroll a new device to use Super Gluu. 
-
-The Gluu Server admin will do the following: 
-
-1. Get the DN of user `abc` which will be something like this:      
-`dn: inum=@!ABCD.1234.XXX.XXX.YYYY.8770,ou=people,o=@!DEFG.5678.XXX.XXX.ZZZ,o=gluu”`     
+Now the old device is gone and the user can enroll a new device 
  
-1. Now find the `oxID` DN which is associated with this user’s DN. It might be something like:      
-
-    ```
-    dn: oxId=1487683146561,ou=fido,inum=@!ABCD.1234.XXX.XXX.YYYY.8770,ou=people,o=@!DEFG.5678.XXX.XXX.ZZZ,o=gluu
-    objectClass: oxDeviceRegistration
-    objectClass: top
-    oxDeviceData: {"uuid":"b82abc-a1b2-3abc-bcccc-2222222222222","type":"normal","platform":"android","name":"zico","os_name":"kitkat","os_version":"4.4.4","push_token":"dddddddddd:aaaaaa_58_cccccc_4t_bbbbbbbbbbbbb_aaaaaaaaaaaaaa_ggggggggg"}
-    oxDeviceKeyHandle: fyyyyyyyyyyyyy_jaaaaaaaaaaaa_mKJw
-    oxStatus: active
-    oxApplication: https://test.gluu.org/identity/authentication/authcode
-    oxCounter: 2
-    creationDate: 20170221131906.559Z
-    oxId: 11111111111111111
-    oxDeviceRegistrationConf: {"publicKey":"BIGbwF…………….","attestationCert":"MIICJjCCAcygAwIBAgKBgQDzLA-......L5ztE"}
-    oxLastAccessTime: 20170
-    ```       
-
-1. Delete the oxID DN 
-
-Now the old device is gone and the user can enroll a new device following the above instructions for [registering a new device](#first-time-device-enrollment). 
- 
-### Using SCIM
-See the [SCIM documentation](../user-management/scim2.md#fido-devices) for a discussion on how to manage FIDO devices, including Super Gluu, using the SCIM protocol. 
+### Device management using SCIM
+See the [SCIM documentation](...) for a discussion on how to manage FIDO devices, including Super Gluu, using the SCIM protocol. 
 
 
 
