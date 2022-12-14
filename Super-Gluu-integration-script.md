@@ -1,5 +1,4 @@
-# Super Gluu
-## Overview
+
 [Super Gluu](supergluu.md) is a push-notification two-factor authentication (2FA) mobile app built to work with the Janssen Server. 
 
 ### Janssen Server's FIDO U2F endpoint
@@ -10,7 +9,7 @@ The URI to invoke registeration and authentication of Super Gluu credentials in 
 ### User and Developer Guides
 User and Developer Guides can be found on the [Super Gluu docs site](https://gluu.org/docs/supergluu). 
 
-## Prerequisites 
+### Prerequisites 
 - An Internet accessible (non-internal or localhost) Janssen Server with DNS pointing at the public Internet address of the server 
 
 - [Super Gluu interception script](https://github.com/JanssenProject/jans/blob/main/docs/script-catalog/person_authentication/super-gluu-external-authenticator/SuperGluuExternalAuthenticator.py) (included in the default Janssen Server distribution)
@@ -24,7 +23,7 @@ User and Developer Guides can be found on the [Super Gluu docs site](https://glu
 !!! Note
     The Janssen Server and Super Gluu can work in the same network, without a DNS server hostname and with a self-signed certificate. There is only one limitation: both components should belong to the same network. Instead of assigning a hostname during Janssen Server installation, an IP address can be specified. In the Super Gluu mobile app, enable `Trust all (SSL)`.    
 
-## Authentication Workflows
+### Authentication Workflows
 The authentication workflow for Super Gluu is defined in the [Super Gluu interception script](https://github.com/JanssenProject/jans/blob/main/docs/script-catalog/person_authentication/super-gluu-external-authenticator/SuperGluuExternalAuthenticator.py) (included in the default Janssen Server distribution). 
 ### A. Default Two step flow:
 #### Enrollment:
@@ -101,7 +100,7 @@ An alternative authentication workflow, password-less authentication, can be con
 
 
 
-## Properties
+### Properties
 The Super Gluu authentication script has the following properties: 
 
 |	Property	|	Description		|	Example	|
@@ -116,7 +115,7 @@ The Super Gluu authentication script has the following properties:
 |supergluu_ios_download_url| iOS app download link, used in the login page | https://itunes.apple.com/us/app/super-gluu/id1093479646|
 
 
-## Notes for administrator:
+### Notes for administrator:
 ### A. Configure `/etc/certs/super_gluu_creds.json`:
 for each Android and apple app: 
 * a. GCM API key **OR**
@@ -155,7 +154,7 @@ Steps:
 /opt/jans/jans-cli/config-cli.py --operation-id put-acrs --data /tmp/sg-auth-default.json
 ```
 
-## Test the feature 
+### Test the feature 
 To test, enter the complete URL for authorization in a browser or create a simple webpage with a link that simulates the user sign-in attempt. If the server is configured properly, the first page for the selected authentication method will be displayed to the user.
 
 An example of a complete URL looks like this -
@@ -163,7 +162,7 @@ An example of a complete URL looks like this -
 https://<your.jans.server>/jans-auth/authorize.htm?response_type=code&redirect_uri=https://<your.jans.server>/admin&client_id=<replace_with_inum_client_id>&scope=openid+profile+email+user_name&state=faad2cdjfdddjfkdf&nonce=dajdffdfsdcfff
 ```
 
-## Super Gluu Login Pages
+### Customizations to Super Gluu Login Pages
 
 The Gluu Server includes a [default public-facing pages for Super Gluu ](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/auth/super-gluu/login.xhtml) for enrollment and authentication.
 
