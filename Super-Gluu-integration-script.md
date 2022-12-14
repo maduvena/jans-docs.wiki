@@ -30,7 +30,7 @@ The authentication workflow for Super Gluu is defined in the [Super Gluu interce
 By default, users are put through a two-step, two-factor authentication process with username and password first, and then push notification via Super Gluu second. 
 ```mermaid
 sequenceDiagram
-title SuperGluu Flow Enrollment and configuration notes
+title SuperGluu Flow Enrollment "Two step"
 
 autonumber 1
 participant User
@@ -82,7 +82,7 @@ This data contains following information: counter, status, rp-application, userI
 #### Authentication:
 ```mermaid
 sequenceDiagram
-title Authentication flow
+title Super Gluu Authentication flow "Two step"
 autonumber 1
 User->>Browser: Login
 Browser->>Jans AS:  username and pwd
