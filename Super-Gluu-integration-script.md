@@ -157,13 +157,13 @@ The Super Gluu authentication script has the following properties:
 
 
 ### Notes for administrator:
-### A. Configure `/etc/certs/super_gluu_creds.json`:
+#### A. Configure `/etc/certs/super_gluu_creds.json`:
 for each Android and apple app: 
 * a. GCM API key **OR**
 * b. SNS platform_arn **OR**
 * c. Access key / Secret key of oxNotify server (which hides the creds of GCM or SNS)
 
-### B. Notification server: 
+#### B. Notification server: 
 Configure `accessKeyId` and `secretAccessKey` which allows access to SNS services / GCM services -  `/etc/gluu/conf/oxnotify-access.json`
 
 
