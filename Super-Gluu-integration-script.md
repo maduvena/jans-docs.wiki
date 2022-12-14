@@ -43,7 +43,7 @@ Jans AS->>Browser: validate, present enrollment (QR code) of SG
 User->>Mobile App:  Scans the QR code
 Mobile App->> Mobile App: Enrollment saved on app \n (username, appId, keyHandle, date)
 Mobile App->>Jans AS :  Enrollment completed, <br/>enrollment data (registrationData, clientData, deviceData ) sent to Jans AS
-Jans AS->>Jans AS: Store push_token, username, appId, keyHandle, date in device entry in LDAP 
+Jans AS->>Jans AS: Enrollment entry stored in Database
 Jans AS->>Browser: Enrollment completed.
 
 ```
