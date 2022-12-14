@@ -165,33 +165,16 @@ https://<your.jans.server>/jans-auth/authorize.htm?response_type=code&redirect_u
 
 ## Super Gluu Login Pages
 
-The Gluu Server includes two default public-facing pages for Super Gluu:
+The Gluu Server includes a [default public-facing pages for Super Gluu ](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/auth/super-gluu/login.xhtml) for enrollment and authentication.
 
-1. An **enrollment** page that is displayed the first time a user is prompted for Super Gluu authentication
-![super-gluu-enrollment](../img/user-authn/super-gluu-enrollment.png)                  
-
-1. A **login** page that is displayed for all subsequent Super Gluu authentications 
-![super-gluu-push-login](../img/user-authn/super-gluu-push-login.png)
-
-The designs are being rendered from the [Super Gluu xhtml page](https://github.com/GluuFederation/oxAuth/blob/master/Server/src/main/webapp/auth/super-gluu/login.xhtml). To customize the look and feel of the pages, follow the [customization guide](../operation/custom-design.md). 
+To customize the look and feel of the pages, follow the [customization guide](https://github.com/JanssenProject/jans/blob/main/docs/admin/developer/customization/customize-web-pages.md). 
  
-## First-time Device Enrollment
-
-Super Gluu device enrollment happens during the first authentication attempt. The initial enrollment page displays a QR code that needs to be scanned with the Super Gluu app. 
-
-## Subsequent Logins
-If you use the default Super Gluu interception script, all subsequent authentications will trigger a push notification to the enrolled device, which can be approved or denied as needed. 
-
-## Enrollment data in LDAP
-![image](https://user-images.githubusercontent.com/12072533/207616512-d4486a9d-f4cf-4d56-9256-d558e2ab567f.png)
-
-### B. 
-## Credential Management
-
 ### Self-service 
 To offer end-users a portal where they can manage their own account security preferences, including two-factor authentication credentials like Super Gluu, check out our new app, [Gluu Casa](https://casa.gluu.org). 
 
 ### Manual Device Management
+![image](https://user-images.githubusercontent.com/12072533/207616512-d4486a9d-f4cf-4d56-9256-d558e2ab567f.png)
+
 A user's Super Gluu device(s) can be removed by a Gluu administrator either via the oxTrust UI in `Users` > `Manage People`, or in LDAP under the user entry:  
     
 1. Find the `DN` of the user in LDAP 
