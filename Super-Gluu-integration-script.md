@@ -41,8 +41,8 @@ User->> Browser: Log in step1 (userid , pwd)
 Browser ->>Jans AS: send userid ,pwd
 Jans AS->>Browser: validate, present enrollment (QR code) of SG
 User->>Mobile App:  Scans the QR code
-Mobile App->> Mobile App: Enrollment saved on app(username, appId, keyHandle, date)
-Mobile App->>Jans AS :  Enrollment saved, pass push_token
+Mobile App->> Mobile App: Enrollment saved on app \n (username, appId, keyHandle, date)
+Mobile App->>Jans AS :  Enrollment completed, <br/>enrollment data (registrationData, clientData, deviceData ) sent to Jans AS
 Jans AS->>Jans AS: Store push_token, username, appId, keyHandle, date in device entry in LDAP 
 Jans AS->>Browser: Enrollment completed.
 
@@ -130,6 +130,25 @@ Super Gluu device enrollment happens during the first authentication attempt. Th
 ## Subsequent Logins
 If you use the default Super Gluu interception script, all subsequent authentications will trigger a push notification to the enrolled device, which can be approved or denied as needed. 
 
+## Enrollment data in LDAP
+![image](https://user-images.githubusercontent.com/12072533/207616512-d4486a9d-f4cf-4d56-9256-d558e2ab567f.png)
+
+### Contents of `jansDeviceData`
+```
+{
+  "uuid": "BBA72798-9A1C-4866-819F-819C011ED129",
+  "type": "iPhone",
+  "platform": "ios",
+  "name": "ABC’s iPhone",
+  "os_name": "iOS",
+  "os_version": "15.4",
+  "custom_data": null,
+  "push_token": "8fc4bd31e2ddbc5c5d83e4955cfd36f663ab37b426d0a4ec5c685c3a6335dd2c"
+}
+```
+The push_token is used by the Notification server.
+
+### B. 
 ## Credential Management
 
 ### Self-service 
