@@ -28,26 +28,24 @@ The authentication workflow for Super Gluu is defined in the [Super Gluu interce
 By default, users are put through a two-step, two-factor authentication process with username and password first, and then push notification via Super Gluu second. 
 ```mermaid
 title SuperGluu Flow Enrollment and configuration notes
-
 participant End user
 participant Mobile App
 participant Browser
 participant Notification server
 participant Jans AS
+autonumber 1
 
-note over Jans AS :1. configure on /etc/certs/super_gluu_creds.json:\n(for each Android and apple app)\n1. GCM API key\n\nOR\n\n2. SNS platform_arn\n\nOR\n\n3. Access key / Secret key of oxNotify server \n(which hides the creds of GCM or SNS)
+note over Jans AS :configure on /etc/certs/super_gluu_creds.json:\n(for each Android and apple app)<br/>1. GCM API key<br/><br/>OR<br/>2. SNS platform_arn<br/>OR<br/>3. Access key / Secret key of oxNotify server <br/>(which hides the creds of GCM or SNS)
+note over Notification server: Configure accessKeyId and secretAccessKey\n which allows access to SNS services / GCM services.<br/> /etc/gluu/conf/oxnotify-access.json
 
-note over Notification server:2. Configure accessKeyId and secretAccessKey\n which allows access to SNS services / GCM services.\n\n/etc/gluu/conf/oxnotify-access.json
-
-End user->Browser:3. Log in step1 (userid / pwd)
-Browser->Jans AS:4. send userid /pwd
-Jans AS->Browser:5. validate, present enrollment (QR code) of SG
-End user->Mobile App: 6. Scans the QR code
-Mobile App->Jans AS : 7. Enrollment, pass push_token
-Jans AS->Jans AS:Store push_token in device entry in LDAP
-Jans AS->Browser:8. Enrollment completed.
-
-Jans AS->Mobile App:9. user enrollment is saved<br> (username, appId, keyHandle, date)
+End user ->> Browser: Log in step1 (userid / pwd)
+Browser->>Jans AS: send userid /pwd
+Jans AS->>Browser: validate, present enrollment (QR code) of SG
+End user->>Mobile App:  Scans the QR code
+Mobile App->>Jans AS :  Enrollment, pass push_token
+Jans AS->>Jans AS: Store push_token in device entry in LDAP
+Jans AS->>Browser: Enrollment completed.
+Jans AS->> Mobile App: user enrollment is saved<br> (username, appId, keyHandle, date)
 ```
 
 ### One step flow
