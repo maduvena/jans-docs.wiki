@@ -98,7 +98,29 @@ Jans AS->Jans AS: validate response, If successful, update device entry,
 ### B. One step flow
 An alternative authentication workflow, password-less authentication, can be configured by adjusting the script property `authentication_mode`. 
 
+```mermaid
+sequenceDiagram
+title SuperGluu Flow Enrollment "One step"
 
+autonumber 1
+participant User
+participant Mobile App
+participant Browser
+participant Notification server
+participant Jans AS
+
+User->> Browser: RP page which invokes /authorize call
+Jans AS->>Browser: validate, present enrollment (QR code) of SG
+User->>Mobile App:  Scans the QR code
+Mobile App->> Mobile App: Enrollment saved on app \n ( appId, keyHandle, date)
+Mobile App->>Jans AS :  Enrollment completed, <br/>enrollment data (registrationData, clientData, deviceData ) sent to Jans AS
+Jans AS->>Jans AS: Enrollment entry stored temp entry in database under ou=registered_devices
+Jans AS->>Browser: Prompt user to login page, to attach the enrollment to a user
+Browser->>Jans AS: send user creds
+Jans AS->>Jans AS: create enrollment entry attached to the user and delete temp entry under ou=registered_device
+Jans AS->>Browser: enrollment completed
+
+```
 
 ### Custom script Properties
 The Super Gluu authentication script has the following properties: 
