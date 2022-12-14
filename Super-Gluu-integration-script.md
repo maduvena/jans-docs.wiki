@@ -121,6 +121,25 @@ Jans AS->>Jans AS: create enrollment entry attached to the user and delete temp 
 Jans AS->>Browser: enrollment completed
 
 ```
+```mermaid
+sequenceDiagram
+title Super Gluu Authentication flow "One step"
+autonumber 1
+
+participant User
+participant Mobile App
+participant Browser
+
+
+Browser->>Jans AS: /authorize request
+Jans AS->>Browser: Present QR code for scanning
+Mobile App->>Browser: Code is scanned
+User->>Mobile App: Approve / Reject 
+Mobile App->> Jans AS:Send authentication request 
+Jans AS->> Jans AS: no username, search by keyhandle
+Jans AS->> Jans AS: verify Super Gluu credentials,  If successful, update device entry
+Jans AS->>Browser: Authentication completed
+```
 
 ### Custom script Properties
 The Super Gluu authentication script has the following properties: 
