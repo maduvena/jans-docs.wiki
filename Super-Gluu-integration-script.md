@@ -24,31 +24,31 @@ User and Developer Guides can be found on the [Super Gluu docs site](https://glu
 
 ## Authentication Workflows
 The authentication workflow for Super Gluu is defined in the [Super Gluu interception script](https://github.com/JanssenProject/jans/blob/main/docs/script-catalog/person_authentication/super-gluu-external-authenticator/SuperGluuExternalAuthenticator.py) (included in the default Janssen Server distribution). 
-### Default Two step flow:
+### A. Default Two step flow:
 By default, users are put through a two-step, two-factor authentication process with username and password first, and then push notification via Super Gluu second. 
 ```mermaid
 sequenceDiagram
 title SuperGluu Flow Enrollment and configuration notes
-participant End user
+
+autonumber 1
+participant User
 participant Mobile App
 participant Browser
 participant Notification server
 participant Jans AS
-autonumber 1
 
-note over Jans AS :configure on /etc/certs/super_gluu_creds.json:\n(for each Android and apple app)<br/>1. GCM API key<br/><br/>OR<br/>2. SNS platform_arn<br/>OR<br/>3. Access key / Secret key of oxNotify server <br/>(which hides the creds of GCM or SNS)
-note over Notification server: Configure accessKeyId and secretAccessKey <br/> which allows access to SNS services OR GCM services.<br/> /etc/gluu/conf/oxnotify-access.json 
-End user ->> Browser: Log in step1 (userid , pwd)
-Browser->>Jans AS: send userid , pwd
+User->> Browser: Log in step1 (userid , pwd)
+Browser ->>Jans AS: send userid ,pwd
 Jans AS->>Browser: validate, present enrollment (QR code) of SG
-End user->>Mobile App:  Scans the QR code
-Mobile App->>Jans AS :  Enrollment, pass push_token
-Jans AS->>Jans AS: Store push_token in device entry in LDAP
+User->>Mobile App:  Scans the QR code
+Mobile App->> Mobile App: Enrollment saved on app(username, appId, keyHandle, date)
+Mobile App->>Jans AS :  Enrollment saved, pass push_token
+Jans AS->>Jans AS: Store push_token, username, appId, keyHandle, date in device entry in LDAP 
 Jans AS->>Browser: Enrollment completed.
-Jans AS->> Mobile App: user enrollment is saved<br> (username, appId, keyHandle, date)
+
 ```
 
-### One step flow
+### B. One step flow
 An alternative authentication workflow, password-less authentication, can be configured by adjusting the script property `authentication_mode`. 
 
 
@@ -66,6 +66,17 @@ The Super Gluu authentication script has the following properties:
 |registration_uri | Registration endpoint of the IDP| https://idp.example.com/identity/register| 
 |supergluu_android_download_url| Android app download link, used in the login page | https://play.google.com/store/apps/details?id=gluu.super.gluu|
 |supergluu_ios_download_url| iOS app download link, used in the login page | https://itunes.apple.com/us/app/super-gluu/id1093479646|
+
+
+## Notes for administrator:
+### A. Configure `/etc/certs/super_gluu_creds.json`:
+for each Android and apple app: 
+* a. GCM API key **OR**
+* b. SNS platform_arn **OR**
+* c. Access key / Secret key of oxNotify server (which hides the creds of GCM or SNS)
+
+### B. Notification server: 
+Configure `accessKeyId` and `secretAccessKey` which allows access to SNS services / GCM services -  `/etc/gluu/conf/oxnotify-access.json`
 
 
 ## Enable Super Gluu
