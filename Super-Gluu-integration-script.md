@@ -27,6 +27,7 @@ The authentication workflow for Super Gluu is defined in the [Super Gluu interce
 ### Default Two step flow:
 By default, users are put through a two-step, two-factor authentication process with username and password first, and then push notification via Super Gluu second. 
 ```mermaid
+sequenceDiagram
 title SuperGluu Flow Enrollment and configuration notes
 participant End user
 participant Mobile App
