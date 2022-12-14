@@ -25,6 +25,7 @@ User and Developer Guides can be found on the [Super Gluu docs site](https://glu
 ## Authentication Workflows
 The authentication workflow for Super Gluu is defined in the [Super Gluu interception script](https://github.com/JanssenProject/jans/blob/main/docs/script-catalog/person_authentication/super-gluu-external-authenticator/SuperGluuExternalAuthenticator.py) (included in the default Janssen Server distribution). 
 ### A. Default Two step flow:
+#### Enrollment:
 By default, users are put through a two-step, two-factor authentication process with username and password first, and then push notification via Super Gluu second. 
 ```mermaid
 sequenceDiagram
@@ -76,6 +77,22 @@ The push_token is used by the Notification server.
 
 ##### C. Device data
 This data contains following information: counter, status, rp-application, userInum, keyHandle, Public Key, attestation certificates
+
+#### Authentication:
+```mermaid
+title Authentication flow
+
+End user->Browser:1. Login
+Browser->Gluu Server: 2. username and pwd
+Gluu Server->Gluu Server:3. Authenticate
+Gluu Server->Notification server:4. call push API, use push token from device entry
+Notification server->Mobile App:5. Sends push to mobile device
+Gluu Server->Browser: 6. Present option of authenticating with QR code
+End user->Mobile App:7. Approve / Reject Push
+
+Mobile App->Gluu Server:8. Complete (finish) authentication process, send push_token for storing in Device entry of Gluu server
+Gluu Server->Gluu Server:9. validate response, If successful, update device entry, 
+```
 
 ### B. One step flow
 An alternative authentication workflow, password-less authentication, can be configured by adjusting the script property `authentication_mode`. 
