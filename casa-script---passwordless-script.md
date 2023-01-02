@@ -1,6 +1,6 @@
 ### Multiple authentication mechanisms
 
-Janssen's authentication server can integrate with any number of authentication mechanisms from different vendors. Factoring the pros and cons of each method, companies and users can select the most suitable one.
+Janssen's authentication server can integrate with any number of authentication mechanisms from different vendors. Factoring the pros and cons of each method, organizations and users can select the most suitable one.
 
 The `PersonAuthenticationType` script can be tweaked to simultaneously offer multiple authentication mechanisms like Biometric authentication, SMS OTP authentication, FIDO2 authentication, email OTP etc. Subsequently, the user can select his preferred authentication method and sign in using his credentials. 
 
