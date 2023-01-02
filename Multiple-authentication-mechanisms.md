@@ -61,3 +61,9 @@ Once you have a working custom script, ensure the following preconditions are me
     ```
     
     Here `ELEMENT_ID` is the identifier for the HTML node that wraps all visual elements of your page (excluding `casa.xhtml`). It is required to preserve `alter_link` as `id` for the `a` tag.
+
+## Enabling your method
+
+Once your script is enabled in the Jans-auth server, you can test it for authentication purposes. Try your script by creating an authentication request passing `casa` or `passwordless` as acr value.
+
+Obviously, you may have to manually create some entries simulating enrolled credentials (unless you have your plugin for credentials enrollment ready). 
