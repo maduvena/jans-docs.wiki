@@ -20,20 +20,12 @@ autonumber
     Jans AS->>User agent: Show UI for preferred authentication method, <br>and also a link "Alternate way to sign in"
     loop n times - (enter creds or select alternate way to sign in)
         User agent->>Jans AS: Enter credentials (Or click on "Alternate way to sign in")
-        Jans AS-->User agent: Present page for authentication or 
+        Jans AS->>User agent: Present page for authentication <br/> or <br/> present alternate authentication mechanisms
     end
-Jans AS->Social login Identity Provider: 4. Redirects login request to IDP
 
-loop n times - (multistep authentication)
-Social login Identity Provider->User agent: 5. present login screen
-User agent->Social login Identity Provider: 6. present credentials
-end
-
-Social login Identity Provider->Jans AS: 7. return id_token, user claims
-Jans AS->Jans AS: 8. validate id_token,\ncreate internal Jans session
-opt if new user
-  Jans AS->Jans AS: 9. Dynamic enrollment or registration
-end
-
-Jans AS->User agent: 10. write Jans session cookie
+    Jans AS->Jans AS: 8. validate id_token,\ncreate internal Jans session
+    opt if new user
+        Jans AS->Jans AS: 9. Dynamic enrollment or registration
+    end
+    Jans AS->User agent: 10. write Jans session cookie
 ```
