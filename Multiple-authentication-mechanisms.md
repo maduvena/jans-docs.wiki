@@ -29,3 +29,4 @@ autonumber
     end
     Jans AS->User agent: 10. write Jans session cookie
 ```
+### Adding an authentication method as an "alternative authentication method":
