@@ -7,8 +7,8 @@ The `PersonAuthenticationType` script can be tweaked to simultaneously offer mul
 ![image](https://user-images.githubusercontent.com/12072533/210232644-5fa4526a-2804-4b5f-85fe-1a01895a7238.png)
 
 ### Authentication flow
+```mermaid
 
-mermaid ```
 sequenceDiagram
 autonumber
 
