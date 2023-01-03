@@ -37,8 +37,9 @@ autonumber
 1. View trusted devices
 
 ### Adding a new authentication method as an "alternative authentication method":
-To include a custom authentication method, you need a custom script. The method's workflow does not need to handle credential enrollment, it just needs to focus on authentication. 
-Once you have a working custom script, ensure the following preconditions are met so that it integrates seamlessly within Casa flow:
+
+#### Step 1: Write a custom script:
+Write a custom script that focuses on authentication. Ensure the following preconditions are met so that it integrates seamlessly within flow:
 
 - For step 1, `prepareForStep` must only return `True`  
 - For step 1, `getExtraParametersForStep` must only return `None`  
