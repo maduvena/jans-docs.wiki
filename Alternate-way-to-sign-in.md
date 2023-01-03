@@ -47,7 +47,6 @@ The `passwordless` script offers a 2 steps authentication flow with username pro
 #### Step 1: Write a custom script:
 Ensure the following preconditions are met so that the authentication mehtod integrates seamlessly within flow:
 1. The orchestrator script looks for authentication method scripts under `/opt/jans/python/libs`.  Write a custom script that focuses only on authentication. The script file name should follow naming convention like `orchestratorName-external_acrName` e.g. `casa-external_fido2` or `pwdless-external_fido2`
-1. 
 1. For step 1, `prepareForStep` must only return `True`  
 1. For step 1, `getExtraParametersForStep` must only return `None`  
 1. For step 1, the `authenticate` routine must check if there is already an authenticated user, and if so bypass validating the username and password. This is because a user may have previously attempted authentication with a different method.
