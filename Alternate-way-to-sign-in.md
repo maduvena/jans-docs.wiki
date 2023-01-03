@@ -52,7 +52,8 @@ Write a custom script that focuses only on authentication. Ensure the following 
 1. Add a `hasEnrollments` routine with a signature like this
   `def hasEnrollments(self, configurationAttributes, user):`  
  `hasEnrollments` must return `True` or `False`, describing whether `user` has one or more credentials enrolled for the type you are interested in  
-**Objects**
+**Objects:**
+
 | Object name | Object description |
 |:-----|:------|
 |`customScript`| The custom script object. [Reference](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/model/CustomScript.java) |
