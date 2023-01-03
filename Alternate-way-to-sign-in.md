@@ -78,7 +78,7 @@ Here `ELEMENT_ID` is the identifier for the HTML node that wraps all visual elem
 
 #### Step3: Handle enrollment using the Casa app
 
-#### Step 4: Enable the orchestrator script i.e. `passwordless` or `casa` script
+#### Step 4: Enable the ACRouter script i.e. `passwordless` or `casa` script
 Once your script is enabled in the Jans-auth server, you can test it for authentication purposes. Try your script by creating an authentication request passing `casa` or `passwordless` as acr value.
 
  
