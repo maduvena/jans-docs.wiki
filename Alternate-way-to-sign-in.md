@@ -66,16 +66,15 @@ Ensure the following preconditions are met so that the authentication mehtod int
 
 #### Step2: Modification to web-pages:
 1. Ensure that custom pages returned by `getPageForStep` for step 2 (or higher) contain the fragment:
-    ```
+```
     <ui:include src="/casa/casa.xhtml" />
-    ```
-    This will display a set of links for the user to navigate to alternate 2FA pages. The list will be shown when clicking on a link which should be provided this way:
-    
-    ```
+```
+This will display a set of links for the user to navigate to alternate 2FA pages. The list will be shown when clicking on a link which should be provided this way:
+```
     <a href="javascript:showAlternative('ELEMENT_ID')" id="alter_link" class="green hover-green f7-cust">#{msgs['casa.alternative']}</a>
-    ```
-    
-    Here `ELEMENT_ID` is the identifier for the HTML node that wraps all visual elements of your page (excluding `casa.xhtml`). It is required to preserve `alter_link` as `id` for the `a` tag.
+```
+Here `ELEMENT_ID` is the identifier for the HTML node that wraps all visual elements of your page (excluding `casa.xhtml`). It is required to preserve `alter_link` as `id` for the `a` tag.
+1. Place the modified xhtml page under the path specified in `getPageForStep`, for e.g. `/opt/jans/jetty/jans-auth/custom/pages/casa/fido2.xhtml`
 
 #### Step3: Handle enrollment using the Casa app
 
