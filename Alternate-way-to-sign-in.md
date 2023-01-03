@@ -62,11 +62,12 @@ Write a custom script that focuses only on authentication. Ensure the following 
 |`User`|User object [Reference](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/common/src/main/java/io/jans/as/common/model/common/User.java)|
  
 1. Keep in mind that `getPageForStep` won't be called when `step=1` in your script. The `Casa` or `Passwordless` script takes charge of this specific step/method combination  
-1. Finally, ensure that custom pages returned by `getPageForStep` for step 2 (or higher) contain the fragment:
+
+#### Step2: Modification to web-pages:
+1. Ensure that custom pages returned by `getPageForStep` for step 2 (or higher) contain the fragment:
     ```
     <ui:include src="/casa/casa.xhtml" />
     ```
-
     This will display a set of links for the user to navigate to alternate 2FA pages. The list will be shown when clicking on a link which should be provided this way:
     
     ```
@@ -75,11 +76,9 @@ Write a custom script that focuses only on authentication. Ensure the following 
     
     Here `ELEMENT_ID` is the identifier for the HTML node that wraps all visual elements of your page (excluding `casa.xhtml`). It is required to preserve `alter_link` as `id` for the `a` tag.
 
-#### Step2: Handle enrollment using the Casa app
+#### Step3: Handle enrollment using the Casa app
 
-
-## Enabling your method
-
+#### Step 4: Enable the `passwordless` or `casa` script
 Once your script is enabled in the Jans-auth server, you can test it for authentication purposes. Try your script by creating an authentication request passing `casa` or `passwordless` as acr value.
 
-Obviously, you may have to manually create some entries simulating enrolled credentials (unless you have your plugin for credentials enrollment ready). 
+ 
