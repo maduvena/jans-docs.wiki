@@ -1,4 +1,6 @@
-# Casa authentication script
+Casa is a `PersonAuthenticationType` script which orchestrates a 2FA flow by delegating specific implementation details of authentication methods to other scripts. This allows the flow to present users with alternatives in case some credential is not working as expected or is lost. Specific behavior depends on how Casa application is parameterized, please see ["About Two-Factor Authentication"](https://gluu.org/docs/casa/administration/2fa-basics/) for an introduction.
+
+An important restriction to account is that users must present a username and password combination before any form of strong authentication can take place in the flow.
 
 This custom script is aligned with how the application is configured by the administrator. This means the real potential of the script is perceived in the context of an actual casa deployment. The behavior of the script depends on a variety of settings (specially 2FA-related) that can be tweaked using Casa's administration console or via the configuration API.
 
@@ -13,11 +15,9 @@ Among others, the script performs actions such as:
 
 The following are the assets involved in casa authentication script:
 
-- Main script: `https://github.com/GluuFederation/community-edition-setup/blob/version_<version>/static/extension/person_authentication/Casa.py`
-- Dependant scripts: `https://github.com/GluuFederation/community-edition-setup/tree/version_<version>/static/casa/scripts`. These are bundled with a default installation; more scripts may be required depending on the authentication mechanisms to support. Gluu installer already copies the default scripts in their destination: `/opt/gluu/python/libs`
-- XHTML templates: `https://github.com/GluuFederation/oxAuth/tree/version_<version>/Server/src/main/webapp/casa`. More files may be required depending on the authentication mechanisms to support. These files are already hosted by oxAuth web application.
-
-Note: to locate the files that match your Gluu installation replace `<version>` with the (semantic) version of your Server. 
+- Main script: [Here](https://github.com/GluuFederation/flex/tree/main/casa/extras/Casa.py)
+- Dependant scripts: [Here](https://github.com/GluuFederation/flex/tree/main/casa/extras/). These are bundled with a default installation; more scripts may be required depending on the authentication mechanisms to support. Janssen installer already copies the default scripts in their destination: `/opt/jans/python/libs`
+- XHTML templates: `[https://github.com/GluuFederation/oxAuth/tree/version_<version>/Server/src/main/webapp/casa](https://github.com/JanssenProject/jans/tree/main/jans-auth-server/server/src/main/webapp/casa)`. More files may be required depending on the authentication mechanisms to support. These files are already hosted by jans-auth web application.
 
 ## Configuration properties 
 
@@ -30,13 +30,8 @@ For the main script:
 |`supergluu_app_id`|U2F application ID used by SuperGluu enrollments made using Casa, if any|`https://<your-host-name>/casa`|
 |`u2f_app_id`|U2F application ID used by FIDO (u2f) enrollments made using Casa, if any|`https://<your-host-name>`|
 
-Auxiliary scripts require properties on their own. You can visit [this](https://www.gluu.org/docs/gluu-server/authn-guide/intro/) page to locate specific pages for every authentication method.
+Auxiliary scripts require properties on their own. You can visit [this](https://github.com/JanssenProject/jans/blob/main/docs/admin/developer/scripts/person-authentication.md#a-implementing-2fa-authentication-mechanisms) page to locate specific pages for every authentication method.
 
-## About the authentication flow
-
-Casa script orchestrates a 2FA flow by delegating specific implementation details of authentication methods to other scripts. This allows the flow to present users with alternatives in case some credential is not working as expected or is lost. Specific behavior depends on how Casa application is parameterized, please see ["About Two-Factor Authentication"](https://gluu.org/docs/casa/administration/2fa-basics/) for an introduction.
-
-An important restriction to account is that users must present a username and password combination before any form of strong authentication can take place in the flow.
 
 ### Adding authentication mechanisms (new factors)
 
