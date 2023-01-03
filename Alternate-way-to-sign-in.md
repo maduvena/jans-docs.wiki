@@ -29,6 +29,16 @@ autonumber
     end
     Jans AS->User agent: 10. write Jans session cookie
 ```
+
+### Interception scripts.
+Currently, the Jans Auth server comes with 2 interception scripts that integrate multiple authentication methods and offer alternative options to users for sign-in. 
+
+1. [Casa Script]()
+The `casa` script offers a 2 steps authentication flow with login and password prompted in the first step and a user-preferred authentication mechanism in the second step.
+
+2. [Passwordless script]()
+The `passwordless` script offers a 2 steps authentication flow with username prompted in the first step and a user-preferred authentication mechanism in the second step.
+
 ### Enrollment of a variety of credentials:
 **Casa** is a self-service web portal for end-users can be used to 
 1. Enroll, delete and manage two-factor authentication (2FA) credentials for their account (e.g. FIDO security keys, mobile apps, phone numbers, etc.)
