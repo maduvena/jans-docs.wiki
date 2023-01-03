@@ -36,7 +36,7 @@ autonumber
 1. View and manage which external apps have been authorized to access what personal data
 1. View trusted devices
 
-### Adding an authentication method as an "alternative authentication method":
+### Adding a new authentication method as an "alternative authentication method":
 To include a custom authentication method, you need a custom script. The method's workflow does not need to handle credential enrollment, it just needs to focus on authentication. 
 Once you have a working custom script, ensure the following preconditions are met so that it integrates seamlessly within Casa flow:
 
