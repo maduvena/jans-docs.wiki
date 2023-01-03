@@ -61,7 +61,8 @@ Write a custom script that focuses only on authentication. Ensure the following 
 |`SimpleCustomProperty`| Map of configuration properties. [Reference](https://github.com/JanssenProject/jans/blob/main/jans-core/util/src/main/java/io/jans/model/SimpleCustomProperty.java) |
 |`User`|User object [Reference](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/common/src/main/java/io/jans/as/common/model/common/User.java)|
  
-1. Keep in mind that `getPageForStep` won't be called when `step=1` in your script. The `Casa` or `Passwordless` script takes charge of this specific step/method combination  
+1. Keep in mind that `getPageForStep` won't be called when `step=1` in your script. The orchestrator script i.e. `casa` or `passwordless` script takes charge of this specific step/method combination  
+1. The orchestrator script looks for authentication method scripts under `/opt/jans/python/libs`. The script file names should follow naming convention like `orchestratorname-external_methodname` e.g. `casa-external_fido2` or `pwdless-external_fido2`
 
 #### Step2: Modification to web-pages:
 1. Ensure that custom pages returned by `getPageForStep` for step 2 (or higher) contain the fragment:
