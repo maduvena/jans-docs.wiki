@@ -21,7 +21,7 @@ autonumber
         Jans AS->>User agent: Present page for authentication <br/> or <br/> present alternate authentication mechanisms
     end
 
-    Jans AS->Jans AS: 8. validate id_token,\ncreate internal Jans session
+    Jans AS->Jans AS: 8. validate id_token,<br/>create internal Jans session
     opt if new user
         Jans AS->Jans AS: 9. Dynamic enrollment or registration
     end
