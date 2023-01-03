@@ -31,7 +31,7 @@ autonumber
 ### **The orchestrator**: A `PersonAuthenticationType` Interception script.
 Currently, the Jans Auth server comes with 2 interception scripts that integrate multiple authentication methods and offer alternative options to users for sign-in. 
 
-1. [Casa Script](https://github.com/GluuFederation/flex/blob/main/casa/extras/Casa.py)
+1. [Casa Script](https://github.com/GluuFederation/flex/blob/main/casa/extras/README.md)
 The `casa` script offers a 2 steps authentication flow with login and password prompted in the first step and a user-preferred authentication mechanism in the second step.
 
 2. [Passwordless script]()
