@@ -45,16 +45,22 @@ The `passwordless` script offers a 2 steps authentication flow with username pro
 ### Adding a new authentication method as an "alternative authentication method":
 
 #### Step 1: Write a custom script:
-Write a custom script that focuses on authentication. Ensure the following preconditions are met so that it integrates seamlessly within flow:
+Write a custom script that focuses only on authentication. Ensure the following preconditions are met so that it integrates seamlessly within flow:
 1. For step 1, `prepareForStep` must only return `True`  
 1. For step 1, `getExtraParametersForStep` must only return `None`  
-1. For step 1, the `authenticate` routine must check if there is already an authenticated user, and if so bypass validating the username and password. This is because a user may have previously attempted authentication with a different method
-- Add a `hasEnrollments` routine with a signature like:  
-       `def hasEnrollments(self, configurationAttributes, user):`  
-  where the `configurationAttributes` parameter is a `java.util.Map<String, org.gluu.model.SimpleCustomProperty>` with properties specified in `oxConfigurationProperty` attributes, and `user` is an instance belonging to `org.gluu.oxauth.model.common.User` (like the one obtained after a call to `authenticationService.authenticate`).
-- `hasEnrollments` must return `True` or `False`, describing whether `user` has one or more credentials enrolled for the type you are interested in  
-- Keep in mind that `getPageForStep` won't be called when `step=1` in your script. Casa takes charge of this specific step/method combination  
-- Finally, ensure that custom pages returned by `getPageForStep` for step 2 (or higher) contain the fragment:
+1. For step 1, the `authenticate` routine must check if there is already an authenticated user, and if so bypass validating the username and password. This is because a user may have previously attempted authentication with a different method.
+1. Add a `hasEnrollments` routine with a signature like this
+  `def hasEnrollments(self, configurationAttributes, user):`  
+ #### Objects
+| Object name | Object description |
+|:-----|:------|
+|`customScript`| The custom script object. [Reference](https://github.com/JanssenProject/jans/blob/main/jans-core/script/src/main/java/io/jans/model/custom/script/model/CustomScript.java) |
+|`configurationAttributes`| `configurationProperties` passed in when adding custom script. `Map<String, SimpleCustomProperty> configurationAttributes` |
+|`SimpleCustomProperty`| Map of configuration properties. [Reference](https://github.com/JanssenProject/jans/blob/main/jans-core/util/src/main/java/io/jans/model/SimpleCustomProperty.java) |
+|`User`|User object [Reference](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/common/src/main/java/io/jans/as/common/model/common/User.java)|
+ - `hasEnrollments` must return `True` or `False`, describing whether `user` has one or more credentials enrolled for the type you are interested in  
+1. Keep in mind that `getPageForStep` won't be called when `step=1` in your script. Casa takes charge of this specific step/method combination  
+1. Finally, ensure that custom pages returned by `getPageForStep` for step 2 (or higher) contain the fragment:
 
     ```
     <ui:include src="/casa/casa.xhtml" />
