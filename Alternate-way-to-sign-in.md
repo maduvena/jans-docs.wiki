@@ -46,9 +46,11 @@ The `passwordless` script offers a 2 steps authentication flow with username pro
 
 #### Step 1: Write a custom script:
 Write a custom script that focuses only on authentication. Ensure the following preconditions are met so that it integrates seamlessly within flow:
+1. The orchestrator script looks for authentication method scripts under `/opt/jans/python/libs`. The script file names should follow naming convention like `orchestratorname-external_methodname` e.g. `casa-external_fido2` or `pwdless-external_fido2`
 1. For step 1, `prepareForStep` must only return `True`  
 1. For step 1, `getExtraParametersForStep` must only return `None`  
 1. For step 1, the `authenticate` routine must check if there is already an authenticated user, and if so bypass validating the username and password. This is because a user may have previously attempted authentication with a different method.
+1. Keep in mind that `getPageForStep` won't be called when `step=1` in your script. The orchestrator script i.e. `casa` or `passwordless` script takes charge of this specific step/method combination  
 1. Add a `hasEnrollments` routine with a signature like this
   `def hasEnrollments(self, configurationAttributes, user):`  
  `hasEnrollments` must return `True` or `False`, describing whether `user` has one or more credentials enrolled for the type you are interested in  
@@ -61,8 +63,6 @@ Write a custom script that focuses only on authentication. Ensure the following 
 |`SimpleCustomProperty`| Map of configuration properties. [Reference](https://github.com/JanssenProject/jans/blob/main/jans-core/util/src/main/java/io/jans/model/SimpleCustomProperty.java) |
 |`User`|User object [Reference](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/common/src/main/java/io/jans/as/common/model/common/User.java)|
  
-1. Keep in mind that `getPageForStep` won't be called when `step=1` in your script. The orchestrator script i.e. `casa` or `passwordless` script takes charge of this specific step/method combination  
-1. The orchestrator script looks for authentication method scripts under `/opt/jans/python/libs`. The script file names should follow naming convention like `orchestratorname-external_methodname` e.g. `casa-external_fido2` or `pwdless-external_fido2`
 
 #### Step2: Modification to web-pages:
 1. Ensure that custom pages returned by `getPageForStep` for step 2 (or higher) contain the fragment:
