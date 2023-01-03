@@ -38,10 +38,9 @@ autonumber
 
 #### Step 1: Write a custom script:
 Write a custom script that focuses on authentication. Ensure the following preconditions are met so that it integrates seamlessly within flow:
-
-- For step 1, `prepareForStep` must only return `True`  
-- For step 1, `getExtraParametersForStep` must only return `None`  
-- For step 1, the `authenticate` routine must check if there is already an authenticated user, and if so bypass validating the username and password. This is because a user may have previously attempted authentication with a different method
+1. For step 1, `prepareForStep` must only return `True`  
+1. For step 1, `getExtraParametersForStep` must only return `None`  
+1. For step 1, the `authenticate` routine must check if there is already an authenticated user, and if so bypass validating the username and password. This is because a user may have previously attempted authentication with a different method
 - Add a `hasEnrollments` routine with a signature like:  
        `def hasEnrollments(self, configurationAttributes, user):`  
   where the `configurationAttributes` parameter is a `java.util.Map<String, org.gluu.model.SimpleCustomProperty>` with properties specified in `oxConfigurationProperty` attributes, and `user` is an instance belonging to `org.gluu.oxauth.model.common.User` (like the one obtained after a call to `authenticationService.authenticate`).
@@ -60,6 +59,9 @@ Write a custom script that focuses on authentication. Ensure the following preco
     ```
     
     Here `ELEMENT_ID` is the identifier for the HTML node that wraps all visual elements of your page (excluding `casa.xhtml`). It is required to preserve `alter_link` as `id` for the `a` tag.
+
+#### Step2: Handle enrollment using the Casa app
+
 
 ## Enabling your method
 
