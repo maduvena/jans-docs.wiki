@@ -28,7 +28,7 @@ autonumber
     Jans AS->User agent: 10. write Jans session cookie
 ```
 
-### **The orchestrator**: Interception scripts.
+### **The orchestrator**: A `PersonAuthenticationType` Interception script.
 Currently, the Jans Auth server comes with 2 interception scripts that integrate multiple authentication methods and offer alternative options to users for sign-in. 
 
 1. [Casa Script](https://github.com/GluuFederation/flex/blob/main/casa/extras/Casa.py)
