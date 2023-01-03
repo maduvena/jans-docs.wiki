@@ -30,11 +30,9 @@ autonumber
     Jans AS->User agent: 10. write Jans session cookie
 ```
 ### Enrollment of a variety of credentials:
-**Casa** is a self-service web portal for end-users to 
+**Casa** is a self-service web portal for end-users can be used to 
 1. Enroll, delete and manage two-factor authentication (2FA) credentials for their account (e.g. FIDO security keys, mobile apps, phone numbers, etc.)
 1. Turn 2FA on and off
-1. View and manage which external apps have been authorized to access what personal data
-1. View trusted devices
 
 ### Adding a new authentication method as an "alternative authentication method":
 
