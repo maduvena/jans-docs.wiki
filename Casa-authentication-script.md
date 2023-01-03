@@ -41,4 +41,4 @@ If the method you want to add is already supported out-of-the-box, it is a matte
 
 Casa flow pages inherit many of the design elements already set in the [custom branding](https://gluu.org/docs/casa/plugins/custom-branding/) plugin. Changes in design elements such as color scheme or custom CSS rules should take effect in flow pages immediately.
 
-If you require a full customization of the look and feel you have to modify the flow pages. Follow [this](https://gluu.org/docs/gluu-server/operation/custom-design/) as a guide. Account relevant pages are located in `casa` folder of oxAuth war.
+If you require a full customization of the look and feel you have to modify the flow pages. Follow [this](https://github.com/JanssenProject/jans/blob/main/docs/admin/customization/customize-web-pages) as a guide. Account relevant pages are located in `casa` folder of jans-auth war.
