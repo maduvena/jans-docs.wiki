@@ -4,7 +4,7 @@ tags:
   - reference
   - database
 ---
-|DN|
+|DN |
 |-|
 |o=jans|
 |ou=people,o=jans|
