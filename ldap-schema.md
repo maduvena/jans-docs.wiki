@@ -541,7 +541,6 @@ tags:
 | -| -| 
 | inum| |
 | objectClass                          | |
-| dn                                   | |
 | jansAssociatedClnt                   ||
 | c                                    | |
 | displayName                          | |
