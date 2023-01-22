@@ -128,10 +128,7 @@ tags:
 
 | Field                 | |
 | -| -|
-| doc_id                | |
 | objectClass           | |
-| dn                    | |
-| c                     | |
 | ou                    | |
 | description           | |
 | displayName           | |
@@ -145,7 +142,6 @@ tags:
 | jansSslExpiry         | |
 | jansStatus            | |
 | jansUrl               | |
-| inum                  | |
 | o                     | |
 | jansAuthMode          | |
 | jansDbAuth            | |
