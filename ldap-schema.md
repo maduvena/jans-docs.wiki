@@ -168,7 +168,7 @@ tags:
 
 | Field                 | |
 | -| -| 
-| doc_id                | |
+| inum                  | |
 | objectClass           | |
 | dn                    | |
 | description           | |
@@ -184,7 +184,6 @@ tags:
 | jansSAML1URI          | |
 | jansSAML2URI          | |
 | jansStatus            | |
-| inum                  | |
 | jansMultivaluedAttr   | |
 | jansHideOnDiscovery   | |
 | jansNameIdTyp         | |
