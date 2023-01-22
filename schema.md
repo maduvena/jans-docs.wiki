@@ -5,12 +5,44 @@ tags:
   - database
 ---
 
+|-|
+|DN|
+|o=jans
+|ou=people,o=jans|
+|ou=groups,o=jans|
+|ou=attributes,o=jans|
+|ou=scopes,o=jans|
+|ou=clients,o=jans|
+|ou=stat,o=jans|
+|ou=par,o=jans|
+|ou=sessions,o=jans|
+|ou=tokens,o=jans|
+|ou=authorizations,o=jans|
+|ou=scripts,o=jans|
+|ou=resetPasswordRequests,o=jans|
+|ou=uma,o=jans|
+|ou=resources,ou=uma,o=jans|
+|ou=pct,ou=uma,o=jans|
+|ou=push,o=jans|
+|ou=application,ou=push,o=jans|
+|ou=device,ou=push,o=jans|
+|ou=u2f,o=jans|
+|ou=registration_requests,ou=u2f,o=jans|
+|ou=authentication_requests,ou=u2f,o=jans|
+|ou=registered_devices,ou=u2f,o=jans|
+|ou=metric,o=jans|
+|ou=sector_identifiers,o=jans|
+|ou=ciba,o=jans|
+|ou=trustRelationships,o=jans|
+|ou=ssa,o=jans|
+
 ## ObjectClasses
 
-| ObjectClasses |
+| ObjectClasses|
 |-|
 | agmFlow                    |
 | agmFlowRun                 |
+
 | jansAdminConfDyn           |
 | jansAppConf                |
 | jansAttr                   |
