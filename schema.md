@@ -668,189 +668,189 @@ tags:
 | jansTyp            | varchar(64)  | YES  |     | NULL    |       |
 
 ### jansRp                     
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id      | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass | varchar(48)  | YES  |     | NULL    |       |
-| dn          | varchar(128) | YES  |     | NULL    |       |
-| jansId      | varchar(128) | YES  |     | NULL    |       |
-| dat         | text         | YES  |     | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id      | |
+| objectClass | |
+| dn          | |
+| jansId      | |
+| dat         | |
 
 ### jansScope                  
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id             | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass        | varchar(48)  | YES  |     | NULL    |       |
-| dn                 | varchar(128) | YES  |     | NULL    |       |
-| jansDefScope       | smallint     | YES  |     | NULL    |       |
-| description        | varchar(768) | YES  | MUL | NULL    |       |
-| displayName        | varchar(128) | YES  | MUL | NULL    |       |
-| inum               | varchar(64)  | YES  |     | NULL    |       |
-| jansScopeTyp       | varchar(64)  | YES  |     | NULL    |       |
-| creatorId          | varchar(64)  | YES  |     | NULL    |       |
-| creatorTyp         | varchar(64)  | YES  |     | NULL    |       |
-| creatorAttrs       | varchar(64)  | YES  |     | NULL    |       |
-| creationDate       | datetime(3)  | YES  |     | NULL    |       |
-| jansClaim          | json         | YES  |     | NULL    |       |
-| jansScrDn          | json         | YES  |     | NULL    |       |
-| jansGrpClaims      | smallint     | YES  |     | NULL    |       |
-| jansId             | varchar(128) | YES  | MUL | NULL    |       |
-| jansIconUrl        | varchar(64)  | YES  |     | NULL    |       |
-| jansUmaPolicyScrDn | tinytext     | YES  |     | NULL    |       |
-| jansAttrs          | text         | YES  |     | NULL    |       |
-| exp                | datetime(3)  | YES  |     | NULL    |       |
-| del                | smallint     | YES  | MUL | NULL    |       |
+| Field                 | |
+| -| -|
+| doc_id             | |
+| objectClass        | |
+| dn                 | |
+| jansDefScope       | |
+| description        | |
+| displayName        | |
+| inum               | |
+| jansScopeTyp       | |
+| creatorId          | |
+| creatorTyp         | |
+| creatorAttrs       | |
+| creationDate       | |
+| jansClaim          | |
+| jansScrDn          | |
+| jansGrpClaims      | |
+| jansId             | |
+| jansIconUrl        | |
+| jansUmaPolicyScrDn | |
+| jansAttrs          | |
+| exp                | |
+| del                | |
 
 ### jansScr                    
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id      | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass | varchar(48)  | YES  |     | NULL    |       |
-| dn          | varchar(128) | YES  |     | NULL    |       |
-| inum        | varchar(64)  | YES  |     | NULL    |       |
-| jansScr     | text         | YES  |     | NULL    |       |
-| jansScrTyp  | varchar(64)  | YES  |     | NULL    |       |
+| Field                 |  |
+| -| -|
+| doc_id      | |
+| objectClass | |
+| dn          | |
+| inum        | |
+| jansScr     | |
+| jansScrTyp  | |
 
 ### jansSectorIdentifier       
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id          | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass     | varchar(48)  | YES  |     | NULL    |       |
-| dn              | varchar(128) | YES  |     | NULL    |       |
-| jansId          | varchar(128) | YES  |     | NULL    |       |
-| description     | varchar(768) | YES  |     | NULL    |       |
-| jansRedirectURI | json         | YES  |     | NULL    |       |
-| jansClntId      | json         | YES  |     | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id          | |
+| objectClass     | |
+| dn              | |
+| jansId          | |
+| description     | |
+| jansRedirectURI | |
+| jansClntId      | |
 
 ### jansSessId                 
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id                   | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass              | varchar(48)  | YES  |     | NULL    |       |
-| dn                       | varchar(128) | YES  |     | NULL    |       |
-| jansId                   | varchar(128) | YES  |     | NULL    |       |
-| sid                      | varchar(64)  | YES  | MUL | NULL    |       |
-| creationDate             | datetime(3)  | YES  |     | NULL    |       |
-| exp                      | datetime(3)  | YES  |     | NULL    |       |
-| del                      | smallint     | YES  | MUL | NULL    |       |
-| jansLastAccessTime       | datetime(3)  | YES  |     | NULL    |       |
-| jansUsrDN                | varchar(128) | YES  | MUL | NULL    |       |
-| authnTime                | datetime(3)  | YES  |     | NULL    |       |
-| jansState                | varchar(64)  | YES  |     | NULL    |       |
-| jansSessState            | text         | YES  |     | NULL    |       |
-| jansPermissionGranted    | smallint     | YES  |     | NULL    |       |
-| jansAsJwt                | smallint     | YES  |     | NULL    |       |
-| jansJwt                  | text         | YES  |     | NULL    |       |
-| jansPermissionGrantedMap | text         | YES  |     | NULL    |       |
-| jansInvolvedClnts        | text         | YES  |     | NULL    |       |
-| deviceSecret             | varchar(64)  | YES  | MUL | NULL    |       |
-| jansSessAttr             | text         | YES  |     | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id                   | |
+| objectClass              | |
+| dn                       | |
+| jansId                   | |
+| sid                      | |
+| creationDate             | |
+| exp                      | |
+| del                      | |
+| jansLastAccessTime       | |
+| jansUsrDN                | |
+| authnTime                | |
+| jansState                | |
+| jansSessState            | |
+| jansPermissionGranted    | |
+| jansAsJwt                | |
+| jansJwt                  | |
+| jansPermissionGrantedMap | |
+| jansInvolvedClnts        | |
+| deviceSecret             | |
+| jansSessAttr             | |
 
 ### jansSsa                    
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id       | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass  | varchar(48)  | YES  |     | NULL    |       |
-| dn           | varchar(128) | YES  |     | NULL    |       |
-| inum         | varchar(64)  | YES  |     | NULL    |       |
-| o            | varchar(64)  | YES  |     | NULL    |       |
-| jansAttrs    | text         | YES  |     | NULL    |       |
-| description  | varchar(768) | YES  |     | NULL    |       |
-| exp          | datetime(3)  | YES  |     | NULL    |       |
-| del          | smallint     | YES  |     | NULL    |       |
-| jansState    | varchar(64)  | YES  |     | NULL    |       |
-| creatorId    | varchar(64)  | YES  |     | NULL    |       |
-| creatorTyp   | varchar(64)  | YES  |     | NULL    |       |
-| creationDate | datetime(3)  | YES  |     | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id       | |
+| objectClass  | |
+| dn           | |
+| inum         | |
+| o            | |
+| jansAttrs    | |
+| description  | |
+| exp          | |
+| del          | |
+| jansState    | |
+| creatorId    | |
+| creatorTyp   | |
+| creationDate | |
 
 ### jansStatEntry              
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id      | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass | varchar(48)  | YES  |     | NULL    |       |
-| dn          | varchar(128) | YES  |     | NULL    |       |
-| jansId      | varchar(128) | YES  | MUL | NULL    |       |
-| dat         | text         | YES  |     | NULL    |       |
-| jansData    | text         | YES  |     | NULL    |       |
-| attr        | text         | YES  |     | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id      | |
+| objectClass | |
+| dn          | |
+| jansId      | |
+| dat         | |
+| jansData    | |
+| attr        | |
 
 ### jansToken                  
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id      | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass | varchar(48)  | YES  |     | NULL    |       |
-| dn          | varchar(128) | YES  |     | NULL    |       |
-| authnTime   | datetime(3)  | YES  |     | NULL    |       |
-| authzCode   | varchar(64)  | YES  |     | NULL    |       |
-| iat         | datetime(3)  | YES  |     | NULL    |       |
-| exp         | datetime(3)  | YES  |     | NULL    |       |
-| del         | smallint     | YES  | MUL | NULL    |       |
-| grtId       | varchar(64)  | YES  |     | NULL    |       |
-| grtTyp      | varchar(64)  | YES  |     | NULL    |       |
-| jwtReq      | text         | YES  |     | NULL    |       |
-| nnc         | text         | YES  |     | NULL    |       |
-| scp         | text         | YES  |     | NULL    |       |
-| tknCde      | varchar(80)  | YES  |     | NULL    |       |
-| tknTyp      | varchar(32)  | YES  |     | NULL    |       |
-| usrId       | varchar(64)  | YES  |     | NULL    |       |
-| jansUsrDN   | varchar(128) | YES  |     | NULL    |       |
-| clnId       | json         | YES  |     | NULL    |       |
-| acr         | varchar(48)  | YES  |     | NULL    |       |
-| uuid        | varchar(64)  | YES  |     | NULL    |       |
-| chlng       | varchar(64)  | YES  |     | NULL    |       |
-| chlngMth    | varchar(64)  | YES  |     | NULL    |       |
-| clms        | varchar(64)  | YES  |     | NULL    |       |
-| ssnId       | varchar(64)  | YES  |     | NULL    |       |
-| attr        | text         | YES  |     | NULL    |       |
-| tknBndCnf   | tinytext     | YES  |     | NULL    |       |
-| dpop        | varchar(64)  | YES  |     | NULL    |       |
+| Field                 ||
+| -| -| 
+| doc_id      | |
+| objectClass | |
+| dn          | |
+| authnTime   | |
+| authzCode   | |
+| iat         | |
+| exp         | |
+| del         | |
+| grtId       | |
+| grtTyp      | |
+| jwtReq      | |
+| nnc         | |
+| scp         | |
+| tknCde      | |
+| tknTyp      | |
+| usrId       | |
+| jansUsrDN   | |
+| clnId       | |
+| acr         | |
+| uuid        | |
+| chlng       | |
+| chlngMth    | |
+| clms        | |
+| ssnId       | |
+| attr        | |
+| tknBndCnf   | |
+| dpop        | |
 
 ### jansU2fReq                 
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id          | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass     | varchar(48)  | YES  |     | NULL    |       |
-| dn              | varchar(128) | YES  |     | NULL    |       |
-| jansId          | varchar(128) | YES  |     | NULL    |       |
-| jansReqId       | varchar(64)  | YES  |     | NULL    |       |
-| jansReq         | text         | YES  |     | NULL    |       |
-| jansSessStateId | varchar(64)  | YES  |     | NULL    |       |
-| del             | smallint     | YES  | MUL | NULL    |       |
-| exp             | datetime(3)  | YES  |     | NULL    |       |
-| personInum      | varchar(64)  | YES  |     | NULL    |       |
-| creationDate    | datetime(3)  | YES  | MUL | NULL    |       |
+| Field                 | |
+| -| -|
+| doc_id          | |
+| objectClass     | |
+| dn              | |
+| jansId          | |
+| jansReqId       | |
+| jansReq         | |
+| jansSessStateId | |
+| del             | |
+| exp             | |
+| personInum      | |
+| creationDate    | |
 
 ### jansUmaPCT                 
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id          | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass     | varchar(48)  | YES  |     | NULL    |       |
-| dn              | varchar(128) | YES  |     | NULL    |       |
-| clnId           | json         | YES  |     | NULL    |       |
-| iat             | datetime(3)  | YES  |     | NULL    |       |
-| exp             | datetime(3)  | YES  |     | NULL    |       |
-| del             | smallint     | YES  | MUL | NULL    |       |
-| tknCde          | varchar(80)  | YES  | MUL | NULL    |       |
-| ssnId           | varchar(64)  | YES  |     | NULL    |       |
-| jansClaimValues | varchar(64)  | YES  |     | NULL    |       |
-| dpop            | varchar(64)  | YES  |     | NULL    |       |
-| authnTime       | datetime(3)  | YES  |     | NULL    |       |
-| authzCode       | varchar(64)  | YES  |     | NULL    |       |
-| grtId           | varchar(64)  | YES  |     | NULL    |       |
-| grtTyp          | varchar(64)  | YES  |     | NULL    |       |
-| jwtReq          | text         | YES  |     | NULL    |       |
-| nnc             | text         | YES  |     | NULL    |       |
-| scp             | text         | YES  |     | NULL    |       |
-| tknTyp          | varchar(32)  | YES  |     | NULL    |       |
-| usrId           | varchar(64)  | YES  |     | NULL    |       |
-| jansUsrDN       | varchar(128) | YES  |     | NULL    |       |
-| acr             | varchar(48)  | YES  |     | NULL    |       |
-| uuid            | varchar(64)  | YES  |     | NULL    |       |
-| chlng           | varchar(64)  | YES  |     | NULL    |       |
-| chlngMth        | varchar(64)  | YES  |     | NULL    |       |
-| clms            | varchar(64)  | YES  |     | NULL    |       |
-| attr            | text         | YES  |     | NULL    |       |
-| tknBndCnf       | tinytext     | YES  |     | NULL    |       |
+| Field                 ||
+|  -| -|
+| doc_id          | |
+| objectClass     | |
+| dn              | |
+| clnId           | |
+| iat             | |
+| exp             | |
+| del             | |
+| tknCde          | |
+| ssnId           | |
+| jansClaimValues | |
+| dpop            | |
+| authnTime       | |
+| authzCode       | |
+| grtId           | |
+| grtTyp          | |
+| jwtReq          | |
+| nnc             | |
+| scp             | |
+| tknTyp          | |
+| usrId           | |
+| jansUsrDN       | |
+| acr             | |
+| uuid            | |
+| chlng           | |
+| chlngMth        | |
+| clms            | |
+| attr            | |
+| tknBndCnf       | |
 
 ### jansUmaRPT                 
 | Field                 |  |
@@ -859,10 +859,10 @@ tags:
 | objectClass       | |
 | dn                | |
 | authnTime         | |
-| clnId             | json         | YES  |     | NULL    |       |
-| iat               | datetime(3)  | YES  |     | NULL    |       |
-| exp               | datetime(3)  | YES  |     | NULL    |       |
-| del               | smallint     | YES  |     | NULL    |       |
+| clnId             | |
+| iat               | |
+| exp               | |
+| del               | |
 | tknCde            | |
 | usrId             | |
 | ssnId             | |
@@ -909,7 +909,7 @@ tags:
 
 ### jansUmaResourcePermission  
 | Field                 | |
-| |
+| -|-|
 | doc_id            | |
 | objectClass       | |
 | dn                | |
