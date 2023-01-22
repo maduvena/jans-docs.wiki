@@ -80,19 +80,19 @@ tags:
 
 ### jansAdminConfDyn
 
-| Field        | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id       | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass  | varchar(48)  | YES  |     | NULL    |       |
-| dn           | varchar(128) | YES  |     | NULL    |       |
-| c            | varchar(2)   | YES  |     | NULL    |       |
-| ou           | varchar(64)  | YES  |     | NULL    |       |
-| description  | varchar(768) | YES  |     | NULL    |       |
-| inum         | varchar(64)  | YES  |     | NULL    |       |
-| displayName  | varchar(128) | YES  |     | NULL    |       |
-| jansConfDyn  | text         | YES  |     | NULL    |       |
-| o            | varchar(64)  | YES  |     | NULL    |       |
-| jansRevision | int          | YES  |     | NULL    |       |
+| Field        |Description |
+|  -| -|
+| doc_id       |       |
+| objectClass  | |
+| dn           | |
+| c            | |
+| ou           | |
+| description  | |
+| inum         | |
+| displayName  | |
+| jansConfDyn  | |
+| o            | |
+| jansRevision | |
 
 ### jansAppConf
 
