@@ -126,223 +126,223 @@ tags:
 
 ### jansAppConf
 
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id                | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass           | varchar(48)  | YES  |     | NULL    |       |
-| dn                    | varchar(128) | YES  |     | NULL    |       |
-| c                     | varchar(2)   | YES  |     | NULL    |       |
-| ou                    | varchar(64)  | YES  |     | NULL    |       |
-| description           | varchar(768) | YES  |     | NULL    |       |
-| displayName           | varchar(128) | YES  |     | NULL    |       |
-| jansHostname          | varchar(64)  | YES  |     | NULL    |       |
-| jansLastUpd           | datetime(3)  | YES  |     | NULL    |       |
-| jansManager           | varchar(64)  | YES  |     | NULL    |       |
-| jansOrgProfileMgt     | smallint     | YES  |     | NULL    |       |
-| jansScimEnabled       | smallint     | YES  |     | NULL    |       |
-| jansEmail             | json         | YES  |     | NULL    |       |
-| jansSmtpConf          | json         | YES  |     | NULL    |       |
-| jansSslExpiry         | varchar(64)  | YES  |     | NULL    |       |
-| jansStatus            | varchar(16)  | YES  |     | NULL    |       |
-| jansUrl               | varchar(64)  | YES  |     | NULL    |       |
-| inum                  | varchar(64)  | YES  |     | NULL    |       |
-| o                     | varchar(64)  | YES  |     | NULL    |       |
-| jansAuthMode          | varchar(64)  | YES  |     | NULL    |       |
-| jansDbAuth            | json         | YES  |     | NULL    |       |
-| jansLogViewerConfig   | varchar(64)  | YES  |     | NULL    |       |
-| jansLogConfigLocation | varchar(64)  | YES  |     | NULL    |       |
-| jansCacheConf         | text         | YES  |     | NULL    |       |
-| jansDocStoreConf      | text         | YES  |     | NULL    |       |
-| jansSoftVer           | varchar(64)  | YES  |     | NULL    |       |
-| userPassword          | varchar(256) | YES  |     | NULL    |       |
-| jansConfDyn           | text         | YES  |     | NULL    |       |
-| jansConfErrors        | text         | YES  |     | NULL    |       |
-| jansConfStatic        | text         | YES  |     | NULL    |       |
-| jansConfWebKeys       | text         | YES  |     | NULL    |       |
-| jansWebKeysSettings   | varchar(64)  | YES  |     | NULL    |       |
-| jansConfApp           | text         | YES  |     | NULL    |       |
-| jansRevision          | int          | YES  |     | NULL    |       |
+| Field                 | |
+| -| -|
+| doc_id                | |
+| objectClass           | |
+| dn                    | |
+| c                     | |
+| ou                    | |
+| description           | |
+| displayName           | |
+| jansHostname          | |
+| jansLastUpd           | |
+| jansManager           | |
+| jansOrgProfileMgt     | |
+| jansScimEnabled       | |
+| jansEmail             | |
+| jansSmtpConf          | |
+| jansSslExpiry         | |
+| jansStatus            | |
+| jansUrl               | |
+| inum                  | |
+| o                     | |
+| jansAuthMode          | |
+| jansDbAuth            | |
+| jansLogViewerConfig   | |
+| jansLogConfigLocation | |
+| jansCacheConf         | |
+| jansDocStoreConf      | |
+| jansSoftVer           | |
+| userPassword          | |
+| jansConfDyn           | |
+| jansConfErrors        | |
+| jansConfStatic        | |
+| jansConfWebKeys       | |
+| jansWebKeysSettings   | |
+| jansConfApp           | |
+| jansRevision          | |
 
 
 ###  jansAttr       
 
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id                | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass           | varchar(48)  | YES  |     | NULL    |       |
-| dn                    | varchar(128) | YES  |     | NULL    |       |
-| description           | varchar(768) | YES  | MUL | NULL    |       |
-| displayName           | varchar(128) | YES  | MUL | NULL    |       |
-| jansAttrEditTyp       | json         | YES  |     | NULL    |       |
-| jansAttrName          | varchar(64)  | YES  | MUL | NULL    |       |
-| jansAttrOrigin        | varchar(64)  | YES  | MUL | NULL    |       |
-| jansAttrSystemEditTyp | varchar(64)  | YES  |     | NULL    |       |
-| jansAttrTyp           | varchar(64)  | YES  |     | NULL    |       |
-| jansClaimName         | varchar(64)  | YES  |     | NULL    |       |
-| jansAttrUsgTyp        | varchar(64)  | YES  |     | NULL    |       |
-| jansAttrViewTyp       | json         | YES  |     | NULL    |       |
-| jansSAML1URI          | varchar(64)  | YES  |     | NULL    |       |
-| jansSAML2URI          | varchar(64)  | YES  |     | NULL    |       |
-| jansStatus            | varchar(16)  | YES  |     | NULL    |       |
-| inum                  | varchar(64)  | YES  | MUL | NULL    |       |
-| jansMultivaluedAttr   | smallint     | YES  |     | NULL    |       |
-| jansHideOnDiscovery   | smallint     | YES  |     | NULL    |       |
-| jansNameIdTyp         | varchar(64)  | YES  |     | NULL    |       |
-| jansScimCustomAttr    | smallint     | YES  |     | NULL    |       |
-| jansSourceAttr        | varchar(64)  | YES  |     | NULL    |       |
-| seeAlso               | varchar(64)  | YES  |     | NULL    |       |
-| urn                   | varchar(128) | YES  |     | NULL    |       |
-| jansRegExp            | varchar(64)  | YES  |     | NULL    |       |
-| jansTooltip           | varchar(64)  | YES  |     | NULL    |       |
-| jansValidation        | tinytext     | YES  |     | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id                | |
+| objectClass           | |
+| dn                    | |
+| description           | |
+| displayName           | |
+| jansAttrEditTyp       | |
+| jansAttrName          | |
+| jansAttrOrigin        | |
+| jansAttrSystemEditTyp | |
+| jansAttrTyp           | |
+| jansClaimName         | |
+| jansAttrUsgTyp        | |
+| jansAttrViewTyp       | |
+| jansSAML1URI          | |
+| jansSAML2URI          | |
+| jansStatus            | |
+| inum                  | |
+| jansMultivaluedAttr   | |
+| jansHideOnDiscovery   | |
+| jansNameIdTyp         | |
+| jansScimCustomAttr    | |
+| jansSourceAttr        | |
+| seeAlso               | |
+| urn                   | |
+| jansRegExp            | |
+| jansTooltip           | |
+| jansValidation        | |
 
             
 ### jansCache                  
 
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id      | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass | varchar(48)  | YES  |     | NULL    |       |
-| dn          | varchar(128) | YES  |     | NULL    |       |
-| uuid        | varchar(64)  | YES  |     | NULL    |       |
-| iat         | datetime(3)  | YES  |     | NULL    |       |
-| exp         | datetime(3)  | YES  |     | NULL    |       |
-| del         | smallint     | YES  | MUL | NULL    |       |
-| dat         | text         | YES  |     | NULL    |       |
+| Field                 |  |
+| -| -| 
+| doc_id      | |
+| objectClass | |
+| dn          | |
+| uuid        | |
+| iat         | |
+| exp         | |
+| del         | |
+| dat         | |
 
 ### jansCibaReq             
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id       | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass  | varchar(48)  | YES  |     | NULL    |       |
-| dn           | varchar(128) | YES  |     | NULL    |       |
-| authReqId    | varchar(64)  | YES  |     | NULL    |       |
-| clnId        | json         | YES  |     | NULL    |       |
-| usrId        | varchar(64)  | YES  |     | NULL    |       |
-| creationDate | datetime(3)  | YES  |     | NULL    |       |
-| exp          | datetime(3)  | YES  |     | NULL    |       |
-| jansStatus   | varchar(16)  | YES  | MUL | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id       | |
+| objectClass  | |
+| dn           | |
+| authReqId    | |
+| clnId        | |
+| usrId        | |
+| creationDate | |
+| exp          | |
+| jansStatus   | |
    
 ### jansClnt                   
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-|doc_id                                  | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass                             | varchar(48)  | YES  |     | NULL    |       |
-| dn                                      | varchar(128) | YES  |     | NULL    |       |
-| o                                       | varchar(64)  | YES  |     | NULL    |       |
-| jansGrp                                 | varchar(64)  | YES  |     | NULL    |       |
-| displayName                             | varchar(128) | YES  | MUL | NULL    |       |
-| displayNameLocalized                    | json         | YES  |     | NULL    |       |
-| description                             | varchar(768) | YES  | MUL | NULL    |       |
-| inum                                    | varchar(64)  | YES  | MUL | NULL    |       |
-| jansAppTyp                              | varchar(64)  | YES  |     | NULL    |       |
-| jansClntIdIssuedAt                      | datetime(3)  | YES  |     | NULL    |       |
-| jansClntSecret                          | varchar(64)  | YES  |     | NULL    |       |
-| jansClntSecretExpAt                     | datetime(3)  | YES  | MUL | NULL    |       |
-| exp                                     | datetime(3)  | YES  |     | NULL    |       |
-| del                                     | smallint     | YES  | MUL | NULL    |       |
-| jansClntURI                             | tinytext     | YES  |     | NULL    |       |
-| jansClntURILocalized                    | json         | YES  |     | NULL    |       |
-| jansContact                             | json         | YES  |     | NULL    |       |
-| jansDefAcrValues                        | json         | YES  |     | NULL    |       |
-| jansDefMaxAge                           | int          | YES  |     | NULL    |       |
-| jansGrantTyp                            | json         | YES  |     | NULL    |       |
-| jansIdTknEncRespAlg                     | varchar(64)  | YES  |     | NULL    |       |
-| jansIdTknEncRespEnc                     | varchar(64)  | YES  |     | NULL    |       |
-| jansIdTknSignedRespAlg                  | varchar(64)  | YES  |     | NULL    |       |
-| jansInitiateLoginURI                    | tinytext     | YES  |     | NULL    |       |
-| jansJwksURI                             | tinytext     | YES  |     | NULL    |       |
-| jansJwks                                | text         | YES  |     | NULL    |       |
-| jansLogoURI                             | tinytext     | YES  |     | NULL    |       |
-| jansLogoURILocalized                    | json         | YES  |     | NULL    |       |
-| jansPolicyURI                           | tinytext     | YES  |     | NULL    |       |
-| jansPolicyURILocalized
-| jansPostLogoutRedirectURI               | json         | YES  |     | NULL    |       |
-| jansRedirectURI                         | json         | YES  |     | NULL    |       |
-| jansRegistrationAccessTkn               | varchar(64)  | YES  | MUL | NULL    |       |
-| jansReqObjSigAlg                        | varchar(64)  | YES  |     | NULL    |       |
-| jansReqObjEncAlg                        | varchar(64)  | YES  |     | NULL    |       |
-| jansReqObjEncEnc                        | varchar(64)  | YES  |     | NULL    |       |
-| jansReqURI                              | json         | YES  |     | NULL    |       |
-| jansRespTyp                             | json         | YES  |     | NULL    |       |
-| jansScope                               | json         | YES  |     | NULL    |       |
-| jansClaim                               | json         | YES  |     | NULL    |       |
-| jansSectorIdentifierURI                 | tinytext     | YES  |     | NULL    |       |
-| jansSignedRespAlg                       | varchar(64)  | YES  |     | NULL    |       |
-| jansSubjectTyp                          | varchar(64)  | YES  |     | NULL    |       |
-| jansTknEndpointAuthMethod               | varchar(64)  | YES  |     | NULL    |       |
-| jansTknEndpointAuthSigAlg               | varchar(64)  | YES  |     | NULL    |       |
-| jansTosURI                              | tinytext     | YES  |     | NULL    |       |
-| jansTosURILocalized                     | json         | YES  |     | NULL    |       |
-| jansTrustedClnt                         | smallint     | YES  |     | NULL    |       |
-| jansUsrInfEncRespAlg                    | varchar(64)  | YES  |     | NULL    |       |
-| jansUsrInfEncRespEnc                    | varchar(64)  | YES  |     | NULL    |       |
-| jansExtraConf                           | varchar(64)  | YES  |     | NULL    |       |
-| jansClaimRedirectURI                    | json         | YES  |     | NULL    |       |
-| jansLastAccessTime                      | datetime(3)  | YES  |     | NULL    |       |
-| jansLastLogonTime                       | datetime(3)  | YES  |     | NULL    |       |
-| jansPersistClntAuthzs                   | smallint     | YES  |     | NULL    |       |
-| jansInclClaimsInIdTkn                   | smallint     | YES  |     | NULL    |       |
-| jansRefreshTknLife                      | int          | YES  |     | NULL    |       |
-| jansDisabled                            | smallint     | YES  |     | NULL    |       |
-| jansLogoutURI                           | json         | YES  |     | NULL    |       |
-| jansLogoutSessRequired                  | smallint     | YES  |     | NULL    |       |
-| jansdId                                 | varchar(64)  | YES  |     | NULL    |       |
-| jansAuthorizedOrigins                   | json         | YES  |     | NULL    |       |
-| tknBndCnf                               | tinytext     | YES  |     | NULL    |       |
-| jansAccessTknAsJwt                      | smallint     | YES  |     | NULL    |       |
-| jansAccessTknSigAlg                     | varchar(64)  | YES  |     | NULL    |       |
-| jansAccessTknLife                       | int          | YES  |     | NULL    |       |
-| jansSoftId                              | varchar(64)  | YES  |     | NULL    |       |
-| jansSoftVer                             | varchar(64)  | YES  |     | NULL    |       |
-| jansSoftStatement                       | text         | YES  |     | NULL    |       |
-| jansRptAsJwt                            | smallint     | YES  |     | NULL    |       |
-| jansAttrs                               | text         | YES  |     | NULL    |       |
-| jansBackchannelTknDeliveryMode          | varchar(64)  | YES  |     | NULL    |       |
-| jansBackchannelClntNotificationEndpoint | varchar(64)  | YES  |     | NULL    |       |
-| jansBackchannelAuthnReqSigAlg           | varchar(64)  | YES  |     | NULL    |       |
-| jansBackchannelUsrCodeParameter         | smallint     | YES  |     | NULL    |       |
+| Field                 | |
+| -| -|
+|doc_id                                  | |
+| objectClass                             | |
+| dn                                      | |
+| o                                       | |
+| jansGrp                                 | |
+| displayName                             | |
+| displayNameLocalized                    | |
+| description                             | |
+| inum                                    | |
+| jansAppTyp                              | |
+| jansClntIdIssuedAt                      | |
+| jansClntSecret                          | |
+| jansClntSecretExpAt                     | |
+| exp                                     | |
+| del                                     | |
+| jansClntURI                             | |
+| jansClntURILocalized                    | |
+| jansContact                             | |
+| jansDefAcrValues                        | |
+| jansDefMaxAge                           | |
+| jansGrantTyp                            | |
+| jansIdTknEncRespAlg                     | |
+| jansIdTknEncRespEnc                     | |
+| jansIdTknSignedRespAlg                  | |
+| jansInitiateLoginURI                    | |
+| jansJwksURI                             | |
+| jansJwks                                | |
+| jansLogoURI                             | |
+| jansLogoURILocalized                    | |
+| jansPolicyURI                           | |
+| jansPolicyURILocalized||
+| jansPostLogoutRedirectURI               | |
+| jansRedirectURI                         | |
+| jansRegistrationAccessTkn               | |
+| jansReqObjSigAlg                        | |
+| jansReqObjEncAlg                        | |
+| jansReqObjEncEnc                        | |
+| jansReqURI                              | |
+| jansRespTyp                             | |
+| jansScope                               | |
+| jansClaim                               | |
+| jansSectorIdentifierURI                 | |
+| jansSignedRespAlg                       | |
+| jansSubjectTyp                          | |
+| jansTknEndpointAuthMethod               | |
+| jansTknEndpointAuthSigAlg               | |
+| jansTosURI                              | |
+| jansTosURILocalized                     | |
+| jansTrustedClnt                         | |
+| jansUsrInfEncRespAlg                    | |
+| jansUsrInfEncRespEnc                    | |
+| jansExtraConf                           | |
+| jansClaimRedirectURI                    | |
+| jansLastAccessTime                      | |
+| jansLastLogonTime                       | |
+| jansPersistClntAuthzs                   | |
+| jansInclClaimsInIdTkn                   | |
+| jansRefreshTknLife                      | |
+| jansDisabled                            | |
+| jansLogoutURI                           | |
+| jansLogoutSessRequired                  | |
+| jansdId                                 | |
+| jansAuthorizedOrigins                   | |
+| tknBndCnf                               | |
+| jansAccessTknAsJwt                      | |
+| jansAccessTknSigAlg                     | |
+| jansAccessTknLife                       | |
+| jansSoftId                              | |
+| jansSoftVer                             | |
+| jansSoftStatement                       | |
+| jansRptAsJwt                            | |
+| jansAttrs                               | |
+| jansBackchannelTknDeliveryMode          | |
+| jansBackchannelClntNotificationEndpoint | |
+| jansBackchannelAuthnReqSigAlg           | |
+| jansBackchannelUsrCodeParameter         | |
 
 ### jansClntAuthz              
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id      | varchar(100) | NO   | PRI | NULL    |       |
-| objectClass | varchar(48)  | YES  |     | NULL    |       |
-| dn          | varchar(128) | YES  |     | NULL    |       |
-| jansId      | varchar(128) | YES  |     | NULL    |       |
-| jansClntId  | json         | YES  |     | NULL    |       |
-| jansUsrId   | varchar(64)  | YES  | MUL | NULL    |       |
-| exp         | datetime(3)  | YES  |     | NULL    |       |
-| del         | smallint     | YES  | MUL | NULL    |       |
-| jansScope   | json         | YES  |     | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id      | |
+| objectClass | |
+| dn          | |
+| jansId      | |
+| jansClntId  | |
+| jansUsrId   | |
+| exp         | |
+| del         | |
+| jansScope   | |
 
 ### jansCustomScr              
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id             | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass        | varchar(48)  | YES  |     | NULL    |       |
-| dn                 | varchar(128) | YES  |     | NULL    |       |
-| inum               | varchar(64)  | YES  | MUL | NULL    |       |
-| displayName        | varchar(128) | YES  |     | NULL    |       |
-| description        | varchar(768) | YES  |     | NULL    |       |
-| jansScr            | text         | YES  |     | NULL    |       |
-| jansScrTyp         | varchar(64)  | YES  | MUL | NULL    |       |
-| jansProgLng        | varchar(64)  | YES  |     | NULL    |       |
-| jansModuleProperty | json         | YES  |     | NULL    |       |
-| jansConfProperty   | json         | YES  |     | NULL    |       |
-| jansLevel          | int          | YES  |     | NULL    |       |
-| jansRevision       | int          | YES  |     | NULL    |       |
-| jansEnabled        | smallint     | YES  |     | NULL    |       |
-| jansScrError       | text         | YES  |     | NULL    |       |
-| jansAlias          | json         | YES  |     | NULL    |       |
+| Field                 ||
+| -| -| 
+| doc_id             | |
+| objectClass        | |
+| dn                 | |
+| inum               | |
+| displayName        | |
+| description        | |
+| jansScr            | |
+| jansScrTyp         | |
+| jansProgLng        | |
+| jansModuleProperty | |
+| jansConfProperty   | |
+| jansLevel          | |
+| jansRevision       | |
+| jansEnabled        | |
+| jansScrError       | |
+| jansAlias          | |
 
 ### jansDeviceRegistration     
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id                     | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass                | varchar(48)  | YES  |     | NULL    |       |
-| dn                         | varchar(128) | YES  |     | NULL    |       |
-| jansId                     | varchar(128) | YES  |     | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id                     | |
+| objectClass                | |
+| dn                         | |
+| jansId                     | |
 | displayName                | varchar(128) | YES  |     | NULL    |       |
 | description                | varchar(768) | YES  |     | NULL    |       |
 | jansDeviceKeyHandle        | varchar(128) | YES  | MUL | NULL    |       |
