@@ -4,10 +4,9 @@ tags:
   - reference
   - database
 ---
-
-|-|
 |DN|
-|o=jans
+|-|
+|o=jans|
 |ou=people,o=jans|
 |ou=groups,o=jans|
 |ou=attributes,o=jans|
@@ -42,7 +41,6 @@ tags:
 |-|
 | agmFlow                    |
 | agmFlowRun                 |
-
 | jansAdminConfDyn           |
 | jansAppConf                |
 | jansAttr                   |
