@@ -456,97 +456,97 @@ tags:
 | jansSecondaryKeyAttrName | |
 | jansSecondaryKeyValue    | |
 | jansTertiaryKeyAttrName  | |
-| jansTertiaryKeyValue     | varchar(64)  | YES  |     | NULL    |       |
+| jansTertiaryKeyValue     | |
 
 ### jansMetric                 
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id           | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass      | varchar(48)  | YES  |     | NULL    |       |
-| dn               | varchar(128) | YES  |     | NULL    |       |
-| uniqueIdentifier | varchar(64)  | YES  |     | NULL    |       |
-| jansStartDate    | datetime(3)  | YES  | MUL | NULL    |       |
-| jansEndDate      | datetime(3)  | YES  | MUL | NULL    |       |
-| jansAppTyp       | varchar(64)  | YES  | MUL | NULL    |       |
-| jansMetricTyp    | varchar(64)  | YES  | MUL | NULL    |       |
-| creationDate     | datetime(3)  | YES  |     | NULL    |       |
-| del              | smallint     | YES  | MUL | NULL    |       |
-| exp              | datetime(3)  | YES  |     | NULL    |       |
-| jansData         | text         | YES  |     | NULL    |       |
-| jansHost         | varchar(64)  | YES  |     | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id           | |
+| objectClass      | |
+| dn               | |
+| uniqueIdentifier | |
+| jansStartDate    | |
+| jansEndDate      | |
+| jansAppTyp       | |
+| jansMetricTyp    | |
+| creationDate     | |
+| del              | |
+| exp              | |
+| jansData         | |
+| jansHost         | |
 
 ### jansOrganization           
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id                | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass           | varchar(48)  | YES  |     | NULL    |       |
-| dn                    | varchar(128) | YES  |     | NULL    |       |
-| c                     | varchar(2)   | YES  |     | NULL    |       |
-| county                | varchar(64)  | YES  |     | NULL    |       |
-| description           | varchar(768) | YES  |     | NULL    |       |
-| displayName           | varchar(128) | YES  |     | NULL    |       |
-| jansCustomMessage     | varchar(128) | YES  |     | NULL    |       |
-| jansFaviconImage      | varchar(64)  | YES  |     | NULL    |       |
-| jansLogoImage         | varchar(64)  | YES  |     | NULL    |       |
-| jansManager           | varchar(64)  | YES  |     | NULL    |       |
-| jansManagerGrp        | tinytext     | YES  |     | NULL    |       |
-| jansOrgShortName      | varchar(64)  | YES  |     | NULL    |       |
-| jansThemeColor        | varchar(64)  | YES  |     | NULL    |       |
-| inum                  | varchar(64)  | YES  |     | NULL    |       |
-| l                     | varchar(64)  | YES  |     | NULL    |       |
-| mail                  | varchar(96)  | YES  |     | NULL    |       |
-| memberOf              | json         | YES  |     | NULL    |       |
-| o                     | varchar(64)  | YES  |     | NULL    |       |
-| jansCreationTimestamp | datetime(3)  | YES  |     | NULL    |       |
-| jansRegistrationConf  | varchar(64)  | YES  |     | NULL    |       |
-| postalCode            | varchar(16)  | YES  |     | NULL    |       |
-| st                    | varchar(64)  | YES  |     | NULL    |       |
-| street                | tinytext     | YES  |     | NULL    |       |
-| telephoneNumber       | varchar(20)  | YES  |     | NULL    |       |
-| title                 | varchar(64)  | YES  |     | NULL    |       |
-| uid                   | varchar(64)  | YES  | MUL | NULL    |       |
-| jansLogoPath          | varchar(64)  | YES  |     | NULL    |       |
-| jansStatus            | varchar(16)  | YES  |     | NULL    |       |
-| jansFaviconPath       | varchar(64)  | YES  |     | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id                | |
+| objectClass           | |
+| dn                    | |
+| c                     | |
+| county                | |
+| description           | |
+| displayName           | |
+| jansCustomMessage     | |
+| jansFaviconImage      | |
+| jansLogoImage         | |
+| jansManager           | |
+| jansManagerGrp        | |
+| jansOrgShortName      | |
+| jansThemeColor        | |
+| inum                  | |
+| l                     | |
+| mail                  | |
+| memberOf              | |
+| o                     | |
+| jansCreationTimestamp | |
+| jansRegistrationConf  | |
+| postalCode            | |
+| st                    | |
+| street                | |
+| telephoneNumber       | |
+| title                 | |
+| uid                   | |
+| jansLogoPath          | |
+| jansStatus            | |
+| jansFaviconPath       | |
 
 ### jansPairwiseIdentifier     
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id               | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass          | varchar(48)  | YES  |     | NULL    |       |
-| dn                   | varchar(128) | YES  |     | NULL    |       |
-| jansId               | varchar(128) | YES  |     | NULL    |       |
-| jansSectorIdentifier | varchar(64)  | YES  |     | NULL    |       |
-| jansClntId           | json         | YES  |     | NULL    |       |
-| jansUsrId            | varchar(64)  | YES  |     | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id               | |
+| objectClass          | |
+| dn                   | |
+| jansId               | |
+| jansSectorIdentifier | |
+| jansClntId           | |
+| jansUsrId            | |
 
 ### jansPar                    
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id      | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass | varchar(48)  | YES  |     | NULL    |       |
-| dn          | varchar(128) | YES  |     | NULL    |       |
-| jansId      | varchar(128) | YES  | MUL | NULL    |       |
-| jansAttrs   | text         | YES  |     | NULL    |       |
-| exp         | datetime(3)  | YES  |     | NULL    |       |
-| del         | smallint     | YES  | MUL | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id      | |
+| objectClass | |
+| dn          | |
+| jansId      | |
+| jansAttrs   | |
+| exp         | |
+| del         | |
 
 ### jansPassResetReq           
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id       | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass  | varchar(48)  | YES  |     | NULL    |       |
-| dn           | varchar(128) | YES  |     | NULL    |       |
-| creationDate | datetime(3)  | YES  | MUL | NULL    |       |
-| jansGuid     | varchar(64)  | YES  |     | NULL    |       |
-| personInum   | varchar(64)  | YES  |     | NULL    |       |
+| Field                 | |
+| -| -| 
+| doc_id       | |
+| objectClass  | |
+| dn           | |
+| creationDate | |
+| jansGuid     | |
+| personInum   | |
 
 ### jansPerson                 
-| Field                 | Type         | Null | Key | Default | Extra |
-| -| -| -| -| -| -|
-| doc_id                               | varchar(64)  | NO   | PRI | NULL    |       |
-| objectClass                          | varchar(48)  | YES  |     | NULL    |       |
-| dn                                   | varchar(128) | YES  |     | NULL    |       |
+| Field                 | |
+| -| -| 
+| inum| |
+| objectClass                          | |
+| dn                                   | |
 | jansAssociatedClnt                   | json         | YES  |     | NULL    |       |
 | c                                    | varchar(2)   | YES  |     | NULL    |       |
 | displayName                          | varchar(128) | YES  | MUL | NULL    |       |
