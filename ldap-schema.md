@@ -160,13 +160,13 @@ tags:
 ###  jansAttr       
 
 | Field                 | Description|Datatype|Usage|
-| -| -| -|-|-|
-| inum                  | | | | |
-| objectClass           | | | | |
-| dn                    | | | | |
-| description           | | | | |
+| -| -| -|-|
+| inum                  | | | | 
+| objectClass           | | | | 
+| dn                    | | | | 
+| description           | | | | 
+| displayName           | |||
 
-| displayName           | ||||
 | jansAttrEditTyp       | ||||
 | jansAttrName          | ||||
 | jansAttrOrigin        | ||||
