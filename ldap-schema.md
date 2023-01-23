@@ -161,10 +161,11 @@ tags:
 
 | Field                 | Description|Datatype|Usage|
 | -| -| -|-|-|
-| inum                  | ||||
-| objectClass           | ||||
-| dn                    | ||||
-| description           | ||||
+| inum                  | | | | |
+| objectClass           | | | | |
+| dn                    | | | | |
+| description           | | | | |
+
 | displayName           | ||||
 | jansAttrEditTyp       | ||||
 | jansAttrName          | ||||
