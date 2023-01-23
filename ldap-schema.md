@@ -166,28 +166,27 @@ tags:
 | dn                    | | | | 
 | description           | | | | 
 | displayName           | |||
-
-| jansAttrEditTyp       | ||||
-| jansAttrName          | ||||
-| jansAttrOrigin        | ||||
-| jansAttrSystemEditTyp | ||||
-| jansAttrTyp           | ||||
-| jansClaimName         | ||||
-| jansAttrUsgTyp        | ||||
-| jansAttrViewTyp       | ||||
-| jansSAML1URI          | ||||
-| jansSAML2URI          | ||||
-| jansStatus            | ||||
-| jansMultivaluedAttr   | ||||
-| jansHideOnDiscovery   | ||||
-| jansNameIdTyp         | ||||
-| jansScimCustomAttr    | ||||
-| jansSourceAttr        | ||||
-| seeAlso               | ||||
-| urn                   | ||||
-| jansRegExp            | ||||
-| jansTooltip           | ||||
-| jansValidation        | ||||
+| jansAttrEditTyp       | |||
+| jansAttrName          | |||
+| jansAttrOrigin        | |||
+| jansAttrSystemEditTyp | |||
+| jansAttrTyp           | |||
+| jansClaimName         | |||
+| jansAttrUsgTyp        | |||
+| jansAttrViewTyp       | |||
+| jansSAML1URI          | |||
+| jansSAML2URI          | |||
+| jansStatus            | |||
+| jansMultivaluedAttr   | |||
+| jansHideOnDiscovery   | |||
+| jansNameIdTyp         | |||
+| jansScimCustomAttr    | |||
+| jansSourceAttr        | |||
+| seeAlso               | |||
+| urn                   | |||
+| jansRegExp            | |||
+| jansTooltip           | |||
+| jansValidation        | |||
 
             
 ### jansCache                  
