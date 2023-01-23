@@ -82,9 +82,8 @@ tags:
 
 | Field             |Description |
 | -| -|
-| doc_id            | |
+| dn            | |
 | objectClass       | |
-| dn                | |
 | agFlowQname       | |
 | agFlowMeta        | |
 | jansScr           | |
@@ -99,10 +98,9 @@ tags:
 
 | Field             | Description |
 | -| -|
-| doc_id            | |
+| jansId           | |
 | objectClass       | |
 | dn                | |
-| jansId            | |
 | agFlowSt          | |
 | agFlowEncCont     | |
 | jansCustomMessage | |
@@ -112,13 +110,12 @@ tags:
 
 | Field        |Description |
 |  -| -|
-| doc_id       |       |
+| inum         |       |
 | objectClass  | |
 | dn           | |
 | c            | |
 | ou           | |
 | description  | |
-| inum         | |
 | displayName  | |
 | jansConfDyn  | |
 | o            | |
@@ -221,7 +218,7 @@ tags:
 ### jansClnt                   
 | Field                 | |
 | -| -|
-|doc_id                                  | |
+|inum| |
 | objectClass                             | |
 | dn                                      | |
 | o                                       | |
@@ -229,7 +226,6 @@ tags:
 | displayName                             | |
 | displayNameLocalized                    | |
 | description                             | |
-| inum                                    | |
 | jansAppTyp                              | |
 | jansClntIdIssuedAt                      | |
 | jansClntSecret                          | |
@@ -301,10 +297,9 @@ tags:
 ### jansClntAuthz              
 | Field                 | |
 | -| -| 
-| doc_id      | |
+| jansId      | |
 | objectClass | |
 | dn          | |
-| jansId      | |
 | jansClntId  | |
 | jansUsrId   | |
 | exp         | |
@@ -314,10 +309,9 @@ tags:
 ### jansCustomScr              
 | Field                 ||
 | -| -| 
-| doc_id             | |
+| inum               | |
 | objectClass        | |
 | dn                 | |
-| inum               | |
 | displayName        | |
 | description        | |
 | jansScr            | |
@@ -334,10 +328,9 @@ tags:
 ### jansDeviceRegistration     
 | Field                 | |
 | -| -| 
-| doc_id                     | |
+| jansId   | |
 | objectClass                | |
 | dn                         | |
-| jansId                     | |
 | displayName                | |
 | description                | |
 | jansDeviceKeyHandle        | |
@@ -361,10 +354,9 @@ tags:
 ### jansDocument               
 | Field                 |  |
 | -| -| 
-| doc_id             | |
+| inum               | |
 | objectClass        | |
 | dn                 | |
-| inum               | |
 | ou                 | |
 | displayName        | |
 | description        | |
@@ -379,10 +371,9 @@ tags:
 ### jansFido2AuthnEntry        
 | Field                 | |
 | -| -| 
-| doc_id            | |
+| jansId          | |
 | objectClass       | |
 | dn                | |
-| jansId            | |
 | creationDate      | |
 | jansSessStateId   | |
 | jansCodeChallenge | |
@@ -393,10 +384,9 @@ tags:
 ### jansFido2RegistrationEntry 
 | Field                 | |
 | -| -| 
-| doc_id                     | |
+| jansId                                          | |
 | objectClass                | |
 | dn                         | |
-| jansId                     | |
 | creationDate               | |
 | displayName                | |
 | jansSessStateId            | |
@@ -412,23 +402,21 @@ tags:
 ### jansGrant                  
 | Field                 | |
 | -| -| 
-| doc_id      | |
+| grtId       | |
 | objectClass | |
 | dn          | |
-| grtId       | |
 | iat         | |
 
 ### jansGrp                    
 | Field                 |  |
 | -| -|
-| doc_id           | |
+| inum             | |
 | objectClass      | |
 | dn               | |
 | c                | |
 | description      | |
 | displayName      | |
 | jansStatus       | |
-| inum             | |
 | member           | |
 | o                | |
 | owner            | |
@@ -441,11 +429,10 @@ tags:
 ### jansInumMap                
 | Field                 | |
 | -| -| 
-| doc_id                   | |
+| inum                     | |
 | objectClass              | |
 | dn                       | |
 | jansStatus               | |
-| inum                     | |
 | jansPrimaryKeyAttrName   | |
 | jansPrimaryKeyValue      | |
 | jansSecondaryKeyAttrName | |
@@ -456,10 +443,9 @@ tags:
 ### jansMetric                 
 | Field                 | |
 | -| -| 
-| doc_id           | |
+| uniqueIdentifier | |
 | objectClass      | |
 | dn               | |
-| uniqueIdentifier | |
 | jansStartDate    | |
 | jansEndDate      | |
 | jansAppTyp       | |
@@ -473,7 +459,7 @@ tags:
 ### jansOrganization           
 | Field                 | |
 | -| -| 
-| doc_id                | |
+
 | objectClass           | |
 | dn                    | |
 | c                     | |
@@ -507,10 +493,9 @@ tags:
 ### jansPairwiseIdentifier     
 | Field                 | |
 | -| -| 
-| doc_id               | |
+| jansId               | |
 | objectClass          | |
 | dn                   | |
-| jansId               | |
 | jansSectorIdentifier | |
 | jansClntId           | |
 | jansUsrId            | |
@@ -518,10 +503,9 @@ tags:
 ### jansPar                    
 | Field                 | |
 | -| -| 
-| doc_id      | |
+| jansId      | |
 | objectClass | |
 | dn          | |
-| jansId      | |
 | jansAttrs   | |
 | exp         | |
 | del         | |
@@ -529,11 +513,10 @@ tags:
 ### jansPassResetReq           
 | Field                 | |
 | -| -| 
-| doc_id       | |
+| jansGuid     | |
 | objectClass  | |
 | dn           | |
 | creationDate | |
-| jansGuid     | |
 | personInum   | |
 
 ### jansPerson                 
@@ -641,22 +624,20 @@ tags:
 ### jansPushApp                
 | Field                 | |
 | -| -| 
-| doc_id          | |
+| jansId          | |
 | objectClass     | |
 | dn              | |
 | displayName     | |
-| jansId          | |
 | jansName        | |
 | jansPushAppConf | |
 
 ### jansPushDevice             
 | Field                 | |
 | -| -|
-| doc_id             | |
+| jansId             | |
 | objectClass        | |
 | dn                 | |
 | jansUsrId          | |
-| jansId             | |
 | jansPushApp        | |
 | jansPushDeviceConf | |
 | jansTyp            | |
@@ -664,22 +645,21 @@ tags:
 ### jansRp                     
 | Field                 | |
 | -| -| 
-| doc_id      | |
+| jansId      | |
 | objectClass | |
 | dn          | |
-| jansId      | |
 | dat         | |
 
 ### jansScope                  
 | Field                 | |
 | -| -|
-| doc_id             | |
+| inum               | |
+| jansId             | |
 | objectClass        | |
 | dn                 | |
 | jansDefScope       | |
 | description        | |
 | displayName        | |
-| inum               | |
 | jansScopeTyp       | |
 | creatorId          | |
 | creatorTyp         | |
@@ -688,7 +668,6 @@ tags:
 | jansClaim          | |
 | jansScrDn          | |
 | jansGrpClaims      | |
-| jansId             | |
 | jansIconUrl        | |
 | jansUmaPolicyScrDn | |
 | jansAttrs          | |
@@ -698,17 +677,16 @@ tags:
 ### jansScr                    
 | Field                 |  |
 | -| -|
-| doc_id      | |
+| inum        | |
 | objectClass | |
 | dn          | |
 | inum        | |
-| jansScr     | |
 | jansScrTyp  | |
 
 ### jansSectorIdentifier       
 | Field                 | |
 | -| -| 
-| doc_id          | |
+| jansId          | |
 | objectClass     | |
 | dn              | |
 | jansId          | |
@@ -719,10 +697,9 @@ tags:
 ### jansSessId                 
 | Field                 | |
 | -| -| 
-| doc_id                   | |
+| jansId                   | |
 | objectClass              | |
 | dn                       | |
-| jansId                   | |
 | sid                      | |
 | creationDate             | |
 | exp                      | |
@@ -743,10 +720,9 @@ tags:
 ### jansSsa                    
 | Field                 | |
 | -| -| 
-| doc_id       | |
+| inum         | |
 | objectClass  | |
 | dn           | |
-| inum         | |
 | o            | |
 | jansAttrs    | |
 | description  | |
@@ -760,10 +736,9 @@ tags:
 ### jansStatEntry              
 | Field                 | |
 | -| -| 
-| doc_id      | |
+| jansId      | |
 | objectClass | |
 | dn          | |
-| jansId      | |
 | dat         | |
 | jansData    | |
 | attr        | |
@@ -771,7 +746,6 @@ tags:
 ### jansToken                  
 | Field                 ||
 | -| -| 
-| doc_id      | |
 | objectClass | |
 | dn          | |
 | authnTime   | |
@@ -802,10 +776,9 @@ tags:
 ### jansU2fReq                 
 | Field                 | |
 | -| -|
-| doc_id          | |
+| jansId          | |
 | objectClass     | |
 | dn              | |
-| jansId          | |
 | jansReqId       | |
 | jansReq         | |
 | jansSessStateId | |
@@ -817,7 +790,6 @@ tags:
 ### jansUmaPCT                 
 | Field                 ||
 |  -| -|
-| doc_id          | |
 | objectClass     | |
 | dn              | |
 | clnId           | |
@@ -849,7 +821,6 @@ tags:
 ### jansUmaRPT                 
 | Field                 |  |
 |  -| -|
-| doc_id            | |
 | objectClass       | |
 | dn                | |
 | authnTime         | |
@@ -881,7 +852,6 @@ tags:
 ### jansUmaResource            
 | Field                 | Description|
 | -| -|
-| doc_id              | |
 | objectClass         | |
 | dn                  | |
 | displayName         | |
@@ -904,7 +874,6 @@ tags:
 ### jansUmaResourcePermission  
 | Field                 | |
 | -|-|
-| doc_id            | |
 | objectClass       | |
 | dn                | |
 | exp               | |
