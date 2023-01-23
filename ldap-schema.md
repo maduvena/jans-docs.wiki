@@ -159,8 +159,8 @@ tags:
 
 ###  jansAttr       
 
-| Field                 | |
-| -| -| 
+| Field                 | Description|Datatype|Usage|
+| -| -| -|-|-|
 | inum                  | |
 | objectClass           | |
 | dn                    | |
@@ -459,7 +459,6 @@ tags:
 ### jansOrganization           
 | Field                 | |
 | -| -| 
-
 | objectClass           | |
 | dn                    | |
 | c                     | |
