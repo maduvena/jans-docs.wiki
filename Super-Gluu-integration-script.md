@@ -2,9 +2,20 @@
 [Super Gluu](supergluu.md) is Janssen's own push-notification two-factor authentication (2FA) mobile app built to work with the Janssen Server. 
 
 ### Janssen Server's FIDO U2F endpoint
-Super Gluu uses public-key encryption as specified in the [FIDO U2F authentication standard](https://fidoalliance.org/specifications/overview/). Upon device enrollment, Super Gluu registers its public key against the Janssen Server's FIDO U2F endpoint. When authentication happens, there is a challenge response to ensure that the device has the corresponding private key. 
+Super Gluu uses public-key encryption as specified in the [FIDO U2F authentication standard](https://fidoalliance.org/specifications/overview/). Upon device enrollment, Super Gluu registers its public key against the Janssen's FIDO Server's `super_gluu_registration_endpoint` and `super_gluu_authentication_endpoint` endpoint. When authentication happens, there is a challenge response to ensure that the device has the corresponding private key. 
 
-The URI to invoke registeration and authentication of Super Gluu credentials in the Janssen Auth Server can be found at `https://<my.jans.server>/.well-known/fido-configuration`
+The fido2 server which serves the enrollment and registration of Super Gluu credentials, the URI of which can be found at `https://<my.jans.server>/.well-known/fido2-configuration`. However, this feature has to be enabled first, otherwise the endpoints will not show up by default in the `https://<my.jans.server>/.well-known/fido2-configuration`
+
+Enabling the feature: 
+
+1. Use the following command to obtain the configuration parameters of the fido2 server. Save the output in say temp.json 
+Command - `/opt/jans/jans-cli/config-cli.py --operation-id get-properties-fido2`
+2. Edit the superGluuEnabled property and set it to true in temp.json
+3. Update the configuration on the jans-auth server using the modified temp.json, the command for which is : /opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/temp.json
+4. Examine the output of https://<myjans-server>/.well-known/fido2-configuration
+It should include super_gluu_registration_endpoint and super_gluu_authentication_endpoint
+
+Reference : https://github.com/JanssenProject/jans/blob/main/docs/admin/fido/config.md
 
 ### User and Developer Guides
 User and Developer Guides can be found on the [Super Gluu docs site](https://gluu.org/docs/supergluu). 
