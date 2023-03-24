@@ -10,12 +10,13 @@ Enabling the feature:
 
 1. Use the following command to obtain the configuration parameters of the fido2 server. Save the output in say temp.json 
 
-Command - `/opt/jans/jans-cli/config-cli.py --operation-id get-properties-fido2`
+```/opt/jans/jans-cli/config-cli.py --operation-id get-properties-fido2```
+
 2. Edit the `superGluuEnabled` property and set it to `true` in temp.json
 
 3. Update the configuration on the jans-auth server using the modified temp.json.
 
-Command is: `/opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/temp.json`
+```/opt/jans/jans-cli/config-cli.py --operation-id post-config-scripts --data /tmp/temp.json```
 
 4. Examine the output of `https://<myjans-server>/.well-known/fido2-configuration`
 It should include `super_gluu_registration_endpoint` and `super_gluu_authentication_endpoint`
