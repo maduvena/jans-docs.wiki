@@ -37,12 +37,14 @@ User and Developer Guides can be found on the [Super Gluu docs site](https://glu
 ### Interception script
 - [Super Gluu interception script](../SuperGluuExternalAuthenticator.py) is included in the default Janssen Server distribution
 
+The Super Gluu Interception script can be configured to work in 2 modes:
+A. Two step Flow (Default mode)
+B. One step Flow
 
-### Authentication Workflows
-The authentication workflow for Super Gluu is defined in the [Super Gluu interception script](https://github.com/JanssenProject/jans/blob/vreplace-janssen-version/docs/script-catalog/person_authentication/super-gluu-external-authenticator/SuperGluuExternalAuthenticator.py) (included in the default Janssen Server distribution).
-### A. Default Two step flow:
+
+### A. Two step flow (Default mode):
 #### Enrollment:
-By default, users are put through a two-step, two-factor authentication process with username and password first, and then push notification via Super Gluu second.
+By default, users are put through a two-step, two-factor authentication process with username and password in the first step, and then push notification via Super Gluu in the second step.
 ```mermaid
 sequenceDiagram
 title SuperGluu Flow Enrollment "Two step"
@@ -89,11 +91,32 @@ An example of the contents of client data are as follows:
   "push_token": "8fc4bd31e2ddbc5c5d83e4955cfd36f663ab37b426d0a4ec5c685c3a6335dd2c"
 }
 ```
-The push_token is used by the Notification server.
+The push_token is used by the **Push Notification server**.
 
-##### C. Device data
+##### C. Registration data
 This data contains following information: counter, status, rp-application, userInum, keyHandle, Public Key, attestation certificates
-
+```
+{
+  "createdDate": 1678374227774,
+  "updatedDate": 1678374228300,
+  "createdBy": "johndoe",
+  "updatedBy": "johndoe",
+  "username": "johndoe",
+  "domain": "/my.jans.server",
+  "userId": "DAY7UJzdHaIXuEbQlNwBomQEPmqjsKbN4lblYqfbCZo",
+  "challenge": "jr2LtLFRF2YG65pyo__gaKoiyP9oQbPyW6hGxdZBAS8",
+  "attenstationRequest": "{\"super_gluu_request\":true,\"super_gluu_request_mode\":\"two_step\",\"super_gluu_app_id\":\"https:///my.jans.server/.well-known/openid-configuration\",\"username\":\"madhu1\",\"displayName\":\"madhu1\",\"session_id\":\"3d3f7560-8d83-4770-a6fb-cc83c787a511\",\"attestation\":\"direct\"}",
+  "attenstationResponse": "{\"super_gluu_request\":true,\"super_gluu_request_mode\":\"two_step\",\"type\":\"public-key\",\"response\":{\"deviceData\":\"eyJuYW1lIjoiTmV4dXMgN......lLWU2ZjMtMzRlNC1hYWMxLTlhYTViOGI3MTUyOCJ9\",\"clientDataJSON\":\"eyJjaGFsbGVuZ2UiOiJqcjJM....QuZmluaXNoRW5yb2xsbWVudCJ9\",\"super_gluu_request_cancel\":false,\"attestationObject\":\"v2NmbXRzZmlkby11MmYtc3VwZXItZ2x1....gC5NYTNE-GAS3AUoD-DI9R__8\"},\"id\":\"-G1Bpm_7j0A2UIciKSPz7ku7pA2d9azzJyFQCd4Xh67Hh0gBDXAH9B--IX3hZYxtGEmY7nM01PV5Gq53O5FSsg\"}",
+  "uncompressedECPoint": "v2ExAmEzJmItMQFiLTJYINmwCcnnXf6CxMCOG6bjAT5aXHCqIhgYDrBvEuKW6bWuYi0zWCARbzLZN8ytE1JiVAs0UMLoAuTWEzRPhgEtwFKA_gyPUf8",
+  "publicKeyId": "-G1Bpm_7j0A2UIciKSPz7ku7pA2d9azzJyFQCd4Xh67Hh0gBDXAH9B--IX3hZYxtGEmY7nM01PV5Gq53O5FSsg",
+  "type": "public-key",
+  "status": "registered",
+  "counter": 0,
+  "attestationType": "fido-u2f-super-gluu",
+  "signatureAlgorithm": -7,
+  "applicationId": "https:///my.jans.server/.well-known/openid-configuration"
+}
+```
 #### Authentication:
 ```mermaid
 sequenceDiagram
@@ -172,15 +195,7 @@ The Super Gluu authentication script has the following properties:
 
 
 ### Notes for administrator:
-#### A. Configure `/etc/certs/super_gluu_creds.json`:
-for each Android and apple app:
-* a. GCM API key **OR**
-* b. SNS platform_arn **OR**
-* c. Access key / Secret key of oxNotify server (which hides the creds of GCM or SNS)
-
-#### B. Notification server:
-Configure `accessKeyId` and `secretAccessKey` which allows access to SNS services / GCM services -  `/etc/gluu/conf/oxnotify-access.json`
-
+Configure `/etc/certs/super_gluu_creds.json`: For each Android and apple app, configure Access key / Secret key of oxNotify server
 
 ### Enable Sign-in with Super-Gluu Authentication script
 Using the OpenID Connect acr_values parameter, web and mobile clients can request any enabled authentication mechanism. To enable Super Gluu as an authentication method, follow the steps below:
@@ -228,13 +243,13 @@ To customize the look and feel of the pages, follow the [customization guide](ht
 To offer end-users a portal where they can manage their own account security preferences, including two-factor authentication credentials like Super Gluu, check out our new app, [Gluu Casa](https://casa.gluu.org).
 
 ### Manual Device Management
-![image](https://user-images.githubusercontent.com/12072533/207616512-d4486a9d-f4cf-4d56-9256-d558e2ab567f.png)
+![image](../../../assets/SG_registration.png)
 
 A user's Super Gluu device(s) can be removed by a Janssen administrator by directly locating the user entry in LDAP. For example, let's say user `abc` loses their device and wants to enroll a new device to use Super Gluu.
 
 1. Find the `DN` of the user in LDAP
 
-1. Find the `jansId DN` associated with the user
+1. Find the registation under ou=fido2_register for associated with the user
 
 1. Remove the `jansId DN`
 
