@@ -6,7 +6,7 @@ Super Gluu uses public-key encryption as specified in the [FIDO U2F authenticati
 
 The fido2 server serves the enrollment and registration of Super Gluu credentials, the URI of which can be found at `https://<my.jans.server>/.well-known/fido2-configuration`. However, **this feature has to be enabled** first, otherwise the endpoints will not show up by default in the `https://<my.jans.server>/.well-known/fido2-configuration`
 
-Enabling the feature: 
+#### Enabling the feature: 
 
 1. Use the following command to obtain the configuration parameters of the fido2 server. Save the output in say temp.json 
 
