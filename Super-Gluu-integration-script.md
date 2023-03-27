@@ -1,10 +1,10 @@
 
 [Super Gluu](supergluu.md) is Janssen's own push-notification two-factor authentication (2FA) mobile app built to work with the Janssen Server. 
-Super Gluu uses public-key encryption as specified in the [FIDO U2F authentication standard](https://fidoalliance.org/specifications/overview/). Upon device enrollment, Super Gluu registers its public key against the Janssen's FIDO Server's `super_gluu_registration_endpoint` endpoint. When authentication happens at `super_gluu_authentication_endpoint`, there is a challenge response to ensure that the device has the corresponding private key. 
+Super Gluu uses public-key encryption as specified in the [FIDO U2F authentication standard](https://fidoalliance.org/specifications/overview/). Upon device enrollment, Super Gluu registers its public key against the Janssen's FIDO Server's `super_gluu_registration_endpoint` endpoint. Authentication takes place at `super_gluu_authentication_endpoint` where a challenge response ensures that the device has the corresponding private key. 
 
 ### Janssen's Super Gluu endpoint
 
-The fido2 server serves the enrollment and registration of Super Gluu credentials, the URI of which can be found at `https://<my.jans.server>/.well-known/fido2-configuration`. However, **this feature has to be enabled** first, and the endpoints `super_gluu_registration_endpoint` and `super_gluu_authentication_endpoint`  will not show up by default. 
+The fido2 server serves the registration and authentication of Super Gluu credentials, the URI of which can be found at `https://<my.jans.server>/.well-known/fido2-configuration`. However, **this feature has to be enabled** first, and the endpoints `super_gluu_registration_endpoint` and `super_gluu_authentication_endpoint` will not show up by default. 
 
 #### Enabling the feature: 
 
