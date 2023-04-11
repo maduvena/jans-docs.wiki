@@ -13,3 +13,5 @@ gluu staff
 You never know what is the “right” value.
 
 So yes, admin has to tune it to whatever value sounds reasonable in their situation
+
+https://github.com/JanssenProject/jans/issues/4385#issuecomment-1494135974
