@@ -1,8 +1,8 @@
 ## What is config-api
-Configuring the JANS server
-used by administrator
-special client privileges / scopes
-these privileges are not available to a regular client
+* Configuring the JANS server
+* used by administrator
+* special client privileges / scopes
+* these privileges are not available to a regular client
 
 
 ## Configuration categories:
