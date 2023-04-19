@@ -26,8 +26,10 @@ Config-api->Jans Persistence:Writes to persistence
 ### 3. Cache configuration
 
 ### Swagger
+https://raw.githubusercontent.com/JanssenProject/jans/main/jans-config-api/docs/jans-config-api-swagger.yaml
 
 ### Implementation details
+
 
 ### Examples of Usage
 #### A. jans-cli :
