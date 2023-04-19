@@ -30,8 +30,7 @@ Config-api->Jans Persistence:Writes to persistence
 ### Implementation details
 
 ### Examples of Usage
-#### A. jans-cli 
-#### B. TUI
-
-
-
+#### A. jans-cli :
+ something here
+#### B. TUI : 
+something here
