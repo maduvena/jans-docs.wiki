@@ -30,6 +30,7 @@ end
 Auth Server->>Browser: 7. redirect to callback
 Browser->>Website: 8. callback URI
 Website->>Auth Server: 9. /token + client creds
+Auth Server->>Auth Server: 9a. Update token script is invoked. <br> update scope of AT to include otp
 Auth Server->>Website: 10. access_token, id_token,<br>refresh_token
 Website->>API: 11. request some endpoint<br>(with new access_token)
 API->>Auth Server: 12. introspection or<br>obtain public key to<br>validate JWT signature
