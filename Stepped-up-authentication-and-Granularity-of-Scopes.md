@@ -47,7 +47,21 @@ API->>API: 12. verify the acess_token. It should contain the necessary scope i.e
 1. Login step should have been carried out.
 2. The client should be configured to return id_token (hybrid flow)
 3. Update token script should be updated to return uid in id_token.
+```
 
+def modifyIdToken(self, jsonWebResponse, context):
+        print "Update token script. Modify idToken: %s" % jsonWebResponse
+        sessionIdService = CdiUtil.bean(SessionIdService)
+        session = sessionIdService.getSessionByDn(context.getGrant().getSessionDn()) # fetch from persistence
+
+        uid = session.getSessionAttributes().get("auth_user")                
+
+        #custom claims
+        jsonWebResponse.getClaims().setClaim("uid", uid)
+
+        print "Update token script. After modify idToken: %s" % jsonWebResponse
+        return True
+```
 
 ### Step 5:
 1. call /authorize endpoint with login_hint=userid
