@@ -43,3 +43,59 @@ Auth Server->>API: 14. JSON or JWKS
 API->>API: 15. Enforce<br> presence of <br> 'otp' scope<br> in  access_token.
 
 ```
+
+### Before Step1:
+1. Login step should have been carried out.
+2. The client should be configured to return id_token (hybrid flow)
+3. Update token script should be updated to return uid in id_token.
+
+
+### Step 5:
+1. call /authorize endpoint with login_hint=userid
+
+### Step 6:
+1. OTP script, get userId from login_hint
+```
+def prepareForStep(self, configurationAttributes, requestParameters, step):
+     print "Prepare for steps %s" %step
+     if (step ==1):
+         try:
+             userService = CdiUtil.bean(UserService)
+             uid = ServerUtil.getFirstValue(requestParameters, "login_hint")
+             identity = CdiUtil.bean(Identity)
+             identity.setWorkingParameter("username", uid)
+
+             return True
+         except:
+             print "OTP. Exception: '%s'" % (sys.exc_info()[1])
+             return False
+
+     else:
+         return False
+```
+
+```
+def authenticate(self, configurationAttributes, requestParameters, step):
+        print("OTP, authentication for step %s" %step)
+        authenticationService = CdiUtil.bean(AuthenticationService)
+        identity = CdiUtil.bean(Identity)
+        userService = CdiUtil.bean(UserService)
+        username =  identity.getWorkingParameter("username")
+        print username 
+
+        #Here we set hard coded otp
+        otp = '12345'           
+        inputOtp = ServerUtil.getFirstValue(requestParameters, "loginForm:otpCode")
+        print("Client end otp %s " %inputOtp)
+        print("Server end otp %s" %otp)
+        if otp == inputOtp:            
+            print "OTP Authenticated"
+            print CdiUtil.bean(SessionIdService).getSessionId()
+            authenticationService.authenticate('username')
+            return True
+        else:
+            print("Wrong otp")
+            return errorMessage("Wrong otp entered")
+            return False
+
+```
