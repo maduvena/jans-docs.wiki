@@ -52,7 +52,7 @@ API->>API: 12. verify the acess_token. It should contain the necessary scope i.e
 ### Step 5:
 1. call /authorize endpoint with login_hint=userid
 
-### Step 6:
+### Step 6a:
 1. OTP script, get userId from login_hint
 ```
 def prepareForStep(self, configurationAttributes, requestParameters, step):
