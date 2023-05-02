@@ -111,6 +111,6 @@ def authenticate(self, configurationAttributes, requestParameters, step):
 	sessionId = sessionIdService.getSessionByDn(context.getGrant().getSessionDn()) # fetch from persistence
 
         enforce_scope = sessionId.getSessionAttributes().get("enforce_scope ")
-	
-        context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("existingScope1", "existingScope2", "mynewscope"))
+	if enforce_scope not None:
+               context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("existingScope1", "existingScope2", "mynewscope"))
 ```
