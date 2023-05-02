@@ -106,9 +106,9 @@ def authenticate(self, configurationAttributes, requestParameters, step):
 ```
     def modifyAccessToken(self, accessToken, context):
 
-         #read from session
-	 sessionIdService = CdiUtil.bean(SessionIdService)
-	 sessionId = sessionIdService.getSessionByDn(context.getGrant().getSessionDn()) # fetch from persistence
+        #read from session
+	sessionIdService = CdiUtil.bean(SessionIdService)
+	sessionId = sessionIdService.getSessionByDn(context.getGrant().getSessionDn()) # fetch from persistence
 
         enforce_scope = sessionId.getSessionAttributes().get("enforce_scope ")
 	
