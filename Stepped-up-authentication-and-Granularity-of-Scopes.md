@@ -20,7 +20,7 @@ Website->>Browser: 4. redirect to AS
 Browser->>Auth Server:5. authorize?acr_values=otp<br>&client_id=1234<br>&scope=otp + other scopes<br>&response_type=code<br>&client_id=____<br>&redirect_uri=____<br>&state=_____<br>&nonce=____<br>&prompt=login
 
 critical [Authn Script]
-Auth Server->>Auth Server: 6.a Get userid,<br>scopes from session <br>return None if user<br>session is false
+Auth Server->>Auth Server: 6.a Get userid,<br>scopes from login_hint<br>return None if user<br>session is false
 Auth Server->>Browser: 6.b Display OTP Page
 Person->>Browser: 6.c enter OTP
 Browser->>Auth Server: 6.d POST OTP form
