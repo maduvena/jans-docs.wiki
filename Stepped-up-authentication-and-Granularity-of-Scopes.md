@@ -99,3 +99,5 @@ def authenticate(self, configurationAttributes, requestParameters, step):
             return False
 
 ```
+
+### After Step 6: 
