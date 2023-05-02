@@ -91,6 +91,8 @@ def authenticate(self, configurationAttributes, requestParameters, step):
             print "OTP Authenticated"
             print CdiUtil.bean(SessionIdService).getSessionId()
             authenticationService.authenticate('username')
+            # adding to session
+            identity.setWorkingParameter("enforce_scope","otp")
             return True
         else:
             print("Wrong otp")
@@ -99,4 +101,16 @@ def authenticate(self, configurationAttributes, requestParameters, step):
 
 ```
 
-### After Step 6: 
+### After Step 9a: 
+
+```
+    def modifyAccessToken(self, accessToken, context):
+
+         #read from session
+	 sessionIdService = CdiUtil.bean(SessionIdService)
+	 sessionId = sessionIdService.getSessionByDn(context.getGrant().getSessionDn()) # fetch from persistence
+
+        enforce_scope = sessionId.getSessionAttributes().get("enforce_scope ")
+	
+        context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("existingScope1", "existingScope2", "mynewscope"))
+```
