@@ -25,23 +25,21 @@ Auth Server->>Browser: 6.b Display OTP Page
 Person->>Browser: 6.c enter OTP
 Browser->>Auth Server: 6.d POST OTP form
 Auth Server->>Auth Server: 6.e  validate OTP
+Auth Server->>Auth Server: 6.f  add session variable scope_enforce= otp
 end
 
 Auth Server->>Browser: 7. redirect to callback
 Browser->>Website: 8. callback URI
 Website->>Auth Server: 9. /token + client creds
-Auth Server->>Auth Server: 9a. Update token script is invoked. <br> update scope of AT to include otp
+Auth Server->>Auth Server: 9a. Update token script is invoked. <br> read session variable scope-enforce <br> update scope of AT to include otp
 Auth Server->>Website: 10. access_token, id_token,<br>refresh_token
 Website->>API: 11. request some endpoint<br>(with new access_token)
-API->>Auth Server: 12. introspection or<br>obtain public key to<br>validate JWT signature
+API->>API: 12. verify the acess_token. It should contain the necessary scope i.e otp
 
 
-critical [Introspection Script]
-Auth Server->>Auth Server: 13. Lookup associated<br>id_token and add a<br>new scope value<br>for each acr
-end
 
-Auth Server->>API: 14. JSON or JWKS
-API->>API: 15. Enforce<br> presence of <br> 'otp' scope<br> in  access_token.
+
+
 
 ```
 
