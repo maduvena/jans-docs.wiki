@@ -128,3 +128,7 @@ def authenticate(self, configurationAttributes, requestParameters, step):
 	if enforce_scope not None:
                context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("existingScope1", "existingScope2", "mynewscope"))
 ```
+
+
+### Update token script
+### OTP script
