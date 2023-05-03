@@ -177,12 +177,13 @@ class UpdateToken(UpdateTokenType):
     def modifyAccessToken(self, accessToken, context):
 
         #read from session
-        #sessionIdService = CdiUtil.bean(SessionIdService)
-        #sessionId = sessionIdService.getSessionByDn(context.getGrant().getSessionDn()) # fetch from persistence
+        sessionIdService = CdiUtil.bean(SessionIdService)
+        sessionId = sessionIdService.getSessionByDn(context.getGrant().getSessionDn()) # fetch from persistence
 
-        #enforce_scope = sessionId.getSessionAttributes().get("enforce_scope ")
-        #if enforce_scope is not  None:
-        #    context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("openid", "profile"))
+        enforce_scope = sessionId.getSessionAttributes().get("enforce_scope")
+        if enforce_scope is not  None:
+            context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("openid", "profile"))
+        
         return True
             
     def modifyRefreshToken(self, refreshToken, context):
@@ -279,6 +280,7 @@ class PersonAuthentication(PersonAuthenticationType):
             print "OTP Authenticated"
             print CdiUtil.bean(SessionIdService).getSessionId()
             authenticationService.authenticate('username')
+            identity.setWorkingParameter("enforce_scope","otp")
             return True
         else:
             print("Wrong otp")
@@ -313,7 +315,7 @@ class PersonAuthentication(PersonAuthenticationType):
             return False
 
     def getExtraParametersForStep(self, configurationAttributes, step):
-        return Arrays.asList("uusername")
+        return Arrays.asList("uusername", "enforce_scope")
     def getCountAuthenticationSteps(self, configurationAttributes):
         return 1
 
