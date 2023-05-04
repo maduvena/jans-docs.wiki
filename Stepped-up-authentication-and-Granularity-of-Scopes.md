@@ -182,7 +182,7 @@ class UpdateToken(UpdateTokenType):
 
         enforce_scope = sessionId.getSessionAttributes().get("enforce_scope")
         if enforce_scope is not  None:
-            context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("openid", "profile"))
+            context.overwriteAccessTokenScopes(accessToken, Sets.newHashSet("openid", "profile", "otp"))
         
         return True
             
