@@ -10,14 +10,15 @@ participant Auth Server
 participant API
 
 
-Website->>Browser: html form
-Person->>Browser: Update PII
-Browser->>Website: POST
+Website->>Auth Server: login request /authorize endpoint, request code and id_token
+Auth Server->> Auth Server: place user info in id_token custom claim (encrypted inum)
+Auth Server ->>Website: return id_token and code
 Website->>API: 1. request some endpoint
 API->>API:  2. Enforce<br> presence of <br> 'otp' scope<br> in  access_token
 API->>Website: 3. 401 Unauthorized<br>WWW-Authenticate: Bearer error="insufficient_user_authentication" 
-Website->>Browser: 4. redirect to AS
-Browser->>Auth Server:5. authorize?acr_values=otp<br>&client_id=1234<br>&scope=otp + other scopes<br>&response_type=code<br>&client_id=____<br>&redirect_uri=____<br>&state=_____<br>&nonce=____<br>&prompt=login&login_hint=uid
+Website->>Website: Extract the encrypted inum from id_token
+Website->>Browser: 4. redirect to AS, pass the encrypted inum as login_hint
+Browser->>Auth Server:5. authorize?acr_values=otp<br>&client_id=1234<br>&scope=otp + other scopes<br>&response_type=code<br>&client_id=____<br>&redirect_uri=____<br>&state=_____<br>&nonce=____<br>&prompt=login&login_hint=encrypted_inum
 
 critical [Authn Script]
 Auth Server->>Auth Server: 6.a Get userid,<br>scopes from login_hint<br>return None if user<br>session is false
