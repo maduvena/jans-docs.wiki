@@ -11,7 +11,7 @@ participant API
 
 
 Website->>Auth Server: login request /authorize endpoint, request code and id_token
-Auth Server->> Auth Server: place user info in id_token custom claim (encrypted inum)
+Auth Server->> Auth Server: UpdateTokenScript - place user info in id_token custom claim (encrypted inum)
 Auth Server ->>Website: return id_token and code
 Website->>API: 1. request some endpoint
 API->>API:  2. Enforce<br> presence of <br> 'otp' scope<br> in  access_token
