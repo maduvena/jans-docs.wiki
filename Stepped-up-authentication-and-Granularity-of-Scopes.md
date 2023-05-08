@@ -9,13 +9,14 @@ participant Website
 participant Auth Server
 participant API
 
+rect rgb(191, 223, 255)
 Website->>Browser: html login form
 Person->>Browser: Update PII
 Browser->>Website: POST 
 Website->>Auth Server: login request /authorize?response_type=code id_token
 Auth Server->> Auth Server: UpdateTokenScript - place user info in id_token <br>e.g. encrypted inum
 Auth Server ->>Website: return id_token and code
-
+end
 
 Website->>API: 1. request some endpoint
 API->>API:  2. Enforce<br> presence of <br> 'otp' scope<br> in  access_token
