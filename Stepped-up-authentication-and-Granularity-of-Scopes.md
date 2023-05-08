@@ -9,9 +9,9 @@ participant Website
 participant Auth Server
 participant API
 
-Website->Browser: html login form
-Person->Browser: Update PII
-Browser->Website: POST 
+Website->>Browser: html login form
+Person->>Browser: Update PII
+Browser->>Website: POST 
 Website->>Auth Server: login request /authorize?response_type=code id_token
 Auth Server->> Auth Server: UpdateTokenScript - place user info in id_token <br>e.g. encrypted inum
 Auth Server ->>Website: return id_token and code
