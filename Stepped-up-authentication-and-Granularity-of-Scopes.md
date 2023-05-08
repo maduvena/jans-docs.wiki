@@ -26,19 +26,22 @@ Website->>Browser:  redirect to AS, <br>pass the encrypted inum <br>as login_hin
 Browser->>Auth Server: authorize?acr_values=otp<br>&client_id=1234<br>&scope=otp + other scopes<br>&response_type=code<br>&client_id=____<br>&redirect_uri=____<br>&state=_____<br>&nonce=____<br>&prompt=login&<br>login_hint=encrypted_inum
 end
 rect rgb(200, 150, 255)
-Auth Server->>Auth Server:  Get user info,<br>scopes from login_hint<br>return None if user<br>info is false
+Auth Server->>Auth Server:  Get encrypted user inum,<br>from login_hint, and decrypt<br>return None, if inum not found<br> 
 Auth Server->>Browser:  Display OTP Page
 Person->>Browser:  enter OTP
 Browser->>Auth Server: POST OTP form
 Auth Server->>Auth Server: validate OTP
 Auth Server->>Auth Server: add session variable scope_enforce= otp
+Auth Server->>Browser:  redirect to callback
+Browser->>Website:  callback URI
 end
 
-Auth Server->>Browser: 7. redirect to callback
-Browser->>Website: 8. callback URI
+rect rgb(170, 120, 255)
 Website->>Auth Server: 9. /token + client creds
 Auth Server->>Auth Server: 9a. Update token script is invoked. <br> read session variable scope-enforce <br> update scope of AT to include otp
 Auth Server->>Website: 10. access_token, id_token,<br>refresh_token
+end 
+
 Website->>API: 11. request some endpoint<br>(with new access_token)
 API->>API: 12. verify the acess_token. It should contain the necessary scope i.e otp
 
