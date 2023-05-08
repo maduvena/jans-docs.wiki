@@ -8,7 +8,7 @@ participant Browser
 participant Website
 participant Auth Server
 participant API
-
+autonumber
 rect rgb(191, 223, 255)
 Website->>Browser: html login form
 Person->>Browser: Update PII
