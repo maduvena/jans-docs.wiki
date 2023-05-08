@@ -79,8 +79,6 @@ end
 
 ### Step 13-20:
 1. Extract user info from `login_hint`, `id_token_hint` or `request`-jwe.
-2. Validate user otp
-3. "enforce_scope=otp", add to session
 ```
  def prepareForStep(self, configurationAttributes, requestParameters, step):
         print "OTP test. Prepare for steps %s" %step
@@ -107,6 +105,8 @@ end
         else:
             return False
 ```
+2. Validate user otp
+3. "enforce_scope=otp", add to session
 
 ```
 def authenticate(self, configurationAttributes, requestParameters, step):
