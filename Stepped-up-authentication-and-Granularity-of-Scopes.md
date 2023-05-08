@@ -42,9 +42,10 @@ Auth Server->>Auth Server: 9a. Update token script is invoked. <br> read session
 Auth Server->>Website: 10. access_token, id_token,<br>refresh_token
 end 
 
+rect rgb(190, 2120, 255)
 Website->>API: 11. request some endpoint<br>(with new access_token)
 API->>API: 12. verify the acess_token. It should contain the necessary scope i.e otp
-
+end
 
 
 
