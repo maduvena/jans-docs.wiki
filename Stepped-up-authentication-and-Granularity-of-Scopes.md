@@ -34,12 +34,9 @@ Auth Server->>Auth Server: validate OTP
 Auth Server->>Auth Server: add session variable scope_enforce= otp
 Auth Server->>Browser:  redirect to callback
 Browser->>Website:  callback URI
-end
-
-rect rgb(170, 220, 255)
-Website->>Auth Server: 9. /token + client creds
-Auth Server->>Auth Server: 9a. Update token script is invoked. <br> read session variable scope-enforce <br> update scope of AT to include otp
-Auth Server->>Website: 10. access_token, id_token,<br>refresh_token
+Website->>Auth Server: /token + client creds
+Auth Server->>Auth Server:  Update token script is invoked. <br> read session variable scope-enforce <br> update scope of AT to include otp
+Auth Server->>Website: access_token, id_token,<br>refresh_token
 end 
 
 rect rgb(195, 212, 255)
