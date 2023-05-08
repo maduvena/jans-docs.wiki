@@ -17,14 +17,14 @@ Website->>Auth Server: login request /authorize?response_type=code id_token
 Auth Server->> Auth Server: UpdateTokenScript - place user info in id_token <br>e.g. encrypted inum
 Auth Server ->>Website: return id_token and code
 end
-
+rect rgb(181, 223, 255)
 Website->>API: 1. request some endpoint
 API->>API:  2. Enforce<br> presence of <br> 'otp' scope<br> in  access_token
 API->>Website: 3. 401 Unauthorized<br>WWW-Authenticate: Bearer error="insufficient_user_authentication" 
 Website->>Website: Extract the encrypted inum from id_token
 Website->>Browser: 4. redirect to AS, pass the encrypted inum as login_hint
 Browser->>Auth Server:5. authorize?acr_values=otp<br>&client_id=1234<br>&scope=otp + other scopes<br>&response_type=code<br>&client_id=____<br>&redirect_uri=____<br>&state=_____<br>&nonce=____<br>&prompt=login&login_hint=encrypted_inum
-
+end
 rect rgb(200, 150, 255)
 Auth Server->>Auth Server: 6.a Get userid,<br>scopes from login_hint<br>return None if user<br>session is false
 Auth Server->>Browser: 6.b Display OTP Page
