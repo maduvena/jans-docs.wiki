@@ -9,10 +9,14 @@ participant Website
 participant Auth Server
 participant API
 
-
-Website->>Auth Server: login request /authorize endpoint, request code and id_token
-Auth Server->> Auth Server: UpdateTokenScript - place user info in id_token custom claim (encrypted inum)
+Website->Browser: html login form
+Person->Browser: Update PII
+Browser->Website: POST 
+Website->>Auth Server: login request /authorize?response_type=code id_token
+Auth Server->> Auth Server: UpdateTokenScript - place user info in id_token <br>e.g. encrypted inum
 Auth Server ->>Website: return id_token and code
+
+
 Website->>API: 1. request some endpoint
 API->>API:  2. Enforce<br> presence of <br> 'otp' scope<br> in  access_token
 API->>Website: 3. 401 Unauthorized<br>WWW-Authenticate: Bearer error="insufficient_user_authentication" 
