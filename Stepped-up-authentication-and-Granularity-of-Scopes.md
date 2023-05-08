@@ -47,37 +47,40 @@ Website->>API: 11. request some endpoint<br>(with new access_token)
 API->>API: 12. verify the acess_token. It should contain the necessary scope i.e otp
 end
 
-
-
-
-
 ```
 
-### Before Step1:
-1. Login step should have been carried out.
-2. The client should be configured to return id_token (hybrid flow)
-3. Update token script should be updated to return uid in id_token.
+### Steps 1-6:
+
+1. The client should be configured to return id_token (hybrid flow)
+3. Update token script should be updated to return encrypted inum in id_token.
 ```
 
-def modifyIdToken(self, jsonWebResponse, context):
+   def modifyIdToken(self, jsonWebResponse, context):
         print "Update token script. Modify idToken: %s" % jsonWebResponse
         sessionIdService = CdiUtil.bean(SessionIdService)
         session = sessionIdService.getSessionByDn(context.getGrant().getSessionDn()) # fetch from persistence
-
-        uid = session.getSessionAttributes().get("auth_user")                
-
-        #custom claims
-        jsonWebResponse.getClaims().setClaim("uid", uid)
-
-        print "Update token script. After modify idToken: %s" % jsonWebResponse
+        userService = CdiUtil.bean(UserService)
+        user_name = session.getSessionAttributes().get("auth_user")                
+        foundUser = userService.getUserByAttribute("uid", user_name)        
+        userInum = foundUser.getAttribute("inum") 
+        print userInum
+        encryptedInum = CdiUtil.bean(EncryptionService).encrypt(userInum)
+        print encryptedInum 
+        #custom claim in id_token
+        jsonWebResponse.getClaims().setClaim("someFancyName", encryptedInum)
+        #print "Update token script. After modify idToken: %s" % jsonWebResponse
+        #jsonWebResponse.getClaims().setClaim("someFancyName", "madhu")
         return True
 ```
 
-### Step 5:
-1. call /authorize endpoint with login_hint=userid
+### Step 7-12:
+1. call /authorize endpoint with login_hint=encrypted_inum
+2. Instead of login_hint, the implementation can use `id_token_hint` in the request parameter or jwe `request` object in the request parameter containing all the parameters that will identify the user and his session. 
 
-### Step 6a:
-1. OTP script, get userId from login_hint
+### Step 13-20:
+1. Extract user info from `login_hint`, `id_token_hint` or `request`-jwe.
+2. Validate user otp
+3. "enforce_scope=otp", add to session
 ```
 def prepareForStep(self, configurationAttributes, requestParameters, step):
      print "Prepare for steps %s" %step
