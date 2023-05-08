@@ -18,20 +18,20 @@ Auth Server->> Auth Server: UpdateTokenScript - place user info in id_token <br>
 Auth Server ->>Website: return id_token and code
 end
 rect rgb(181, 200, 255)
-Website->>API: 1. request some endpoint
-API->>API:  2. Enforce<br> presence of <br> 'otp' scope<br> in  access_token
-API->>Website: 3. 401 Unauthorized<br>WWW-Authenticate: <br>Bearer error="insufficient_user_authentication" 
+Website->>API: request some endpoint
+API->>API:  Enforce<br> presence of <br> 'otp' scope<br> in  access_token
+API->>Website: 401 Unauthorized<br>WWW-Authenticate: <br>Bearer error="insufficient_user_authentication" 
 Website->>Website: Extract the encrypted inum from id_token
-Website->>Browser: 4. redirect to AS, <br>pass the encrypted inum <br>as login_hint
-Browser->>Auth Server:5. authorize?acr_values=otp<br>&client_id=1234<br>&scope=otp + other scopes<br>&response_type=code<br>&client_id=____<br>&redirect_uri=____<br>&state=_____<br>&nonce=____<br>&prompt=login&<br>login_hint=encrypted_inum
+Website->>Browser:  redirect to AS, <br>pass the encrypted inum <br>as login_hint
+Browser->>Auth Server: authorize?acr_values=otp<br>&client_id=1234<br>&scope=otp + other scopes<br>&response_type=code<br>&client_id=____<br>&redirect_uri=____<br>&state=_____<br>&nonce=____<br>&prompt=login&<br>login_hint=encrypted_inum
 end
 rect rgb(200, 150, 255)
-Auth Server->>Auth Server: 6.a Get userid,<br>scopes from login_hint<br>return None if user<br>session is false
-Auth Server->>Browser: 6.b Display OTP Page
-Person->>Browser: 6.c enter OTP
-Browser->>Auth Server: 6.d POST OTP form
-Auth Server->>Auth Server: 6.e  validate OTP
-Auth Server->>Auth Server: 6.f  add session variable scope_enforce= otp
+Auth Server->>Auth Server:  Get user info,<br>scopes from login_hint<br>return None if user<br>info is false
+Auth Server->>Browser:  Display OTP Page
+Person->>Browser:  enter OTP
+Browser->>Auth Server: POST OTP form
+Auth Server->>Auth Server: validate OTP
+Auth Server->>Auth Server: add session variable scope_enforce= otp
 end
 
 Auth Server->>Browser: 7. redirect to callback
