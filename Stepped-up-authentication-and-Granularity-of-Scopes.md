@@ -82,22 +82,30 @@ end
 2. Validate user otp
 3. "enforce_scope=otp", add to session
 ```
-def prepareForStep(self, configurationAttributes, requestParameters, step):
-     print "Prepare for steps %s" %step
-     if (step ==1):
-         try:
-             userService = CdiUtil.bean(UserService)
-             uid = ServerUtil.getFirstValue(requestParameters, "login_hint")
-             identity = CdiUtil.bean(Identity)
-             identity.setWorkingParameter("username", uid)
+ def prepareForStep(self, configurationAttributes, requestParameters, step):
+        print "OTP test. Prepare for steps %s" %step
+        if (step ==1):
+            try:
+                userService = CdiUtil.bean(UserService)
+                
+                encryptedInum  = ServerUtil.getFirstValue(requestParameters, "login_hint")
 
-             return True
-         except:
-             print "OTP. Exception: '%s'" % (sys.exc_info()[1])
-             return False
+                identity = CdiUtil.bean(Identity)
+                print encryptedInum  
+                
+                inum = CdiUtil.bean(EncryptionService).decrypt(encryptedInum)
+                foundUser = userService.getUserByInum(inum )
+                print  foundUser
+                username = foundUser.getUserId()
+                print "username is %s " % username
+                identity.setWorkingParameter("uusername", username )
+                return True
+            except:
+                print "OTP. Exception: '%s'" % (sys.exc_info()[1])
+                return False
 
-     else:
-         return False
+        else:
+            return False
 ```
 
 ```
