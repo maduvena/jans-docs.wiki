@@ -25,7 +25,7 @@ Website->>Website: Extract the encrypted inum from id_token
 Website->>Browser: 4. redirect to AS, pass the encrypted inum as login_hint
 Browser->>Auth Server:5. authorize?acr_values=otp<br>&client_id=1234<br>&scope=otp + other scopes<br>&response_type=code<br>&client_id=____<br>&redirect_uri=____<br>&state=_____<br>&nonce=____<br>&prompt=login&login_hint=encrypted_inum
 
-critical [Authn Script]
+rect rgb(200, 150, 255)
 Auth Server->>Auth Server: 6.a Get userid,<br>scopes from login_hint<br>return None if user<br>session is false
 Auth Server->>Browser: 6.b Display OTP Page
 Person->>Browser: 6.c enter OTP
