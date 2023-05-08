@@ -133,7 +133,7 @@ def authenticate(self, configurationAttributes, requestParameters, step):
 
 ```
 
-### After Step 9a: 
+### Step 22: 
 
 ```
     def modifyAccessToken(self, accessToken, context):
