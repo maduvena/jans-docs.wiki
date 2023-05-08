@@ -25,7 +25,7 @@ Website->>Website: Extract the encrypted inum from id_token
 Website->>Browser:  redirect to AS, <br>pass the encrypted inum <br>as login_hint
 Browser->>Auth Server: authorize?acr_values=otp<br>&client_id=1234<br>&scope=otp + other scopes<br>&response_type=code<br>&client_id=____<br>&redirect_uri=____<br>&state=_____<br>&nonce=____<br>&prompt=login&<br>login_hint=encrypted_inum
 end
-rect rgb(190, 190, 255)
+rect rgb(190, 200, 255)
 Auth Server->>Auth Server:  Get encrypted user inum,<br>from login_hint, and decrypt<br>return None, if inum not found<br> 
 Auth Server->>Browser:  Display OTP Page
 Person->>Browser:  enter OTP
