@@ -1,4 +1,5 @@
 ### Use case:
+When a user is challenged to produce an additional authentication when a certain API is accessed.
 
 ```mermaid
 
