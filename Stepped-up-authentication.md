@@ -387,12 +387,5 @@ class PersonAuthentication(PersonAuthenticationType):
         print"logout"
         return True
 
-    def getLocalPrimaryKey(self):
-        entryManager = CdiUtil.bean(PersistenceEntryManager)
-        config = GluuConfiguration()
-        config = entryManager.find(config.getClass(), "ou=configuration,o=gluu")
-        #Pick (one) attribute where user id is stored (e.g. uid/mail)
-        uid_attr = config.getOxIDPAuthentication().get(0).getConfig().getPrimaryKey()
-        print "Passwordless. init. uid attribute is '%s'" % uid_attr
-        return uid_attr
+    
 ```
