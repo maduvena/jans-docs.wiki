@@ -1,5 +1,5 @@
 ### Use case:
-When a user is challenged to produce an additional authentication when a certain API is accessed by the client does not have the needed scope.
+When a user is challenged to produce an additional authentication when a certain API accessed by the client does not have the needed scope.
 
 ```mermaid
 
