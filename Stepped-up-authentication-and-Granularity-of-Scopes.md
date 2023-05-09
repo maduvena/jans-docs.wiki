@@ -40,8 +40,8 @@ Auth Server->>Website: access_token, id_token,<br>refresh_token
 end 
 
 rect rgb(195, 212, 255)
-Website->>API: 11. request some endpoint<br>(with new access_token)
-API->>API: 12. verify the acess_token. It should contain the necessary scope i.e otp
+Website->>API:  request some endpoint<br>(with new access_token)
+API->>API:  verify the acess_token. It should contain the necessary scope i.e otp
 end
 
 ```
