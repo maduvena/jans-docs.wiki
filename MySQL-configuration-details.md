@@ -68,10 +68,13 @@ MySQL database can be installed in 2 possible ways and the administrator will be
 
 3. **Modify column size of jansPerson** :
 Say we want to increase the size of `mail` field to 144. Do the following:
-* 
-* Drop indexes and re-create:
+a. Modify column size - 
+```
+ALTER TABLE `jansdb`.`jansPerson` CHANGE COLUMN `mail` `mail` VARCHAR(144) NULL DEFAULT NULL ;
+```
+b. Drop indexes and re-create - 
 ```
 ALTER TABLE jansdb.jansPerson DROP INDEX `jansPerson_CustomIdx2`;
 ALTER TABLE jansdb.jansPerson ADD INDEX `jansPerson_CustomIdx2` ((lower(`mail`)));
 ```
-* Ensure you restart services after DB schema modification
+c. Ensure you restart services after DB schema modification
