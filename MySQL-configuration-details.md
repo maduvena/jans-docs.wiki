@@ -67,7 +67,7 @@ MySQL database can be installed in 2 possible ways and the administrator will be
 * Ensure you restart services after DB schema modification
 
 3. **Modify column size of jansPerson** :
-Say we want to increase the size of `mail` field to 144. Do the following:
+Say we want to increase the size of `mail` field to 144. Do the following:<br>
 a. Modify column size - 
 ```
 ALTER TABLE `jansdb`.`jansPerson` CHANGE COLUMN `mail` `mail` VARCHAR(144) NULL DEFAULT NULL ;
