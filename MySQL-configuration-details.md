@@ -14,8 +14,8 @@ MySQL database can be installed in 2 possible ways and the administrator will be
 *  RDBM database
 *  RDBM host
 
-### Database configurations:
-1. **Configuration file name** : The database configurations are stored in `/etc/gluu/conf/jans-sql.properties` and contain the following information: 
+### Database configuration file name 
+The database configurations are stored in `/etc/gluu/conf/jans-sql.properties` and contain the following information: 
  ```
  db.schema.name=jansdb
 
@@ -57,16 +57,16 @@ MySQL database can be installed in 2 possible ways and the administrator will be
 
  ```
 
-2. **Change password for user `jans`** :
+### **Change password for user `jans`** :
 
 *  `ALTER USER 'jans'@'localhost' IDENTIFIED BY 'TopSecret';`
 *  `GRANT ALL PRIVILEGES ON jansdb.* TO 'jans'@'localhost';`
 
-3. Create new user claims to `jansPerson`: 
+### Create new user claims to `jansPerson`: 
 * You can add additional attributes to `jansPerson` table and use them. This will be similar to LDAP where DB stores all user attributes in one entry. Additional attributes will not affect the server functionality.
 * Ensure you restart services after DB schema modification
 
-3. **Modify column size of jansPerson** :
+### **Modify column size of jansPerson** :
 Say we want to increase the size of `mail` field to 144. Do the following:<br>
 * a. Modify column size - 
  ```
