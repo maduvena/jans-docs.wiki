@@ -15,7 +15,7 @@ MySQL database can be installed in 2 possible ways and the administrator will be
 *  RDBM host
 
 ### Database configurations:
-1. The database configurations are stored in `/etc/gluu/conf/jans-sql.properties` and contain the following information: 
+1. **Configuration file name** : The database configurations are stored in `/etc/gluu/conf/jans-sql.properties` and contain the following information: 
 ```
 db.schema.name=jansdb
 
@@ -54,4 +54,10 @@ connection.pool.min-evictable-idle-time-millis=1800000
 
 binaryAttributes=objectGUID
 certificateAttributes=userCertificate
+```
+
+2. **Change password for user `jans`** :
+```
+1. ALTER USER 'jans'@'localhost' IDENTIFIED BY 'TopSecret';
+2. GRANT ALL PRIVILEGES ON jansdb.* TO 'jans'@'localhost';
 ```
