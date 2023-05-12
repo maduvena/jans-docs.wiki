@@ -58,5 +58,5 @@ certificateAttributes=userCertificate
 
 2. **Change password for user `jans`** :
 
-a. `ALTER USER 'jans'@'localhost' IDENTIFIED BY 'TopSecret';`
-b. `GRANT ALL PRIVILEGES ON jansdb.* TO 'jans'@'localhost';`
+*  `ALTER USER 'jans'@'localhost' IDENTIFIED BY 'TopSecret';`
+*  `GRANT ALL PRIVILEGES ON jansdb.* TO 'jans'@'localhost';`
