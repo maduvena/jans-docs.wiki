@@ -3,7 +3,7 @@ By overriding the interface methods in [PersistenceType]
 
 1. Load initialization data from DB or initialize services after the creation of Entry Manager. 
 2. Release resources, terminate services etc. after the destruction of Entry Manager.
-3. Create hashed passwords using any method from this [enum](https://github.com/JanssenProject/jans/blob/main/jans-orm/core/src/main/java/io/jans/orm/operation/auth/PasswordEncryptionMethod.java), instead of the native/default SSHA256
+3. Create hashed passwords 
 4. Compare hashed passwords
 
 !!! Information: 
@@ -14,3 +14,18 @@ The Entry Manager (CRUD operations) implementation for each type of Persistence 
 
 ### Usage:
 The Jans-Auth server contains a [`PeristenceType`](https://github.com/JanssenProject/jans/blob/vreplace-janssen-version/docs/script-catalog/persistence_extension/PersistenceExtension.py) script.
+
+
+### Hashed Passwords
+1. Hashed passwords can be created using any method from this [enum](https://github.com/JanssenProject/jans/blob/main/jans-orm/core/src/main/java/io/jans/orm/operation/auth/PasswordEncryptionMethod.java), instead of the native/default SSHA256
+2. We need to specify which one to use in `/etc/gluu/conf/gluu-couchbase.properties`
+ Property:
+```
+password.encryption.method: SSHA-256
+```
+Implementation in the script: 
+```
+    def createHashedPassword(self, credential):
+        hashed_password= PasswordEncryptionHelper.createStoragePassword(credential, PasswordEncryptionMethod.HASH_METHOD_PKCS5S2)
+        return hashed_password
+```
