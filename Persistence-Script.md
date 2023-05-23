@@ -22,19 +22,18 @@ The ORM module of the Janssen server does the following:
 1. When User entry is persisted and `userPassword` is specified, ORM calls `createHashedPassword`
 2. User authenticates and the password is checked, the ORM module invokes `compareHashedPasswords` 
 3. We need to specify which one to use in `/etc/gluu/conf/jans-couchbase.properties`
- Property:
-```
+ ```
 password.encryption.method: SSHA-256
 ```
-Implementation in the script: 
-#### 1. Creation
+4. Implementation `createHashedPassword` and `compareHashedPasswords` the script: 
+- Creation
 ```
     def createHashedPassword(self, credential):
         hashed_password= PasswordEncryptionHelper.createStoragePassword(credential, PasswordEncryptionMethod.HASH_METHOD_PKCS5S2)
         return hashed_password
 ```
 
-#### 2. Comparing Hashed Password:
+- Comparing Hashed Password:
 ```
     def compareHashedPasswords(self, credential, storedCredential):
         auth_result = PasswordEncryptionHelper.compareCredentials(credential, storedCredential)
