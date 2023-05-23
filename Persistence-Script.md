@@ -3,8 +3,8 @@ By overriding the interface methods in [PersistenceType]
 
 1. Load initialization data from DB or initialize services after the creation of Entry Manager. 
 2. Release resources, terminate services etc. after the destruction of Entry Manager.
-3. Create hashed passwords using 
-4. compareHashedPasswords
+3. Create hashed passwords using any method from this [enum](https://github.com/JanssenProject/jans/blob/main/jans-orm/core/src/main/java/io/jans/orm/operation/auth/PasswordEncryptionMethod.java), instead of the native/default SSHA256
+4. Compare hashed passwords
 
 !!! Information: 
 What is Entry Manager?
