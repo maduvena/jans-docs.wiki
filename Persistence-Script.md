@@ -24,8 +24,16 @@ The Jans-Auth server contains a [`PeristenceType`](https://github.com/JanssenPro
 password.encryption.method: SSHA-256
 ```
 Implementation in the script: 
+#### 1. Creation
 ```
     def createHashedPassword(self, credential):
         hashed_password= PasswordEncryptionHelper.createStoragePassword(credential, PasswordEncryptionMethod.HASH_METHOD_PKCS5S2)
         return hashed_password
+```
+
+#### 2. Comparing Hashed Password:
+```
+    def compareHashedPasswords(self, credential, storedCredential):
+        auth_result = PasswordEncryptionHelper.compareCredentials(credential, storedCredential)
+        return auth_result 
 ```
