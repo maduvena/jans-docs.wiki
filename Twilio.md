@@ -98,9 +98,10 @@ https://<your.jans.server>/jans-auth/authorize.htm?response_type=code&redirect_u
 The Jans Server includes one page for SMS OTP:
 
 1. A **login** page that is displayed for all SMS OTP authentications. 
-![sms](../img/user-authn/sms.png)
 
-The designs are being rendered from the [SMS xhtml page](https://github.com/GluuFederation/oxAuth/blob/master/Server/src/main/webapp/auth/otp_sms/otp_sms.xhtml). To customize the look and feel of the pages, follow the [customization guide](../operation/custom-design.md).
+![image](https://github.com/maduvena/jans-docs/assets/12072533/83f0c907-155b-4d49-8421-10ed3e02a92b)
+
+The designs are being rendered from the [SMS xhtml page](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/auth/otp_sms/otp_sms.xhtml). To customize the look and feel of the pages, follow the [customization guide](../operation/custom-design.md).
 
 
 ## Using SMS OTP
@@ -114,17 +115,17 @@ All <!--subsequent--> authentications will trigger an SMS with an OTP to the reg
 
 ### Credential Management
     
-A user's registered phone number can be removed by a Gluu administrator either via the oxTrust UI in `Users` > `Manage People`, or in LDAP under the user entry. Once the phone number has been removed from the user's account, the user can re-enroll a new phone number following the [phone number enrollment](#phone-number-enrollment) instructions above. 
+A user's registered phone number can be removed by a Gluu administrator either via the jans TUI, or in LDAP under the user entry. Once the phone number has been removed from the user's account, the user can re-enroll a new phone number following the [phone number enrollment](#phone-number-enrollment) instructions above. 
 
 ## Troubleshooting    
-If problems are encountered, take a look at the logs, specifically `/opt/gluu/jetty/oxauth/logs/oxauth_script.log`. Inspect all messages related to Twilio. For instance, the following messages show an example of correct script initialization:
+If problems are encountered, take a look at the logs, specifically `/opt/jans/jetty/jans-auth/logs/jans-auth_script.log`. Inspect all messages related to Twilio. For instance, the following messages show an example of correct script initialization:
 
 ```
 Twilio SMS. Initialization
 Twilio SMS. Initialized successfully
 ```
 
-Also make sure you are using the latest version of the script that can be found [here](https://github.com/GluuFederation/oxAuth/blob/master/Server/integrations/twilio_sms/twilio2FA.py).
+Also make sure you are using the latest version of the script that can be found [here](https://github.com/JanssenProject/jans/blob/main/docs/script-catalog/person_authentication/twilio-2fa/twilio2FA.py).
 
 ## Self-service account security
 
