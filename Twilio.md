@@ -101,7 +101,7 @@ The Jans Server includes one page for SMS OTP:
 
 ![image](https://github.com/maduvena/jans-docs/assets/12072533/83f0c907-155b-4d49-8421-10ed3e02a92b)
 
-The designs are being rendered from the [SMS xhtml page](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/auth/otp_sms/otp_sms.xhtml). To customize the look and feel of the pages, follow the [customization guide](../operation/custom-design.md).
+The designs are being rendered from the [SMS xhtml page](https://github.com/JanssenProject/jans/blob/main/jans-auth-server/server/src/main/webapp/auth/otp_sms/otp_sms.xhtml). To customize the look and feel of the pages, follow the [customization guide](https://github.com/JanssenProject/jans/blob/main/docs/admin/developer/customization/customize-web-pages.md).
 
 
 ## Using SMS OTP
