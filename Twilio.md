@@ -49,48 +49,52 @@ The custom script has the following properties:
 |twilio_token		|Access token associated to Twilio account| Obtain from your Twilio account|
 |from_number            |Twilio phone number assigned to the account| Obtain from your Twilio account|
 
-## Enable SMS OTP
-
-Follow the steps below to enable SMS OTP authentication:
-
-1. Navigate to `Configuration` > `Person Authentication Scripts`   
-
-1. Find the `twilio_sms` script.
-
-    ![twilio_sms](../img/admin-guide/multi-factor/twilio-custom-script.png)
-
-1. Populate the properties table with the details from your Twilio account:    
-
-   - `twilio_sid`: Paste the *"Account SID"* of your recently created Twilio account. You can find this value in your account dashboard.   
-   - `twilio_token`: Similar to your SID, you were also given a token upon registration.     
-   - `from_number`: Use the Twilio number that was provided when you created your account (not your personal number).      
-
-1. Enable the script by checking the box 
-
-1. Scroll to the bottom of the page and click `Update`
-
-Now SMS OTP is an available authentication mechanism for your Gluu Server. This means that, using OpenID Connect `acr_values`, applications can now request OTP SMS authentication for users. 
-
-!!! Note 
-    To make sure OTP SMS has been enabled successfully, you can check your Janssen Server's OpenID Connect configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`. Find `"acr_values_supported":` and you should see `"twilio_sms"`. 
-
-## Make SMS OTP the Default
-If SMS OTP should be the default authentication mechanism, follow these instructions: 
-
-1. Navigate to `Configuration` > `Manage Authentication`. 
-
-1. Select the `Default Authentication Method` tab. 
-
-1. In the Default Authentication Method window you will see two options: `Default acr` and `oxTrust acr`. 
 
 ![twilio_sms](../img/admin-guide/multi-factor/twilio-sms.png)
+## Enable FIDO2 script
 
- - `oxTrust acr` sets the authentication mechanism for accessing the oxTrust dashboard GUI (only managers should have acccess to oxTrust).    
+By default, users will get the default authentication mechanism as specified above. However, **using the OpenID Connect acr_values parameter, web and mobile clients can request any enabled authentication mechanism**.
 
- - `Default acr` sets the default authentication mechanism for accessing all applications that leverage your Gluu Server for authentication (unless otherwise specified).    
+1. Obtain the json contents of `fido2` custom script by using a jans-cli command like `get-config-scripts-by-type`, `get-config-scripts-by-inum` etc.
 
-If SMS OTP should be the default authentication mechanism for all access, change both fields to twilio_sms.  
+e.g : `/opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-type --url-suffix type:PERSON_AUTHENTICATION` , `/opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-inum --url-suffix inum:6122281b-b55d-4dd0-8115-b098eeeee2b7`
+
+2. [Update the custom script](https://github.com/JanssenProject/jans-cli/blob/vreplace-janssen-version/docs/cli/cli-custom-scripts.md#update-an-existing-custom-script) and change the `enabled` attribute to `true`  
+
+Now FIDO2 is an available authentication mechanism for your Janssen Server. This means that, using OpenID Connect `acr_values`, applications can now request FIDO2 authentication for users.
+
+!!! Note
+    To make sure FIDO2 has been enabled successfully, you can check your Janssen's Auth Server OpenID Connect
+    configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`.
+    Find `"acr_values_supported":` and you should see `"fido2"`.
+
+## Enable FIDO2 Script as default authentication script:
+Use this [link](https://github.com/JanssenProject/jans-cli-tui/blob/vreplace-janssen-version/docs/cli/cli-default-authentication-method.md) as a reference.
+Follow the steps below to enable FIDO2 authentication:
+1. Create a file say `fido2-auth-default.json` with the following contents
+```
+{
+  "defaultAcr": "fido2"
+}
+```
+2.Update the default authentication method to `fido2`
+```
+/opt/jans/jans-cli/config-cli.py --operation-id put-acrs --data /tmp/fido2-auth-default.json
+```
+
+
+!!! Note
+    If FIDO2 is set as a default authentication mechanism users will **not** be able to access the protected resource(s) while using a mobile device or a browser that does not support FIDO2 (e.g. Internet Explorer).  
     
+    
+### Test the feature 
+To test, enter the complete URL for authorization in a browser or create a simple webpage with a link that simulates the user sign-in attempt. If the server is configured properly, the first page for the selected authentication method will be displayed to the user.
+
+An example of a complete URL looks like this -
+```
+https://<your.jans.server>/jans-auth/authorize.htm?response_type=code&redirect_uri=https://<your.jans.server>/admin&client_id=<replace_with_inum_client_id>&scope=openid+profile+email+user_name&state=faad2cdjfdddjfkdf&nonce=dajdffdfsdcfff
+```
+
 ## SMS OTP Login Pages
 
 The Gluu Server includes one page for SMS OTP:
