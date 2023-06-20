@@ -51,40 +51,39 @@ The custom script has the following properties:
 
 
 ![twilio_sms](../img/admin-guide/multi-factor/twilio-sms.png)
-## Enable FIDO2 script
+## Enable twilio_sms script
 
 By default, users will get the default authentication mechanism as specified above. However, **using the OpenID Connect acr_values parameter, web and mobile clients can request any enabled authentication mechanism**.
 
-1. Obtain the json contents of `fido2` custom script by using a jans-cli command like `get-config-scripts-by-type`, `get-config-scripts-by-inum` etc.
+1. Obtain the json contents of `twilio_sms` custom script by using a jans-cli command like `get-config-scripts-by-type`, `get-config-scripts-by-inum` etc.
 
 e.g : `/opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-type --url-suffix type:PERSON_AUTHENTICATION` , `/opt/jans/jans-cli/config-cli.py --operation-id get-config-scripts-by-inum --url-suffix inum:6122281b-b55d-4dd0-8115-b098eeeee2b7`
 
 2. [Update the custom script](https://github.com/JanssenProject/jans-cli/blob/vreplace-janssen-version/docs/cli/cli-custom-scripts.md#update-an-existing-custom-script) and change the `enabled` attribute to `true`  
 
-Now FIDO2 is an available authentication mechanism for your Janssen Server. This means that, using OpenID Connect `acr_values`, applications can now request FIDO2 authentication for users.
+Now `twilio_sms` is an available authentication mechanism for your Janssen Server. This means that, using OpenID Connect `acr_values`, applications can now request `twilio_sms` authentication for users.
 
 !!! Note
-    To make sure FIDO2 has been enabled successfully, you can check your Janssen's Auth Server OpenID Connect
+    To make sure `twilio_sms` has been enabled successfully, you can check your Janssen's Auth Server OpenID Connect
     configuration by navigating to the following URL: `https://<hostname>/.well-known/openid-configuration`.
-    Find `"acr_values_supported":` and you should see `"fido2"`.
+    Find `"acr_values_supported":` and you should see `twilio_sms` .
 
-## Enable FIDO2 Script as default authentication script:
+## Enable `twilio_sms` Script as default authentication script:
 Use this [link](https://github.com/JanssenProject/jans-cli-tui/blob/vreplace-janssen-version/docs/cli/cli-default-authentication-method.md) as a reference.
-Follow the steps below to enable FIDO2 authentication:
-1. Create a file say `fido2-auth-default.json` with the following contents
+Follow the steps below to enable `twilio_sms` authentication:
+1. Create a file say `twilio_sms` -auth-default.json` with the following contents
 ```
 {
-  "defaultAcr": "fido2"
+  "defaultAcr": "`twilio_sms` "
 }
 ```
-2.Update the default authentication method to `fido2`
+2.Update the default authentication method to ``twilio_sms` `
 ```
-/opt/jans/jans-cli/config-cli.py --operation-id put-acrs --data /tmp/fido2-auth-default.json
+/opt/jans/jans-cli/config-cli.py --operation-id put-acrs --data /tmp/twilio_sms-auth-default.json
 ```
 
 
-!!! Note
-    If FIDO2 is set as a default authentication mechanism users will **not** be able to access the protected resource(s) while using a mobile device or a browser that does not support FIDO2 (e.g. Internet Explorer).  
+
     
     
 ### Test the feature 
@@ -97,7 +96,7 @@ https://<your.jans.server>/jans-auth/authorize.htm?response_type=code&redirect_u
 
 ## SMS OTP Login Pages
 
-The Gluu Server includes one page for SMS OTP:
+The Jans Server includes one page for SMS OTP:
 
 1. A **login** page that is displayed for all SMS OTP authentications. 
 ![sms](../img/user-authn/sms.png)
