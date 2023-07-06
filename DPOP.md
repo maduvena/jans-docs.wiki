@@ -132,3 +132,7 @@ Host: resource.gluu.org
 Authorization: DPoP ey....  // the access token that is bound to public key
 DPoP: ey.....  // the DPoP proof JWT
 ```
+
+### Testing and references 
+1. https://github.com/JanssenProject/jans/blob/main/jans-auth-server/client/src/test/java/io/jans/as/client/ws/rs/dpop/DpopTokenRequestHttpTest.java
+2. https://datatracker.ietf.org/doc/draft-ietf-oauth-dpop/
