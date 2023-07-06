@@ -40,8 +40,8 @@ Auth Server->Client:9. return AT
    "jwk":{            // public key for which PoP is being demonstrated
         "kty":"EC",
         "crv":"P-256",
-        "x":"l8tFrhx-34tV3hRICRDY9zCkDlpBhF42UQUfWVAWBFs",
-         "y":"9VE4jf_Ok_o64zbTTlcuNJajHmt6v9TDVrU0CdvGRDA"
+        "x":"vvpxrhx-55433hRICRDY9zCkDlpBhF42UQUfWVWDDEs",
+         "y":"3XE4jf_Ok_o64zbTTlcuNJajHmt6v9TDVrU0CdvGXXA"
          }
 }
 ```
@@ -49,16 +49,16 @@ Auth Server->Client:9. return AT
 
 ```
 {
-"jti":"-BwC3ESc6acc2lTc", 
+"jti":"-XwS3ESc6acc2lTc", 
 "htm":"POST",
-"htu":"https://server.example.com/token",
-"iat":1562262616
+"htu":"https://my.jans.server/token",
+"iat":177226224
 }
 ```
 ### AT Request
 ```
 POST /token HTTP/1.1
-Host: server.example.com
+Host: my.jans.server.com
 Content-Type: application/x-www-form-urlencoded;charset=UTF-8
 DPoP: ey......    // This is the DPoP proof JWT in the header
 
@@ -87,8 +87,8 @@ Cache-Control: no-cache, no-store
 ```
 {
 "sub":"madhu@gluu.org",
-"iss":"https://server.gluu.org",
-"aud":"https://resource.gluu.org",
+"iss":"https://my.jans.server",
+"aud":"https://resource.jans.server",
 "nbf":123213132,
 "exp":123123123,
 "cnf":
@@ -128,7 +128,7 @@ Resource Server->Client:9. return Protected Resource
 
 ```
 GET /protectedresource HTTP/1.1
-Host: resource.gluu.org
+Host: resource.jans.server
 Authorization: DPoP ey....  // the access token that is bound to public key
 DPoP: ey.....  // the DPoP proof JWT
 ```
