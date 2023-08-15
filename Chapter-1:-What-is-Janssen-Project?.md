@@ -12,7 +12,9 @@
 
 **Persistence:**
 
-Useful tools:
+**Useful tools:**
+1. jans-cli - Administrator tools 
+2. Casa - Credential Management Self service tool.
 
 **Deployment:**
 1. Modular platform: 
