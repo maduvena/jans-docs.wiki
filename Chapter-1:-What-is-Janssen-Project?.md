@@ -36,3 +36,6 @@ Slide on contributions to open source projects:
 3. Health Insurance Portability and Accountability Act (HIPAA) is a federal law that protects the privacy and security of patient health information.
 4. The General Data Protection Regulation (GDPR) is a European Union regulation that gives individuals more control over their personal data. 
 
+Articulate
+easy generator
+360 learning
