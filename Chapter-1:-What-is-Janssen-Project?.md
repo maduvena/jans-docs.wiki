@@ -15,6 +15,7 @@
 **Useful tools:**
 1. jans-cli - Administrator tools 
 2. Casa - Credential Management Self service tool.
+3. Developer tools - Agama Lab, Jans TARP
 
 **Deployment:**
 1. Modular platform: 
