@@ -15,6 +15,8 @@ Slide on Persistence:
 
 Slide deployment:
 
+Slide on Customizations: 
+
 1. Setup and run in 1 day.
 2. VM for developers
 3. CN for prod environments
