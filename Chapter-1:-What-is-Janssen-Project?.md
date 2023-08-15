@@ -13,7 +13,10 @@ Slide 2:
 Slide on Persistence:
 
 
-Slide deployment:
+**Deployment:**
+1. Modular platform: 
+a. Organizaions only need to run the services that they need. 
+b. 
 
 Slide on Customizations: 
 
@@ -25,4 +28,7 @@ Slide on contributions to open source projects:
 
 Compliant with
 1. OpenID Foundation's Financial-Grade API (FAPI) specification and Certification Program
-2. FIPS 140-2 standards supporting a wide range of credential types, including CAC/PIV, FIDO, and USB authenticators.
+2. The Federal Information Processing Standards (FIPS), a set of security standards developed by the U.S. government. FIPS 140-2 standards supports a wide range of credential types, including CAC/PIV, FIDO, and USB authenticators.
+3. Health Insurance Portability and Accountability Act (HIPAA) is a federal law that protects the privacy and security of patient health information.
+4. The General Data Protection Regulation (GDPR) is a European Union regulation that gives individuals more control over their personal data. 
+
