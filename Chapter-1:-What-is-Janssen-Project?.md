@@ -6,3 +6,5 @@ Slide 1:
 
 * It provides a common control plane for infrastructure that is comprised of many open-source software components.
 
+* Recognized as a Digital Public Good
+
