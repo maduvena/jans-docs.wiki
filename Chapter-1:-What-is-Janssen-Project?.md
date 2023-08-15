@@ -10,3 +10,17 @@ Slide 1:
 
 Slide 2:
 
+Slide on Persistence:
+
+
+Slide deployment:
+
+1. Setup and run in 1 day.
+2. VM for developers
+3. CN for prod environments
+
+Slide on contributions to open source projects:
+
+Compliant with
+1. OpenID Foundation's Financial-Grade API (FAPI) specification and Certification Program
+2. FIPS 140-2 standards supporting a wide range of credential types, including CAC/PIV, FIDO, and USB authenticators.
