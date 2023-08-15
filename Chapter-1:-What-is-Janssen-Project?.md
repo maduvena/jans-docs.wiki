@@ -1,4 +1,4 @@
-Slide 1:
+**What is Janssen Project?**
 
 * Linux Foundation Janssen Project is a collaboration hub for digital identity infrastructure software. 
 
@@ -8,10 +8,11 @@ Slide 1:
 
 * Recognized as a Digital Public Good
 
-Slide 2:
+**Components of Janssen Projects**
 
-Slide on Persistence:
+**Persistence:**
 
+Useful tools:
 
 **Deployment:**
 1. Modular platform: 
@@ -26,7 +27,7 @@ Slide on Customizations:
 
 Slide on contributions to open source projects:
 
-Compliant with
+**Compliant with**
 1. OpenID Foundation's Financial-Grade API (FAPI) specification and Certification Program
 2. The Federal Information Processing Standards (FIPS), a set of security standards developed by the U.S. government. FIPS 140-2 standards supports a wide range of credential types, including CAC/PIV, FIDO, and USB authenticators.
 3. Health Insurance Portability and Accountability Act (HIPAA) is a federal law that protects the privacy and security of patient health information.
