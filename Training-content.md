@@ -1,3 +1,5 @@
+# **Introduction to Janssen**
+
 Linux Foundation Janssen Project is a collaboration hub for digital identity infrastructure software. This course introduces learners to the features and capabilities of this project along with hands-on exercises.
 
 **Who is it for?**
