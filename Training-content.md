@@ -32,4 +32,27 @@ Or
 SUSE Linux Enterprise Server (SLES) 15
 
 
+# **Introduction to Agama**
 
+DIY Identity Journeys using Agama Lab helps you build custom login processes for your business through user-friendly low-code solutions.
+
+**Who is it for?**
+* Information Security Professionals
+* Administrators, Implementation consultants, Architects
+* Students
+
+**What you'll learn:**
+* High-level overview of Agama Language
+* What is Agama Lab?
+* Building blocks of user journey flow
+* Hands-on exercises
+
+**What it prepares you for:**
+* Crafting a user journey tailored for your business using Agama
+* Comprehending Agama and its application in building an adapter for your own Authorization server / OpenID provider
+* Participating in the development of the Agama component within Janssen's project
+
+**System Prerequisites**
+1. Janssen server installation
+2. Sign up with Agama Lab
+3. A Github Account
