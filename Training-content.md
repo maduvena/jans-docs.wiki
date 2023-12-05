@@ -21,4 +21,15 @@ Linux Foundation Janssen Project is a collaboration hub for digital identity inf
 * Embedding the Janssen server into your software
 * Providing significant contributions to Janssen's open-source initiative
 
+**System Prerequisites**
+1. Hardware Requirements for a Virtual Machine (VM)
+* 4 GB RAM
+* 2 CPU
+* 20 GB Disk
+2. Operating System on Virtual Machine: 
+openSUSE Leap 15.4
+Or
+SUSE Linux Enterprise Server (SLES) 15
+
+
 
