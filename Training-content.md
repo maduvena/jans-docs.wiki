@@ -48,7 +48,9 @@ DIY Identity Journeys using Agama Lab helps you build custom login processes for
 * Hands-on exercises
 
 **What it prepares you for:**
-* Crafting a user journey tailored for your business using Agama
+* Create a custom login flow that integrates with your existing systems and meets your specific security requirements.
+* Implement multi-factor authentication for your users to enhance security.
+* Create a seamless single sign-on experience for your customers across multiple applications.
 * Comprehending Agama and its application in building an adapter for your own Authorization server / OpenID provider
 * Participating in the development of the Agama component within Janssen's project
 
