@@ -47,11 +47,13 @@ DIY Identity Journeys using Agama Lab helps you build custom login processes for
 * Create a seamless single sign-on experience for your customers across multiple applications.
 
 **What it prepares you for:**
-* Use Agama Lab - a developer tool that enables you to whiteboard Agama flows, design web pages, write code and manage your Agama projects.
-* Comprehending Agama and its application in building an adapter for your own Authorization server / OpenID provider
-* Participate in the development of the Agama component within Janssen's project
+* Whiteboard Agama flows / user login jouneys
+* Design web pages
+* Build business logic using managed beans 
+* Understand how to use the Agama lab tool to manage, deploy and even publish your Agama projects.
+
 
 **System Prerequisites**
 1. Janssen server installation
-2. Sign up with Agama Lab
+2. A developer account at Agama Lab
 3. A Github Account
