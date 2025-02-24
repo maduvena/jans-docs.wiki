@@ -1,4 +1,4 @@
-Designing an AI bot that uses OpenSearch for data retrieval and Permit.io to define permissions for actions can be a powerful tool to manage both the access control and learning capabilities of the bot. Below, I'll outline the basic design of such a system and describe its key components.
+Designing an AI bot that uses OpenSearch for data retrieval and Janssen's Cedarling to define permissions for actions can be a powerful tool to manage both the access control and learning capabilities of the bot. 
 
 ### High-level Architecture
 
