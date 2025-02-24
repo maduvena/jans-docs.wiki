@@ -4,7 +4,7 @@ Designing an AI bot that uses OpenSearch for data retrieval and Janssen's Cedarl
 
 1. **OpenSearch Plugin**: This will act as the data retrieval layer where the bot can search for and retrieve information from various sources.
 2. **AI Agent**: This is the AI bot itself, responsible for processing data and performing actions based on the permissions granted to it.
-3. **Permit.io**: This will define what actions the bot is allowed to take based on the current context and user permissions.
+3. **Cedarling**: This will define what actions the bot is allowed to take based on the current context and user permissions.
 
 ### Components
 
