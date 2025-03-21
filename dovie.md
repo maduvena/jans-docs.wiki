@@ -26,68 +26,79 @@ RP support.gluu.org -> BOT (Dovie.ai) : return result
 BOT (Dovie.ai) -> User: result
 ```
 Overview
-This design document outlines the flow and interactions between various participants involved in processing a query via Dovie AI. The sequence diagram describes the steps from user registration to querying for an L1 support ticket and obtaining the result. The system interacts with various external services such as the Authorization Service (AS), RP support service, Opensearch, and NLP Deepseek to authenticate, process, and retrieve the appropriate response for the user query.
+This design document describes the updated sequence of interactions between the components of the Dovie AI system based on the latest sequence diagram. The updated flow still involves the user submitting queries, but with a more refined process, especially in terms of authorization, policy inspection, and interaction with Opensearch and NLP Deepseek for processing the query.
 
 Participants
-User: The entity initiating the query, seeking information or a response (e.g., L1 support ticket).
-BOT (Dovie.ai): The AI-powered bot, responsible for processing the user query and interacting with external services.
-AS (Authorization Service): The service responsible for user and bot registration and authorization.
-RP support.gluu.org: The service responsible for checking policies and permissions regarding the bot's ability to respond to user queries.
-Opensearch: The search service responsible for performing authorized searches and retrieving relevant data.
-NLP Deepseek: The NLP model used to interpret and search for relevant content or results based on the query.
-Flow Description
+User: Initiates the query, seeking information or a response (e.g., L1 support ticket).
+BOT (Dovie.ai): The AI system responsible for processing the query from the user and interacting with external services to get results.
+AS (Authorization Service): Responsible for handling user and bot registration and ensuring appropriate permissions.
+RP support.gluu.org: The service that checks and enforces the policy regarding whether the bot can respond to a specific type of query.
+Opensearch: The search service that retrieves authorized data based on the query and processes it.
+NLP Deepseek: A natural language processing (NLP) service that interprets the query and returns the most relevant results.
+Updated Flow Description
 User Registers with AS:
 
-The user sends a registration request to the Authorization Service (AS).
-The BOT (Dovie.ai) also registers with the AS to ensure it can access the necessary permissions.
-User Submits a Query to BOT (Dovie.ai):
+The User initiates a registration process with the Authorization Service (AS). This is essential for identifying the user within the system and ensuring access rights.
+BOT (Dovie.ai) Registers with AS:
 
-The user submits a query to the BOT (Dovie.ai), such as an L1 support ticket query.
-BOT (Dovie.ai) Checks Policy with RP support.gluu.org:
+The BOT (Dovie.ai) also sends a registration request to the AS to ensure it is authorized to communicate with the user and query other system services.
+User Submits Query to BOT (Dovie.ai):
 
-The BOT (Dovie.ai) contacts the RP support.gluu.org to inspect if it has permission to respond to the L1 support ticket query.
-The RP support.gluu.org checks the Cedar policy to validate if the bot has the required permissions.
+The User submits a query to BOT (Dovie.ai), such as a request to resolve an L1 support ticket. The bot receives the query and starts processing it.
+BOT (Dovie.ai) Requests Permission from RP support.gluu.org:
+
+The BOT (Dovie.ai) sends a request to RP support.gluu.org to inspect the policy and check whether it has permission to answer an L1 support ticket.
+This step ensures that the bot is authorized to process such requests by verifying against the policies stored in RP support.gluu.org.
+RP support.gluu.org Checks Cedar Policy:
+
+RP support.gluu.org checks the Cedar policy to see if the BOT (Dovie.ai) is allowed to respond to the L1 support ticket query.
+This step is important for enforcing security and compliance in the system.
 RP support.gluu.org Sends Query to Opensearch:
 
-RP support.gluu.org sends a query to Opensearch to retrieve the necessary data to process the user request.
-Opensearch Authorizes Data and Creates a Decision Log:
+After confirming that the bot has the necessary permissions, RP support.gluu.org sends a query to Opensearch to retrieve relevant data associated with the L1 support ticket.
+Opensearch Authorizes Data and Logs the Decision:
 
-Opensearch performs the necessary authorization and logs the decision to track which data and permissions were used in response to the query.
-Opensearch Queries NLP Deepseek:
+Opensearch processes the query by ensuring the data can be retrieved, authorized, and appropriately logged in a decision log. This step ensures that all data access is tracked for accountability and auditing purposes.
+Opensearch Sends Query to NLP Deepseek:
 
-Opensearch sends the query to NLP Deepseek for further processing and interpretation of the query. This is where natural language processing and search algorithms analyze the user's query.
-NLP Deepseek Returns Results:
+After authorizing the query, Opensearch forwards the search query to NLP Deepseek for natural language processing. NLP Deepseek uses AI to understand the context of the query and retrieve relevant results.
+NLP Deepseek Returns Results to Opensearch:
 
-NLP Deepseek returns the processed results to Opensearch. These results may include insights, context, and relevant data to address the query.
-Opensearch Sends Results Back to RP support.gluu.org:
+NLP Deepseek processes the query and returns the results (such as answers, documents, or relevant data) to Opensearch.
+Opensearch Sends Results to RP support.gluu.org:
 
-Opensearch sends the results back to RP support.gluu.org for further processing.
-RP support.gluu.org Returns Results to BOT (Dovie.ai):
+Opensearch forwards the processed results to RP support.gluu.org, where they can be validated or further processed before being sent back to the BOT (Dovie.ai).
+RP support.gluu.org Sends Results to BOT (Dovie.ai):
 
-After receiving the results from Opensearch, RP support.gluu.org forwards them to BOT (Dovie.ai), completing the validation and processing of the user request.
-BOT (Dovie.ai) Sends Results to User:
+RP support.gluu.org returns the results to BOT (Dovie.ai) after performing any necessary validations or adjustments. This ensures that the bot has the accurate, authorized, and processed results.
+BOT (Dovie.ai) Sends Result to User:
 
-Finally, BOT (Dovie.ai) sends the processed and relevant results to the User, fulfilling the original query (L1 support ticket query).
-Interaction Details
+Finally, BOT (Dovie.ai) sends the results back to the User, completing the query processing and providing the necessary information regarding the L1 support ticket.
+Updated Interaction Flow with Detailed Steps
 1. User -> AS: Register
-The User sends a request to the Authorization Service (AS) to initiate the registration process. The request typically contains user identity and credentials for validation.
+The User initiates the registration process by submitting a request to Authorization Service (AS) with their credentials, allowing them to be authenticated and authorized.
 2. BOT (Dovie.ai) -> AS: Register
-The BOT (Dovie.ai) sends a similar request to AS to ensure it is authorized to interact with the user and query other systems.
+The BOT (Dovie.ai) sends a similar registration request to AS to establish its identity and get authorization for interacting with the user and querying external systems.
 3. User -> BOT (Dovie.ai): Receive Query (L1 Support Ticket)
-The User submits an L1 support ticket query to the BOT (Dovie.ai).
+The User sends a query (e.g., an L1 support ticket) to BOT (Dovie.ai) for processing. This query could be related to any technical or support issue.
 4. BOT (Dovie.ai) -> RP support.gluu.org: Inspect Policy
-The BOT sends a request to RP support.gluu.org to determine if it has permission to answer an L1 support ticket query.
-5. RP support.gluu.org -> Opensearch: Send Query
-RP support.gluu.org forwards a query to Opensearch to retrieve the necessary information for answering the L1 support ticket query.
-6. Opensearch -> NLP Deepseek: Search Query
-Opensearch processes the query and passes it to NLP Deepseek for advanced natural language processing and understanding.
-7. NLP Deepseek -> Opensearch: Return Result
-NLP Deepseek processes the query and returns relevant results (e.g., documents, answers) to Opensearch.
-8. Opensearch -> RP support.gluu.org: Receive Result
-Opensearch sends the retrieved and authorized results back to RP support.gluu.org.
-9. RP support.gluu.org -> BOT (Dovie.ai): Return Result
-RP support.gluu.org forwards the result from Opensearch back to BOT (Dovie.ai), completing the processing.
-10. BOT (Dovie.ai) -> User: Return Result
-BOT (Dovie.ai) finally sends the answer to the User, which could include the relevant support ticket information or response.
+BOT (Dovie.ai) contacts RP support.gluu.org to inspect the policy and determine if it has permission to handle the L1 support ticket query.
+This step ensures that the bot's actions are authorized by the policy system.
+5. RP support.gluu.org -> RP support.gluu.org: Check Cedar Policy
+RP support.gluu.org checks the Cedar policy, which could include conditions and rules that govern what the bot can and cannot do, depending on the type of query.
+6. RP support.gluu.org -> Opensearch: Send Query
+Once the BOT (Dovie.ai) is authorized, RP support.gluu.org sends a query to Opensearch to retrieve relevant data or support information for the query.
+7. Opensearch -> Opensearch: Authorize Data and Create Decision Log
+Opensearch first checks whether the data can be accessed and authorized under the given query. It also logs the decision in a decision log, ensuring that all interactions are auditable.
+8. Opensearch -> NLP Deepseek: Search Query
+Opensearch sends the query to NLP Deepseek, where natural language processing is applied to interpret the query, search for relevant information, and retrieve possible answers.
+9. NLP Deepseek -> Opensearch: Return Result
+NLP Deepseek returns the processed results (such as text, answers, or relevant documents) to Opensearch, which ensures the results are ready for forwarding to the next step.
+10. Opensearch -> RP support.gluu.org: Receive Result
+Opensearch sends the processed query results back to RP support.gluu.org for final validation, processing, or further adjustments based on system policies.
+11. RP support.gluu.org -> BOT (Dovie.ai): Return Result
+RP support.gluu.org sends the validated results to BOT (Dovie.ai) for presenting to the user. This ensures that the bot has access to authorized, relevant, and validated results.
+12. BOT (Dovie.ai) -> User: Return Result
+BOT (Dovie.ai) sends the results back to the User, completing the process. The user receives the relevant information or support for their L1 support ticket.
 Conclusion
-This sequence diagram outlines the various steps and interactions between the components involved in processing a query in Dovie AI. The interaction ensures that the user’s request is authorized, processed, and answered efficiently by utilizing Opensearch and NLP Deepseek for enhanced querying and results.
+The updated sequence diagram introduces a refined process with more detailed interactions, especially in the areas of policy inspection, authorization, and decision logging. The flow ensures that the user's query is processed securely and efficiently, with relevant data being retrieved from Opensearch and interpreted by NLP Deepseek. The final result is returned to the user after passing through various layers of policy checks and processing.
