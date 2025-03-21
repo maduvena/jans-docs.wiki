@@ -18,7 +18,7 @@ User -> BOT (Dovie.ai) : recieves query, say L1 support ticket
 BOT (Dovie.ai) -> RP support.gluu.org : inspect policy, do I have permission to answer an L1 support ticket?
 RP support.gluu.org -> RP support.gluu.org : check the cedar policy
 RP support.gluu.org -> Opensearch : send query
-Openseach -> Opensearch : Authorize data and create a decision log
+Opensearch -> Opensearch : Authorize data and create a decision log
 Opensearch -> NLP Deepseek : search query
 NLP Deepseek ->Opensearch: return result
 Opensearch-> RP support.gluu.org : recieve result 
