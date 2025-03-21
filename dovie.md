@@ -1,4 +1,30 @@
 Designing an AI bot that uses OpenSearch for data retrieval and Janssen's Cedarling to define permissions for actions can be a powerful tool to manage both the access control and learning capabilities of the bot. 
+```
+title Dovie AI 
+
+
+participant User
+participant BOT (Dovie.ai)
+participant AS
+participant RP support.gluu.org
+participant Opensearch
+participant NLP Deepseek
+
+autonumber 1
+
+User -> AS: register
+BOT (Dovie.ai) -> AS : register 
+User -> BOT (Dovie.ai) : recieves query, say L1 support ticket
+BOT (Dovie.ai) -> RP support.gluu.org : inspect policy, do I have permission to answer an L1 support ticket?
+RP support.gluu.org -> RP support.gluu.org : check the cedar policy
+RP support.gluu.org -> Opensearch : send query
+Openseach -> Opensearch : Authorize data and create a decision log
+Opensearch -> NLP Deepseek : search query
+NLP Deepseek ->Opensearch: return result
+Opensearch-> RP support.gluu.org : recieve result 
+RP support.gluu.org -> BOT (Dovie.ai) : return result  
+BOT (Dovie.ai) -> User: result
+```
 
 ### High-level Architecture
 
