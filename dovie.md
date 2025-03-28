@@ -25,5 +25,8 @@ Opensearch-> RP support.gluu.org : recieve result
 RP support.gluu.org -> BOT (Dovie.ai) : return result  
 BOT (Dovie.ai) -> User: result
 ```
-### Deepseek - Opensearch connector
+
+### 1. Support portal - envt creation in progress ( Zico / Ganesh)
+### 2. Jans VM - ready - madhu
+### 3. Deepseek - Opensearch connector
 https://opensearch.org/blog/OpenSearch-Now-Supports-DeepSeek-Chat-Models/
