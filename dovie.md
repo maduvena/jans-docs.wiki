@@ -25,5 +25,5 @@ Opensearch-> RP support.gluu.org : recieve result
 RP support.gluu.org -> BOT (Dovie.ai) : return result  
 BOT (Dovie.ai) -> User: result
 ```
-# Deepseek - Opensearch connector
+### Deepseek - Opensearch connector
 https://opensearch.org/blog/OpenSearch-Now-Supports-DeepSeek-Chat-Models/
